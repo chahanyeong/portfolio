@@ -126,7 +126,7 @@ function renderDecision(p,h){
  gauge('aGauge',a,CRITICAL_A,LIMIT_A);gauge('bGauge',b,LIMIT_B,LIMIT_B);
  $('aDetail').textContent='선택 '+pct(rev48(p),2)+' ÷ 중앙값 '+pct(baseA,2);
  $('bDetail').textContent='선택 '+fmt(spinRatio(p),2)+' ÷ 중앙값 '+fmt(baseB,2);
- $('rules').innerHTML=[['critical','실행','act','A '+CRITICAL_A+'% 미만'],['both','실행','act','A·B 모두 기준 하회'],['watch','관찰','watch','A만 기준 하회'],['keep','유지','keep','A 기준 이상']].map(x=>'<div class="ruleitem '+(x[0]===v.key?'current':'')+'"><span class="pill '+x[2]+'">'+x[1]+'</span>'+x[3]+'</div>').join('');
+ $('rules').innerHTML=[['critical','실행','act','A '+CRITICAL_A+'% 미만'],['both','실행','act','A '+LIMIT_A+'% · B '+LIMIT_B+'% 미만'],['watch','관찰','watch','A만 기준 하회'],['keep','유지','keep','A 기준 이상']].map(x=>'<div class="ruleitem '+(x[0]===v.key?'current':'')+'"><span class="pill '+x[2]+'">'+x[1]+'</span>'+x[3]+'</div>').join('');
  return v.key;
 }
 function renderSummary(p,q,h){
@@ -141,15 +141,15 @@ let charts={},state={index:0,full:false,daily:false};
 function replaceChart(id,config){if(charts[id])charts[id].destroy();charts[id]=new Chart($(id),config);}
 const baseOptions=()=>({responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{padding:9,displayColors:true}},scales:{x:{grid:{display:false},border:{display:false},ticks:{color:C.tick,font:{size:10},maxTicksLimit:8,maxRotation:0}},y:{grid:{color:C.grid},border:{display:false},ticks:{color:C.tick,font:{size:10},maxTicksLimit:6}}}});
 function ds(label,data,color,extra={}){return Object.assign({label,data,borderColor:color,backgroundColor:color,borderWidth:1.8,pointRadius:0,pointHoverRadius:3,tension:.18,spanGaps:false},extra)}
-const weekmark={id:'weekmark',afterDraw(ch){const o=ch.options.plugins.weekmark;if(!o||!o.index||o.index>=ch.data.labels.length)return;const x=ch.scales.x.getPixelForValue(o.index),ctx=ch.ctx,top=ch.chartArea.top,bottom=ch.chartArea.bottom;ctx.save();ctx.strokeStyle='#c8ccd5';ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,bottom);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#87909e';ctx.font='10px sans-serif';ctx.fillText('2주차',x+4,top+12);ctx.restore();}};
+const weekmark={id:'weekmark',afterDraw(ch){const o=ch.options.plugins.weekmark;if(!o||o.index<0||o.index>=ch.data.labels.length)return;const x=ch.scales.x.getPixelForValue(o.index),ctx=ch.ctx,top=ch.chartArea.top,bottom=ch.chartArea.bottom;ctx.save();ctx.strokeStyle='#c8ccd5';ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,bottom);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#87909e';ctx.font='10px sans-serif';ctx.fillText('2주차',x+4,top+12);ctx.restore();}};
 function seriesChart(id,key,cur,pr,refs,h,options={}){
- const daily=!!options.daily,step=daily?24:3,total=state.full?N:Math.min(N,Math.max(24,h)),samples=[];
+ const daily=!!options.daily,step=daily?24:key==='rev'?1:3,total=state.full?N:Math.min(N,Math.max(24,h)),samples=[];
  for(let j=0;j<total;j+=step)samples.push(j);
  const labels=samples.map(j=>daily?'D+'+Math.floor(j/24):'D+'+Math.floor(j/24)+(j%24?' '+j%24+'h':''));
  function value(arr,j,limit=N){if(j>=limit)return null;return daily?avg(arr.slice(j,Math.min(j+24,limit))):arr[j];}
- const curValues=samples.map(j=>value(cur,j,h)),prevValues=samples.map(j=>value(pr,j)),lists=samples.map(j=>refs.map(r=>value(r,j)));
+ const curValues=samples.map(j=>value(cur,j,h)),prevValues=samples.map(j=>value(pr,j,daily&&j<h?h:N)),lists=samples.map(j=>refs.map(r=>value(r,j,daily&&j<h?h:N)));
  const lo=lists.map(x=>Math.min(...x)),hi=lists.map(x=>Math.max(...x)),mid=lists.map(median);
- const o=baseOptions();o.plugins.tooltip.filter=x=>!x.dataset.hiddenTooltip;o.plugins.tooltip.callbacks={label:i=>i.dataset.label+': '+(options.format||pct)(i.parsed.y)};o.scales.y.ticks.callback=options.format||pct;o.scales.y.beginAtZero=key!=='rtp';o.plugins.weekmark={index:samples.indexOf(168)};
+ const o=baseOptions();o.plugins.tooltip.filter=x=>!x.dataset.hiddenTooltip;o.plugins.tooltip.callbacks={label:i=>i.dataset.label+': '+(options.format||pct)(i.parsed.y)};o.scales.y.ticks.callback=x=>(options.format||pct)(x);o.scales.y.beginAtZero=key!=='rtp';o.plugins.weekmark={index:samples.indexOf(168)};
  if(key==='rtp'){o.scales.y.suggestedMin=92;o.scales.y.suggestedMax=100;}
  replaceChart(id,{type:'line',plugins:[weekmark],data:{labels,datasets:[ds('하한',lo,'transparent',{hiddenTooltip:true,borderWidth:0,order:5}),ds('비교 범위',hi,'transparent',{hiddenTooltip:true,borderWidth:0,fill:'-1',backgroundColor:C.band,order:5}),ds('8개 중앙값',mid,C.med,{order:4}),ds('직전 슬롯',prevValues,C.prev,{borderDash:[4,3],order:3}),ds('선택 슬롯',curValues,C.cur,{borderWidth:2.5,order:1,pointRadius:ctx=>ctx.dataIndex===curValues.filter(v=>v!==null).length-1?3.5:0})]},options:o});
 }

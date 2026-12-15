@@ -1,760 +1,217 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>신규 슬롯 성과 평가 및 추가 출시 판단 · 데모</title>
-<meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Game Monitor · Portfolio Demo</title>
 <script src="../../dashboards/slot-demo/vendor/chart.umd.min.js"></script>
 <style>
-/* 신규 슬롯 트래킹 대시보드 · 데모 — 목적: 오픈 후 매출 비중 흐름으로 추가 출시 필요 여부를 판단. 입력: data.js(합성), 출력: 정적 렌더링. 외부 요청 없음 */
-:root{
-  --bg:#F8F9FB; --card:#fff; --line:#ECEEF2; --hair:#EEF0F3;
-  --ink:#111827; --ink2:#4B5563; --muted:#9CA3AF; --muted2:#6B7280;
-  --brand:#4F46E5; --brand-soft:#EEF2FF;
-  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --ref:#6B7280; --other:#C4C9D4;
-  --good:#059669; --bad:#DC2626; --good-bg:#ECFDF5; --bad-bg:#FEF2F2;
-}
-*{font-family:'Pretendard',-apple-system,'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif;box-sizing:border-box;margin:0;padding:0}
-html,body{background:var(--bg);color:var(--ink)}
-body{font-size:13px;line-height:1.5;-webkit-text-size-adjust:100%}
-.num{font-variant-numeric:tabular-nums}
-
-.topbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
-.topbar-in{max-width:1240px;margin:0 auto;padding:0 24px;min-height:54px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{width:30px;height:30px;border-radius:9px;background:var(--brand);display:flex;align-items:center;justify-content:center;flex:none}
-.title{font-size:16px;font-weight:700;letter-spacing:-.2px}
-.asof{margin-left:auto;font-size:12px;color:var(--muted2)}
-.asof b{font-weight:600;color:var(--ink2)}
-.wrap{max-width:1240px;margin:0 auto;padding:12px 24px 64px;display:flex;flex-direction:column;gap:12px}
-
-/* 파라미터 */
-.params{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px}
-.param{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-width:0}
-.param label,.param .pl{display:block;font-size:11px;color:var(--muted);margin-bottom:3px}
-.param .pv{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.param .ps{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;color:var(--muted2);margin-top:1px}
-select{width:100%;font-size:13.5px;font-weight:600;color:var(--ink);border:1px solid #E0E2E8;border-radius:8px;padding:5px 8px;background:#fff;cursor:pointer}
-select:focus-visible,button:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
-
-/* 판정 카드 */
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px}
-.verdict{overflow:hidden}
-.v-head{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--hair);flex-wrap:wrap}
-.v-badge{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:15px;padding:6px 14px;border-radius:999px;white-space:nowrap}
-.v-badge.review{background:var(--brand);color:#fff}
-.v-badge.hold{background:#F3F4F6;color:var(--ink2);border:1px solid #E5E7EB}
-.v-sum{font-size:12.5px;color:var(--ink2);flex:1;min-width:240px}
-.v-sum b{color:var(--ink)}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr)}
-.kpi{padding:10px 14px 11px;border-right:1px solid var(--hair);min-width:0}
-.kpi:last-child{border-right:0}
-.k-label{font-size:11.5px;color:var(--muted2);margin-bottom:2px}
-.k-num{font-size:22px;font-weight:700;letter-spacing:-.5px;line-height:1.2}
-.k-num small{font-size:12px;font-weight:600;color:var(--muted2);letter-spacing:0;margin-left:3px}
-.k-chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;margin:4px 0 3px}
-.k-chip.n{background:#F3F4F6;color:var(--ink2)}
-.k-chip.g{background:var(--good-bg);color:var(--good)}
-.k-chip.b{background:var(--bad-bg);color:var(--bad)}
-.k-sub{font-size:11px;color:var(--muted2);line-height:1.45}
-.rule{padding:9px 16px;border-top:1px solid var(--hair);background:#FAFBFC;font-size:11.5px;color:var(--muted2)}
-
-.note{display:flex;gap:8px;font-size:11.5px;color:var(--muted2);background:#fff;border:1px dashed #DDE1E8;border-radius:10px;padding:8px 12px}
-.note b{color:var(--ink2)}
-
-/* 섹션 */
-.sec{padding:16px 18px}
-.sec-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap}
-.sec-t{font-size:14px;font-weight:600}
-.sec-t i{font-style:normal;color:var(--brand);margin-right:6px;font-weight:700}
-.sec-s{font-size:11.5px;color:var(--muted2);margin-top:2px}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink2)}
-.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.sw{display:inline-block;width:18px;height:0;border-top:2px solid;vertical-align:middle}
-.sw.thick{border-top-width:4px}
-.sw.band{height:10px;width:18px;border:0;background:rgba(107,114,128,.16);border-radius:2px}
-.sw.box{width:10px;height:10px;border:0;border-radius:2px}
-.chart-box{position:relative;height:340px}
-#s2{display:flex;flex-direction:column}#bul{flex:1;display:flex;flex-direction:column;justify-content:space-around}
-.track{height:18px!important}.rangebar{top:7px!important}
-.chart-box.sm{height:220px}
-.chart-box.md{height:300px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
-.four>div,.two>div,.sec,.card{min-width:0}
-.four{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.mini-t{font-size:12.5px;font-weight:600;margin-bottom:4px}
-.mini-t span{font-weight:400;color:var(--muted2);font-size:11px;margin-left:4px}
-.foot{font-size:11px;color:var(--muted2);margin-top:8px}
-
-/* 불릿 바 */
-.bul{margin-bottom:14px}
-.bul:last-of-type{margin-bottom:0}
-.bul-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px;flex-wrap:wrap}
-.bul-h b{font-size:12.5px}
-.delta{font-size:11.5px;font-weight:700}
-.delta.n{color:var(--ink2)}.delta.g{color:var(--good)}.delta.b{color:var(--bad)}
-.brow{display:grid;grid-template-columns:62px 1fr 92px;gap:8px;align-items:center;margin:4px 0;font-size:11.5px}
-.brow .bl{color:var(--muted2)}
-.track{position:relative;height:14px;background:#F3F4F6;border-radius:4px}
-.fill{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
-.rangebar{position:absolute;top:5px;height:4px;background:rgba(17,24,39,.25);border-radius:2px}
-.bv{text-align:right;font-weight:600;white-space:nowrap}
-.cmp{font-size:11px;color:var(--muted2);margin-top:4px}
-
-/* 표 */
-.tbl-wrap{overflow-x:auto}
-table{border-collapse:separate;border-spacing:0;width:100%;font-size:12px}
-th{font-weight:600;font-size:11px;color:var(--muted2);text-align:right;padding:6px 9px;border-bottom:1px solid var(--line);white-space:nowrap;background:#fff}
-th:first-child,td:first-child{text-align:left}
-th.grp{text-align:center;border-bottom:1px solid var(--hair);color:var(--ink2)}
-td{padding:3px 9px;text-align:right;border-bottom:1px solid var(--hair);white-space:nowrap}
-td.dim{color:#C4C9D4}
-td.part{font-style:italic}
-tr:last-child td{border-bottom:0}
-.tag{font-size:10px;color:var(--muted2);margin-left:4px;font-style:normal}
-.vb{display:flex;align-items:center;gap:6px;justify-content:flex-end}
-.vb i{display:block;height:6px;border-radius:3px;background:var(--s1);opacity:.55}
-.sep{border-left:1px solid var(--line)}
-.tbtn{font-size:11.5px;color:var(--ink2);background:#fff;border:1px solid #E0E2E8;border-radius:8px;padding:4px 10px;cursor:pointer}
-.tbtn[aria-pressed=true]{background:var(--brand-soft);color:var(--brand);border-color:#C7D2FE}
-.hide{display:none}
-
-.demo-banner{position:fixed;right:12px;bottom:10px;z-index:100000;background:rgba(17,24,39,.86);color:#fff;font-size:11.5px;letter-spacing:.01em;padding:6px 12px;border-radius:999px;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.18)}
-
-@media (max-width:1100px){.four{grid-template-columns:1fr 1fr}}
-@media (max-width:900px){
-  .two{grid-template-columns:1fr}
-}
-@media (max-width:700px){
-  .params{grid-template-columns:1fr 1fr}.params .param:first-child{grid-column:1/-1}
-  .kpis{grid-template-columns:1fr 1fr}
-  .kpi:nth-child(2){border-right:0}
-  .kpi:nth-child(-n+2){border-bottom:1px solid var(--hair)}
-}
-@media (max-width:860px){
-  .topbar-in{padding:6px 16px}.wrap{padding:12px 16px 64px}
-  .kpi{padding:10px 12px}.k-num{font-size:21px}
-  .chart-box{height:300px}
-}
-@media (max-width:560px){
-  .params{grid-template-columns:1fr}
-  .asof{margin-left:0;width:100%}
-  .four{grid-template-columns:1fr}
-  .sec{padding:14px 12px}
-  .vb i{display:none}th,td{padding-left:5px;padding-right:5px;font-size:11.5px}
-  .chart-box{height:270px}.chart-box.md{height:260px}
-  .brow{grid-template-columns:54px 1fr 80px}
-  .v-head{padding:10px 12px}.v-sum{min-width:0;flex-basis:100%}
-}
+:root{--bg:#f6f7fa;--white:#fff;--ink:#172033;--muted:#667085;--line:#e5e7ee;--purple:#5944d6;--green:#278e83;--gray:#8992a3;--red:#b8474d;--amber:#a26a1d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.5 -apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums}
+button,select{font:inherit;color:inherit}button,select,a{ -webkit-tap-highlight-color:transparent}button,select{cursor:pointer}button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+a{color:inherit;text-decoration:none}.top{background:white;border-bottom:1px solid var(--line);padding:12px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700}.logo{display:grid;place-items:center;width:30px;height:30px;color:white;background:var(--purple);border-radius:8px;font-weight:800}.demo{font-size:11px;color:#5c48be;background:#efedfc;border-radius:5px;padding:4px 9px;font-weight:600}
+.layout{display:grid;grid-template-columns:185px minmax(0,1fr);min-height:calc(100vh - 55px)}aside{background:#fff;border-right:1px solid var(--line);padding:22px 12px}aside .navtitle{font-size:10px;font-weight:700;letter-spacing:.09em;color:#98a0ae;padding:0 10px 8px}aside a{display:block;padding:9px 10px;margin:2px 0;border-radius:7px;color:#667085;font-size:12px}aside a:first-of-type{color:var(--purple);background:#efedfc;font-weight:700}aside a:hover{background:#f2f1fb}
+main{min-width:0;padding:22px clamp(14px,2vw,30px) 46px;max-width:2000px;width:100%;margin:auto}h1,h2,h3,p{margin:0}h1{font-size:22px;font-weight:750;letter-spacing:-.03em}h2{font-size:14px;letter-spacing:-.01em}h3{font-size:12px}.intro{color:var(--muted);font-size:12px;margin:5px 0 17px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}.controls{display:grid;grid-template-columns:1.45fr 1.8fr .85fr;gap:10px}.label{font-size:11px;color:var(--muted);font-weight:600;margin-bottom:7px}.slot{width:100%;border:1px solid #cfc9f6;border-radius:7px;background:#f4f2ff;padding:9px;color:#392798;font-weight:700}.muted{color:var(--muted);font-size:11px}.context{margin-top:7px}.comp-line{display:flex;align-items:center;gap:8px;font-size:12px;margin:7px 0}.dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--purple)}.sw{display:inline-block;width:20px;border-top:2px solid var(--purple);vertical-align:middle}.sw.prev{border-color:var(--green);border-top-style:dashed}.sw.med{border-color:var(--gray)}.sw.band{height:8px;background:#e7e9ee;border:0}.datebig{font-weight:750;font-size:16px;margin-bottom:4px}.toggles{display:inline-flex;gap:2px;background:#f0f1f5;border-radius:6px;padding:3px}.toggles button{border:0;background:transparent;border-radius:4px;font-size:11px;padding:5px 9px;color:var(--muted);white-space:nowrap}.toggles button[aria-pressed=true]{background:white;color:var(--purple);font-weight:700;box-shadow:0 1px 3px #18203310}.controlrow{margin-top:10px;display:flex;align-items:center;gap:9px}
+.decision{margin-top:12px;display:grid;grid-template-columns:.95fr 1.25fr 1.25fr .95fr;gap:0;padding:14px}.decision>div{min-width:0;padding:12px 15px;border-right:1px solid #eef0f4}.decision>div:first-child{border-right:0;border-radius:8px;background:#f4f5f7;display:flex;flex-direction:column;justify-content:center}.decision>div:last-child{border-right:0}.decision .caption{font-size:11px;font-weight:650;color:#616a7a;margin-bottom:7px}.decision .letter{display:inline-grid;place-items:center;border-radius:4px;background:#eef0f5;width:19px;height:19px;margin-right:5px;color:#4a5365}.verdict-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:9px}.pill{display:inline-block;border-radius:5px;padding:4px 10px;font-weight:700;white-space:nowrap;font-size:12px}.pill.act{background:#fae8e8;color:var(--red)}.pill.watch{background:#fff1d5;color:var(--amber)}.pill.keep{background:#e9ebef;color:#646d7d}.pill.pending{background:#efedfc;color:var(--purple)}.value{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.2}.gauge{height:7px;position:relative;margin:15px 0 23px;border-radius:8px;background:#edeef2}.gauge .zone{height:100%;position:absolute;top:0}.gauge .zone.red{background:#f1c6c7;left:0;border-radius:8px 0 0 8px}.gauge .zone.yellow{background:#f6e9ae}.gauge .tick{position:absolute;top:-4px;height:15px;border-left:1px solid #778092}.gauge .tick b{position:absolute;top:16px;left:0;transform:translateX(-50%);font-size:10px;color:var(--muted);white-space:nowrap;font-weight:500}.gauge .pointer{position:absolute;top:50%;width:11px;height:11px;border:2px solid white;border-radius:50%;background:var(--purple);box-shadow:0 0 0 1px var(--purple);transform:translate(-50%,-50%)}.rulelist{display:grid;gap:5px}.ruleitem{font-size:11px;color:#475467;display:flex;gap:6px;align-items:center;border-radius:5px;padding:3px}.ruleitem.current{outline:1px solid #daddE6;background:#f5f6f9}.ruleitem .pill{font-size:10px;padding:2px 6px}.decision-note{grid-column:1/-1;margin-top:9px;padding-top:8px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+.section-head{margin:13px 0 8px;border:1px solid var(--line);border-left:3px solid var(--purple);background:#f9fafc;padding:10px 13px;border-radius:6px;scroll-margin-top:15px}.section-head h2{display:flex;gap:8px;align-items:center}.number{display:inline-grid;place-items:center;background:var(--purple);color:white;border-radius:50%;width:19px;height:19px;font-size:11px}.section-head p{margin:5px 0 0 27px;color:var(--muted);font-size:11px}
+.metrics{display:grid;grid-template-columns:1.16fr 1fr;gap:12px}.metric-row{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid #f0f1f4}.metric-row:last-child{border-bottom:0}.metric-name{font-size:11px;color:#475467;font-weight:600}.metric-val{font-size:23px;font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-top:3px}.barrow{display:grid;grid-template-columns:68px minmax(0,1fr) 62px;gap:7px;align-items:center;font-size:10px;margin:5px 0}.barrow .track{height:7px;background:#f0f1f4;position:relative;border-radius:6px;overflow:hidden}.fill{display:block;height:100%;border-radius:6px}.barrow strong{text-align:right;font-size:11px}.rtp-track{height:7px;background:#f0f1f4;position:relative;border-radius:8px}.rtp-band{position:absolute;height:100%;border-radius:8px;background:#d9dce4}.rtp-marker{position:absolute;top:50%;width:8px;height:8px;border:1px solid white;border-radius:50%;transform:translate(-50%,-50%)}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}th{font-size:11px;color:#667085;font-weight:600;text-align:right;padding:8px 7px;border-bottom:1px solid var(--line)}td{text-align:right;padding:8px 7px;border-bottom:1px solid #eff0f3}td:first-child,th:first-child{text-align:left}tr:last-child td{border-bottom:0}.aux th:first-child{min-width:104px}.aux td{padding:18px 7px}.aux td:nth-child(2){font-weight:700}.aux td:nth-child(n+3){color:#667085}
+.charthead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}.legend{display:flex;gap:13px;flex-wrap:wrap;color:var(--muted);font-size:11px;align-items:center}.legend span{display:inline-flex;gap:6px;align-items:center}.box{position:relative;height:280px;min-width:0}.box.small{height:205px}.box.medium{height:235px}.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.plot{min-width:0}.plot h3{margin-bottom:8px;font-weight:650}.funnelbar{height:9px;min-width:120px;position:relative;background:#f0f1f4;border-radius:6px}.funnelbar .mid{position:absolute;top:-3px;height:15px;border-left:2px solid #727b8b}.funnel td{padding:7px}.funnel td:nth-child(2){width:33%}.funnel .cur{font-weight:700}.funnel .ref{color:#667085}.funnel th.group{text-align:center}.tiny{font-size:10px;color:#667085}.bottom{margin-top:12px}details summary{cursor:pointer;font-weight:700}details dl{display:grid;grid-template-columns:150px 1fr;gap:8px 14px;margin:12px 0 0;font-size:12px}dt{font-weight:650}dd{margin:0;color:var(--muted)}.empty{padding:10px;color:var(--muted);font-size:12px}
+@media(max-width:1100px){.layout{grid-template-columns:150px minmax(0,1fr)}.decision{grid-template-columns:1fr 1fr}.decision>div:nth-child(2){border-right:0}.decision>div:nth-child(3),.decision>div:nth-child(4){border-top:1px solid var(--line)}.metrics{grid-template-columns:1fr}.four{grid-template-columns:1fr 1fr}.controls{grid-template-columns:1fr 1fr}.controls>div:last-child{grid-column:1/-1}}
+@media(max-width:700px){.layout{display:block}aside{display:none}main{padding:16px 10px 30px}.top{padding:10px 12px}.brand{font-size:13px}.demo{font-size:10px}.controls{grid-template-columns:1fr}.controls>div:last-child{grid-column:auto}.decision{grid-template-columns:1fr;padding:10px}.decision>div{border-right:0;border-top:1px solid var(--line)}.decision>div:first-child{border-top:0}.four,.two{grid-template-columns:1fr}.panel{padding:12px}.metric-row{grid-template-columns:100px minmax(0,1fr);gap:6px}.barrow{grid-template-columns:55px minmax(0,1fr) 48px;font-size:10px}.box{height:240px}.box.small{height:185px}.funnel td:nth-child(2){min-width:120px}details dl{grid-template-columns:1fr;gap:4px}dd{margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="topbar"><div class="topbar-in">
-  <div class="logo" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 6"/><polyline points="15 6 21 6 21 12"/></svg></div>
-  <h1 class="title">신규 슬롯 성과 평가</h1>
-  <div class="asof num">합성 데이터 · <b id="asof"></b></div>
-</div></header>
-
-<main class="wrap">
-  <section class="params" aria-label="파라미터">
-    <div class="param"><label for="sel">금주 오픈 슬롯</label><select id="sel"></select></div>
-    <div class="param"><span class="pl">전주 오픈 슬롯</span><div class="pv" id="p-prev"></div></div>
-    <div class="param"><span class="pl">기준 슬롯 (최근 8개)</span><div class="pv" id="p-base"></div><div class="ps">가상 기준 슬롯 · 비교용 합성 데이터</div></div>
-  </section>
-
-  <section class="card verdict" aria-label="추가 출시 판정">
-    <div class="v-head">
-      <span class="v-badge" id="v-badge"></span>
-      <div class="v-sum" id="v-sum"></div>
-    </div>
-    <div class="sec"><div class="sec-h"><div><div class="sec-t">출시 2일차 추가 출시 판단</div><div class="sec-s">예시 기준: 두 지표가 모두 최근 8개 가상 슬롯 중앙값을 하회할 경우 추가 출시 검토</div></div><span class="k-chip n">판정 예시</span></div><div class="tbl-wrap"><table><thead><tr><th>판단 지표</th><th>신규 슬롯</th><th>비교 중앙값</th><th>차이</th><th>상태</th></tr></thead><tbody id="decision-body"></tbody></table></div><p class="foot">스핀 비중 유지율 = 2일차 스핀 비중 ÷ 1일차 스핀 비중 × 100. 판단 기준과 수치는 데모용 예시이며 실제 운영 기준이 아닙니다.</p></div><div class="rule">보조 지표 · 출시 이후 매출 비중 흐름 및 누적 플레이</div><div class="kpis" id="kpis"></div>
-  </section>
-
-
-  <section class="card sec" id="s1">
-    <div class="sec-h">
-      <div><div class="sec-t"><i>1</i>시간 단위 매출 비중 흐름 (6시간 이동평균)</div>
-      <div class="sec-s">오픈 후 경과 시간별 · 매출 비중 = 해당 슬롯 매출 ÷ 같은 시간 전체 슬롯 매출 (%)</div></div>
-      <div class="legend" id="lg1"></div>
-    </div>
-    <div class="chart-box"><canvas id="c1" aria-label="시간 단위 매출 비중 흐름"></canvas></div>
-  </section>
-
-  <div class="note"><span aria-hidden="true">※</span><span>모든 슬롯, 기간, 수치는 가상의 예시입니다. 실제 운영 데이터 및 내부 서비스와 연결되지 않습니다.</span></div>
-
-  <div class="two">
-    <section class="card sec" id="s2">
-      <div class="sec-t"><i>2</i>오픈 후 누적 AU · 스핀 비교</div>
-      <div class="sec-s" style="margin-bottom:12px" id="s2sub"></div>
-      <div id="bul"></div>
-      <div class="foot">같은 경과 시간 기준 최근 8개 슬롯 평균보다 낮으면 최근 슬롯 대비 영향력이 약한 것으로 판단. 회색 선 = 최근 8개 슬롯 범위(최소~최대).</div>
-    </section>
-    <section class="card sec" id="s3">
-      <div class="sec-t"><i>3</i>일별 매출 비중</div>
-      <div class="sec-s" style="margin-bottom:8px">오픈일 기준 D+0 ~ D+13 · 일평균 (%) · “–” = 아직 도달하지 않은 일자</div>
-      <div class="tbl-wrap"><table id="t3"></table></div>
-    </section>
-  </div>
-
-  <section class="card sec" id="s4">
-    <div class="sec-h">
-      <div><div class="sec-t"><i>4</i>스핀 구간별 유저 수 (리텐션)</div>
-      <div class="sec-s"><b>% Previous</b> = 직전 구간 유저 중 해당 구간에 도달한 비율. 예) spin_100의 % Previous가 27%이면, spin_50 이상 유저 중 27%가 100회 이상 플레이.</div></div>
-    </div>
-    <div class="tbl-wrap"><table id="t4"></table></div>
-  </section>
-
-  <section class="card sec" id="s5">
-    <div class="sec-h">
-      <div><div class="sec-t"><i>5</i>스핀 단계별 ARPU · 결제 전환율 · 승률(RTP) · 단위 승률</div>
-      <div class="sec-s">가로축 = 스핀 구간(누적 스핀 도달 기준) · 금주 슬롯과 기준 슬롯(최근 8개 평균) 비교</div></div>
-      <div class="legend" id="lg5"></div>
-    </div>
-    <div class="four">
-      <div><div class="mini-t">ARPU<span>달러</span></div><div class="chart-box sm"><canvas id="c5a"></canvas></div></div>
-      <div><div class="mini-t">결제 전환율<span>%</span></div><div class="chart-box sm"><canvas id="c5b"></canvas></div></div>
-      <div><div class="mini-t">승률 (RTP)<span>누적 %</span></div><div class="chart-box sm"><canvas id="c5c"></canvas></div></div>
-      <div><div class="mini-t">단위 승률<span>구간별 %</span></div><div class="chart-box sm"><canvas id="c5d"></canvas></div></div>
-    </div>
-    <div class="foot">단위 승률은 해당 구간 내 스핀만 집계하므로 스핀 수가 적은 초반에 변동이 크고 이후 수렴.</div>
-  </section>
-
-  <section class="card sec" id="s6">
-    <div class="sec-h">
-      <div><div class="sec-t"><i>6</i>큐레이션별 매출 비중 · 스핀 비중</div>
-      <div class="sec-s">최근 14일 일별 · 전체 슬롯 대비 100% 기준 · 금주 슬롯 오픈일 표시(*)</div></div>
-      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div class="legend" id="lg6"></div><button class="tbtn" id="tg6" aria-pressed="false">표로 보기</button></div>
-    </div>
-    <div class="two" id="s6c">
-      <div><div class="mini-t">매출 비중<span>%</span></div><div class="chart-box md"><canvas id="c6a"></canvas></div></div>
-      <div><div class="mini-t">스핀 비중<span>%</span></div><div class="chart-box md"><canvas id="c6b"></canvas></div></div>
-    </div>
-    <div class="two hide" id="s6t"><div class="tbl-wrap"><table id="t6a"></table></div><div class="tbl-wrap"><table id="t6b"></table></div></div>
-  </section>
-</main>
-<div class="demo-banner">DEMO · 합성 데이터</div>
+<header class="top"><div class="brand"><span class="logo" aria-hidden="true">C</span> Contents Analytics</div><span class="demo">PORTFOLIO DEMO · 합성 데이터</span></header>
+<div class="layout">
+<aside aria-label="섹션 이동"><div class="navtitle">SLOT PERFORMANCE</div><a href="#monitor">Game Monitor</a><a href="#revenue">매출 비중 흐름</a><a href="#engagement">플레이 지표</a><a href="#retention">스핀 구간별 유저 수</a><a href="#payment">결제 · 승률</a><a href="#curation">큐레이션 성과</a></aside>
+<main id="monitor">
+<h1>Game Monitor</h1><p class="intro">신규 콘텐츠 출시 후 2주간, 동일 경과 시간 기준으로 기존 콘텐츠와 성과를 비교합니다.</p>
+<div class="controls">
+<div class="panel"><div class="label">슬롯 선택</div><select id="scenario" class="slot" aria-label="가상 슬롯 시나리오"></select><p class="context muted" id="statusline"></p><div class="controlrow"><span class="muted">차트 구간</span><div class="toggles"><button id="rangeNow" aria-pressed="true" type="button">지금까지</button><button id="rangeAll" aria-pressed="false" type="button">2주 전체</button></div></div></div>
+<div class="panel"><div class="label">비교 대상 · 오픈 후 같은 시점</div><div class="comp-line"><i class="sw prev"></i><b>직전 출시 슬롯</b><span class="muted">가상 비교 슬롯</span></div><div class="comp-line"><i class="sw band"></i><b>직전 8개 슬롯</b><span class="muted">중앙값 및 최소~최대 범위</span></div></div>
+<div class="panel"><div class="label">데이터 기준</div><div class="datebig" id="elapsed"></div><p class="muted">고정된 합성 시나리오</p></div>
+</div>
+<section class="panel decision" aria-label="추가 출시 판단">
+<div><p class="caption">추가 출시 판정</p><div class="verdict-line"><span class="pill" id="verdict"></span><span class="muted" id="verdictContext"></span></div><p id="verdictReason"></p></div>
+<div><p class="caption"><span class="letter">A</span>1~2일차 연관 매출 비중</p><div class="value" id="aValue"></div><div class="gauge" id="aGauge"></div><p class="muted" id="aDetail"></p></div>
+<div><p class="caption"><span class="letter">B</span>2일차 ÷ 1일차 스핀 수</p><div class="value" id="bValue"></div><div class="gauge" id="bGauge"></div><p class="muted" id="bDetail"></p></div>
+<div><p class="caption">판정 기준 · 예시</p><div class="rulelist" id="rules"></div></div>
+<p class="decision-note">두 지표의 중앙값 대비 비율로 판단합니다. 임계값과 데이터는 설명을 위해 가상으로 설정했으며 실제 운영 정책과 다릅니다.</p>
+</section>
+<div class="section-head"><h2>대표 지표 · 보조 지표</h2><p>선택 슬롯과 직전 슬롯, 직전 8개 슬롯의 중앙값을 동일 경과 시간에 비교합니다.</p></div>
+<div class="metrics"><div class="panel"><div class="label">대표 지표 · 직전 8개 중앙값 대비 증감</div><div id="metricRows"></div></div><div class="panel"><div class="label">보조 지표</div><div class="tablewrap"><table class="aux"><thead><tr><th>지표</th><th>선택 슬롯</th><th>직전 슬롯</th><th>8개 중앙값</th></tr></thead><tbody id="auxRows"></tbody></table></div></div></div>
+<section id="revenue"><div class="section-head"><h2><span class="number">1</span>매출 비중 흐름</h2><p>출시 이후 연관 매출 비중의 변화를 시간별·일별로 확인합니다.</p></div><div class="panel"><div class="charthead"><div class="legend sharedLegend"></div><div class="toggles"><button id="hourly" aria-pressed="true" type="button">시간별</button><button id="daily" aria-pressed="false" type="button">일별</button></div></div><div class="box"><canvas id="revChart" aria-label="매출 비중 비교 차트"></canvas></div></div></section>
+<section id="engagement"><div class="section-head"><h2><span class="number">2</span>방문 비율 · 스핀 점유율 · 단위 승률</h2><p>방문 유저 수, 플레이 비중, 유저당 플레이 횟수와 단위 승률의 누적 흐름을 비교합니다.</p></div><div class="panel"><div class="charthead"><div class="legend sharedLegend"></div></div><div class="four"><div class="plot"><h3>방문 비율</h3><div class="box small"><canvas id="visitChart" aria-label="방문 비율"></canvas></div></div><div class="plot"><h3>스핀 점유율</h3><div class="box small"><canvas id="shareChart" aria-label="스핀 점유율"></canvas></div></div><div class="plot"><h3>1인당 스핀 수</h3><div class="box small"><canvas id="perChart" aria-label="1인당 스핀 수"></canvas></div></div><div class="plot"><h3>단위 승률</h3><div class="box small"><canvas id="rtpChart" aria-label="단위 승률"></canvas></div></div></div></div></section>
+<section id="retention"><div class="section-head"><h2><span class="number">3</span>스핀 구간별 유저 수</h2><p>% Max = 첫 구간 대비 도달 비율 · % Previous = 직전 구간 대비 도달 비율</p></div><div class="panel"><div class="charthead"><div class="legend"><span><i class="dot"></i>선택 슬롯</span><span><i class="sw med"></i>직전 8개 중앙값</span></div></div><div class="tablewrap"><table class="funnel"><thead><tr><th rowspan="2">스핀 수</th><th rowspan="2">유저 수 비교</th><th class="group" colspan="2">유저 수</th><th class="group" colspan="2">% Max</th><th class="group" colspan="2">% Previous</th><th rowspan="2">차이</th></tr><tr><th>선택 슬롯</th><th>8개 중앙값</th><th>선택 슬롯</th><th>8개 중앙값</th><th>선택 슬롯</th><th>8개 중앙값</th></tr></thead><tbody id="funnelRows"></tbody></table></div></div></section>
+<section id="payment"><div class="section-head"><h2><span class="number">4</span>스핀 스텝별 결제 · 승률</h2><p>100회 단위로 나눈 플레이 구간별 유저당 결제액, 결제 전환율, 승률을 비교합니다. 연한 선은 표본이 적은 구간입니다.</p></div><div class="panel"><div class="charthead"><div class="legend"><span><i class="sw"></i>선택 슬롯</span><span><i class="sw med"></i>직전 8개 중앙값</span><span><i class="sw" style="opacity:.3"></i>적은 표본 구간</span></div></div><div class="two"><div class="plot"><h3>ARPU</h3><div class="box medium"><canvas id="arpuChart" aria-label="스핀 구간별 ARPU"></canvas></div></div><div class="plot"><h3>결제 전환율</h3><div class="box medium"><canvas id="convChart" aria-label="스핀 구간별 결제 전환율"></canvas></div></div><div class="plot"><h3>승률</h3><div class="box medium"><canvas id="winChart" aria-label="스핀 구간별 승률"></canvas></div></div><div class="plot"><h3>단위 승률</h3><div class="box medium"><canvas id="unitChart" aria-label="스핀 구간별 단위 승률"></canvas></div></div></div></div></section>
+<section id="curation"><div class="section-head"><h2><span class="number">5</span>큐레이션별 매출 · 스핀 비중</h2><p>최근 28일, 추천 영역에 노출된 콘텐츠가 전체 서비스에서 차지한 비중입니다.</p></div><div class="panel"><div class="charthead"><div class="legend" id="curationLegend"></div></div><div class="two"><div class="plot"><h3>매출 비중</h3><div class="box medium"><canvas id="curRevenue" aria-label="큐레이션별 매출 비중"></canvas></div></div><div class="plot"><h3>스핀 비중</h3><div class="box medium"><canvas id="curSpins" aria-label="큐레이션별 스핀 비중"></canvas></div></div></div></div></section>
+<details class="panel bottom"><summary>지표 정의</summary><dl><dt>연관 매출 비중</dt><dd>해당 콘텐츠 관련 매출 ÷ 같은 기간 전체 매출.</dd><dt>방문 비율</dt><dd>선택 콘텐츠 플레이 유저 ÷ 전체 플레이 유저.</dd><dt>스핀 점유율</dt><dd>선택 콘텐츠 플레이 횟수 ÷ 전체 플레이 횟수.</dd><dt>유저당 스핀 수</dt><dd>누적 플레이 횟수 ÷ 누적 활성 유저 수.</dd><dt>ARPU</dt><dd>해당 구간 유저 1인당 평균 결제액.</dd><dt>결제 전환율</dt><dd>해당 구간의 결제 유저 ÷ 해당 구간 전체 유저.</dd><dt>승률 / 단위 승률</dt><dd>베팅 재화 대비 지급 재화 비율와 베팅 크기를 표준화한 지표의 데모 표현.</dd></dl></details>
+<p class="intro" style="margin-top:13px">모든 콘텐츠명·수치·기간·판정 기준은 가상의 예시입니다. 사내 시스템과 연결되지 않는 독립형 포트폴리오 데모입니다.</p>
+</main></div>
 <script>
-/*
- * 신규 슬롯 트래킹 대시보드 · 데모 데이터 생성기
- * 목적  : 시나리오 3종(약세/강세/평균)의 합성 데이터를 시드 고정 난수로 생성한다(스크린샷 재현성).
- * 입력  : 없음(전부 이 파일의 파라미터로 생성). 실제 슬롯 번호·수치와 무관한 가상 값.
- * 출력  : window.SLOT_DATA = { scenarios: [...] }
- * 비고  : 외부 요청 없음. app.js 가 이 객체를 읽어 렌더링한다.
- */
-(function () {
-  'use strict';
-
-  // 시드 고정 난수(mulberry32) — 같은 시드면 항상 같은 값
-  function rng(seed) {
-    var a = seed >>> 0;
-    return function () {
-      a = (a + 0x6D2B79F5) >>> 0;
-      var t = a;
-      t = Math.imul(t ^ (t >>> 15), t | 1);
-      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-  }
-
-  var HOURS = 336;                                   // 오픈 후 14일
-  var STEPS = [1, 10, 50, 100, 200, 500, 1000, 2000]; // 스핀 구간
-  var CATS = ['신규', '인기', '추천', '분류 A', '기타'];
-
-  // 시간당 매출 비중 원시값(%): 급상승 후 지수 감쇠 + 하루 주기 리플 + 잔잔한 잡음
-  function hourlyShare(p, rand) {
-    var out = [];
-    for (var t = 0; t <= HOURS; t++) {
-      var rise = 1 - Math.exp(-(t + 0.5) / p.rise);
-      var decay = Math.exp(-Math.max(0, t - p.t0) / p.tau);
-      var base = p.F + (p.P - p.F) * rise * decay;
-      var ripple = 1 + 0.05 * Math.sin(2 * Math.PI * (t + 3) / 24) + (rand() - 0.5) * 0.06;
-      out.push(base * ripple);
-    }
-    return out;
-  }
-
-  // 6시간 이동평균(초반 6시간 미만 구간은 가용 구간 평균)
-  function ma6(arr) {
-    return arr.map(function (_, i) {
-      var s = 0, n = 0;
-      for (var k = Math.max(0, i - 5); k <= i; k++) { s += arr[k]; n++; }
-      return s / n;
-    });
-  }
-
-  function mean(a) { return a.reduce(function (x, y) { return x + y; }, 0) / a.length; }
-  function r1(x) { return Math.round(x * 10) / 10; }
-
-  // 누적 AU / 스핀 곡선(경과 시간 t 기준, 슬롯별 배율 a·b)
-  function cumAU(t, a) { return a * (52000 * (1 - Math.exp(-t / 16)) + 22000 * (1 - Math.exp(-t / 160))); }
-  function cumSpin(t, b) { return b * 9.6e6 * (1 - Math.exp(-t / 70)) * (0.55 + 0.45 * (1 - Math.exp(-t / 24))); }
-
-  // 스핀 단계별 기준(8개 평균) 곡선
-  var BASE = {
-    prev: [1, 0.80, 0.62, 0.74, 0.69, 0.51, 0.46, 0.42],            // % Previous
-    arpu: [0.05, 0.38, 1.10, 1.92, 3.20, 6.40, 11.60, 18.80],       // 달러
-    conv: [1.2, 3.4, 6.7, 9.6, 13.0, 19.0, 25.5, 32.0],             // %
-    rtp: [95.6, 96.9, 95.8, 96.5, 96.0, 96.4, 96.1, 96.2]           // 누적 승률 %
-  };
-
-  var DEFS = [
-    {
-      key: 'weak', tab: '약세 · 오픈 후 48시간',
-      label: '가상 슬롯 A', prevLabel: '가상 비교 슬롯 A', baseRange: '가상 기준 슬롯 8개',
-      openWd: '화', openDate: '2024-01-02', asof: '오픈 후 48시간', now: 48,
-      cur: { P: 6.3, F: 1.9, rise: 2.6, t0: 5, tau: 20 },
-      f: { au: 0.76, sp: 0.80, prev: 0.88, arpu: 0.78, conv: 0.86, rtp: -0.9 }, seed: 11
-    },
-    {
-      key: 'strong', tab: '강세 · 오픈 후 48시간',
-      label: '가상 슬롯 B', prevLabel: '가상 비교 슬롯 B', baseRange: '가상 기준 슬롯 8개',
-      openWd: '화', openDate: '2024-02-06', asof: '오픈 후 48시간', now: 48,
-      cur: { P: 12.9, F: 3.6, rise: 2.8, t0: 7, tau: 62 },
-      f: { au: 1.24, sp: 1.20, prev: 1.10, arpu: 1.22, conv: 1.15, rtp: 0.5 }, seed: 23
-    },
-    {
-      key: 'avg', tab: '평균 · 오픈 후 7일',
-      label: '가상 슬롯 C', prevLabel: '가상 비교 슬롯 C', baseRange: '가상 기준 슬롯 8개',
-      openWd: '화', openDate: '2024-03-05', asof: '오픈 후 168시간', now: 168,
-      cur: { P: 9.0, F: 2.9, rise: 2.7, t0: 7, tau: 52 },
-      f: { au: 1.02, sp: 0.99, prev: 1.02, arpu: 1.03, conv: 1.01, rtp: 0.1 }, seed: 37
-    }
-  ];
-
-  function build(d) {
-    var R = rng(d.seed * 1000 + 7);
-    var now = d.now;
-
-    // 최근 8개 슬롯(개별 파라미터는 평균 주변에서 시드 난수로 분산)
-    var slots = [];
-    for (var i = 0; i < 8; i++) {
-      var p = {
-        P: 7.6 + R() * 2.6,            // 초반 최고 비중 7.6~10.2
-        F: 2.3 + R() * 1.2,
-        rise: 2.2 + R() * 1.2,
-        t0: 5 + R() * 5,
-        tau: 30 + R() * 22
-      };
-      var raw = hourlyShare(p, rng(d.seed * 100 + i));
-      slots.push({
-        raw: raw, ma: ma6(raw),
-        a: 0.86 + R() * 0.30, b: 0.86 + R() * 0.30
-      });
-    }
-    // 전주 슬롯 = 8개 중 가장 최근(마지막) 슬롯
-    var prevSlot = slots[7];
-
-    var curRaw = hourlyShare(d.cur, rng(d.seed * 100 + 99));
-    var curMa = ma6(curRaw);
-
-    // 시간별 평균·최소·최대(이동평균 기준)
-    var avg = [], lo = [], hi = [];
-    for (var t = 0; t <= HOURS; t++) {
-      var vs = slots.map(function (s) { return s.ma[t]; });
-      avg.push(mean(vs)); lo.push(Math.min.apply(null, vs)); hi.push(Math.max.apply(null, vs));
-    }
-
-    // 판정용 지표: 초반 최고치 / 현재 / 최고치 대비 하락(비율) / 누적 AU·스핀
-    function metrics(ma, t) {
-      var pk = Math.max.apply(null, ma.slice(0, t + 1));
-      var cu = ma[t];
-      return { peak: pk, cur: cu, dropPp: pk - cu, dropPct: (pk - cu) / pk * 100 };
-    }
-    var cm = metrics(curMa, now);
-    var sm = slots.map(function (s) { return metrics(s.ma, now); });
-    function rng2(key) {
-      var v = sm.map(function (x) { return x[key]; });
-      return { avg: mean(v), min: Math.min.apply(null, v), max: Math.max.apply(null, v) };
-    }
-    var M = {
-      cur: cm, peak: rng2('peak'), now: rng2('cur'), dropPp: rng2('dropPp'), dropPct: rng2('dropPct')
-    };
-    var auV = slots.map(function (s) { return cumAU(now, s.a); });
-    var spV = slots.map(function (s) { return cumSpin(now, s.b); });
-    var AU = { cur: cumAU(now, d.f.au), avg: mean(auV), min: Math.min.apply(null, auV), max: Math.max.apply(null, auV) };
-    var SP = { cur: cumSpin(now, d.f.sp), avg: mean(spV), min: Math.min.apply(null, spV), max: Math.max.apply(null, spV) };
-
-    // 일별 매출 비중 D+0..D+13(해당 24시간 원시값 평균). reached: 0 미도달 / 1 진행 중 / 2 완료
-    var prevNow = Math.min(HOURS, now + 168);                   // 전주 슬롯 경과 시간(7일 먼저 오픈) — 이후는 아직 없는 데이터
-    var daily = [];
-    for (var k = 0; k < 14; k++) {
-      var a0 = k * 24, a1 = a0 + 23;
-      var reached = now >= a1 ? 2 : (now >= a0 ? 1 : 0);
-      var part = function (raw, lim) { return mean(raw.slice(a0, Math.min(a1, lim) + 1)); };
-      var cv = reached ? part(curRaw, now) : null;
-      var prevReached = prevNow >= a1 ? 2 : (prevNow >= a0 ? 1 : 0);
-      var pv = prevReached ? part(prevSlot.raw, prevNow) : null;
-      var av = mean(slots.map(function (s) { return part(s.raw, HOURS); }));
-      daily.push({ d: k, cur: cv, prev: pv, avg: av, reached: reached, prevReached: prevReached });
-    }
-
-    // 스핀 구간별 유저 수(리텐션)
-    function chain(first, prevRatios) {
-      var users = [first], pct = [100], pv2 = [null];
-      for (var j = 1; j < STEPS.length; j++) {
-        users.push(Math.round(users[j - 1] * prevRatios[j]));
-        pv2.push(prevRatios[j] * 100);
-        pct.push(users[j] / first * 100);
-      }
-      return { users: users, pctFirst: pct, pctPrev: pv2 };
-    }
-    var ratiosCur = BASE.prev.map(function (v, j) { return j === 0 ? 1 : Math.min(0.97, v * d.f.prev * (1 + (R() - 0.5) * 0.06)); });
-    var ratiosAvg = BASE.prev.map(function (v, j) { return j === 0 ? 1 : v; });
-    var ret = { cur: chain(Math.round(AU.cur), ratiosCur), avg: chain(Math.round(AU.avg), ratiosAvg) };
-
-    // 스핀 단계별 ARPU·전환율·승률·단위 승률: 평균=매끈, 금주=배율+완만한 잡음(초반일수록 큼)
-    var R2 = rng(d.seed * 31 + 5);
-    var steps = { arpu: { cur: [], base: [] }, conv: { cur: [], base: [] }, rtp: { cur: [], base: [] }, unit: { cur: [], base: [] } };
-    STEPS.forEach(function (s, j) {
-      var damp = 1 / Math.sqrt(s / 4 + 1);                      // 스핀이 적을수록 잡음 큼
-      var cn = function (amp) { return (R2() - 0.5) * 2 * amp * damp; };
-      steps.arpu.base.push(BASE.arpu[j]);
-      steps.arpu.cur.push(BASE.arpu[j] * d.f.arpu * (1 + cn(0.18)));
-      steps.conv.base.push(BASE.conv[j]);
-      steps.conv.cur.push(BASE.conv[j] * d.f.conv * (1 + cn(0.14)));
-      steps.rtp.base.push(BASE.rtp[j]);
-      steps.rtp.cur.push(BASE.rtp[j] + d.f.rtp + cn(2.4));
-      // 단위 승률: 직전 구간 대비 스핀 구간의 승률(누적보다 변동 큼, 후반에 수렴)
-      var ub = 96.2 + Math.sin(j * 1.7) * 2.4 * damp * 1.5;
-      steps.unit.base.push(ub);
-      steps.unit.cur.push(96.0 + d.f.rtp + cn(13) + Math.cos(j * 1.3) * 1.2 * damp * 3);
-    });
-
-    // 큐레이션별 매출·스핀 비중(최근 14일, 오픈일부터 NEW 비중 상승)
-    var day0 = new Date(Date.UTC(+d.openDate.slice(0, 4), +d.openDate.slice(5, 7) - 1, +d.openDate.slice(8, 10)));
-    var nowDay = Math.floor((now) / 24);                          // 오픈일 기준 경과 일수
-    var dates = [], openIdx = -1;
-    for (var q = 13; q >= 0; q--) {
-      var dt = new Date(day0.getTime() + (nowDay - q) * 86400000);
-      var mm = ('0' + (dt.getUTCMonth() + 1)).slice(-2), dd = ('0' + dt.getUTCDate()).slice(-2);
-      dates.push(mm + '-' + dd);
-      if (nowDay - q === 0) openIdx = 13 - q;
-    }
-    var R3 = rng(d.seed * 53 + 9);
-    function cur6(base, newBoost) {
-      return dates.map(function (_, idx) {
-        var v = base.map(function (b) { return b * (1 + (R3() - 0.5) * 0.08); });
-        if (idx >= openIdx && openIdx >= 0) {
-          var boost = newBoost * Math.exp(-(idx - openIdx) / 6);
-          v[0] += boost;
-        }
-        var sum = v.reduce(function (x, y) { return x + y; }, 0);
-        return v.map(function (x) { return r1(x / sum * 1000) / 10 * 1; }).map(function (x) { return Math.round(x * 10) / 10; });
-      });
-    }
-    var cur = {
-      rev: cur6([13, 31, 24, 19, 13], d.key === 'strong' ? 9 : d.key === 'weak' ? 3 : 5.5),
-      spin: cur6([15, 30, 12, 27, 16], d.key === 'strong' ? 7 : d.key === 'weak' ? 2 : 4)
-    };
-
-
-    // Example decision only: all values are synthetic; no real operational thresholds.
-    function median(xs) { var a=xs.slice().sort(function(a,b){return a-b;}); return (a[(a.length-1)>>1]+a[a.length>>1])/2; }
-    function first48(raw) { return mean(raw.slice(0,48)); }
-    function spinSeries(raw,seed) { var r=rng(seed);return raw.slice(0,48).map(function(v){return v*(0.95+r()*0.1);}); }
-    function dayRetention(raw) { return 100*mean(raw.slice(24,48))/mean(raw.slice(0,24)); }
-    var decision={rev:first48(curRaw),revBase:median(slots.map(function(x){return first48(x.raw);})),spin:dayRetention(spinSeries(curRaw,d.seed*73+5)),spinBase:median(slots.map(function(x,i){return dayRetention(spinSeries(x.raw,d.seed*73+i+99));})),ready:now>=48};
-
-    return {
-      decision:decision,
-      key: d.key, tab: d.tab, label: d.label, prevLabel: d.prevLabel, baseRange: d.baseRange,
-      asof: d.asof, now: now, openWd: d.openWd, openDate: d.openDate,
-      curMa: curMa.slice(0, now + 1), prevMa: prevSlot.ma.slice(0, prevNow + 1), avg: avg, lo: lo, hi: hi,
-      M: M, AU: AU, SP: SP, daily: daily, ret: ret, steps: steps, stepLabels: STEPS,
-      cur: cur, dates: dates, openIdx: openIdx, cats: CATS
-    };
-  }
-
-  window.SLOT_DATA = { scenarios: DEFS.map(build) };
+(function(){
+'use strict';
+const C={cur:'#5944d6',prev:'#278e83',med:'#8992a3',band:'rgba(137,146,163,.20)',grid:'#eceef2',tick:'#87909e'};
+const N=336, LIMIT_A=90, CRITICAL_A=70, LIMIT_B=95;
+const cases=[
+ {name:'가상 슬롯 A · 유지',hours:176,ar:118,br:107,vis:1.07,spin:1.10,pay:1.04,rtp:-.18,seed:31},
+ {name:'가상 슬롯 B · 실행',hours:58,ar:80,br:79,vis:.79,spin:.76,pay:.86,rtp:.1,seed:53},
+ {name:'가상 슬롯 C · 관찰',hours:80,ar:84,br:108,vis:.88,spin:.86,pay:.97,rtp:.15,seed:79},
+ {name:'가상 슬롯 D · 실행(매출 약세)',hours:55,ar:62,br:104,vis:.72,spin:.70,pay:.81,rtp:-.4,seed:97}
+];
+const $=id=>document.getElementById(id), avg=a=>a.reduce((s,x)=>s+x,0)/a.length, sum=a=>a.reduce((s,x)=>s+x,0), clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const median=a=>{const x=a.slice().sort((a,b)=>a-b),i=Math.floor(x.length/2);return x.length%2?x[i]:(x[i-1]+x[i])/2};
+const fmt=(x,n=1)=>Number(x).toFixed(n), pct=(x,n=1)=>fmt(x,n)+'%', num=x=>Math.round(x).toLocaleString('en-US'), signed=(x,n=1)=>(x>=0?'+':'−')+fmt(Math.abs(x),n), pctDiff=(x,y)=>(x/y-1)*100;
+function rng(seed){let a=seed>>>0;return()=>{a=(Math.imul(a,1664525)+1013904223)>>>0;return a/4294967296}}
+const indexes=Array.from({length:N},(_,i)=>i), thresholds=[1,10,50,100,200,500,1000,2000,3000,5000], stepLabels=Array.from({length:50},(_,i)=>(i+1)*100);
+function profile(seed,scale=1,vis=1,spin=1,pay=1,rtp=0){
+ const r=rng(seed),rev=[],spins=[],au=[],allAu=[],allSpins=[],rtpHour=[];
+ for(const h of indexes){
+  const rise=1-Math.exp(-(h+1)/5),decay=Math.exp(-Math.max(0,h-11)/(62+seed%19)),pulse=1+.1*Math.sin(h/24*Math.PI*2+.8);
+  const tail=2.3+seed%7*.1;
+  rev.push((tail+8.1*rise*decay)*pulse*scale*(.88+r()*.24));
+  const total=1050000*(1+.11*Math.sin(h/24*Math.PI*2+.4));
+  allSpins.push(total);
+  spins.push(total*(.011+.027*rise*Math.exp(-h/160))*spin*(.92+r()*.16));
+  au.push((15500*(1-Math.exp(-(h+1)/12))+13800*(1-Math.exp(-(h+1)/155)))*vis);
+  allAu.push(111000+56000*(1-Math.exp(-(h+1)/180)));
+  rtpHour.push(94.2+rtp+1.9*(1-Math.exp(-h/24))+(r()-.5)*3.4/Math.sqrt(1+h/10));
+ }
+ return {rev,spins,au,allAu,allSpins,rtpHour,pay,seed};
+}
+const ref=Array.from({length:8},(_,i)=>profile(201+i*17,.87+i*.038,.92+i*.025,.91+i*.026,.9+i*.032,(i-3.5)*.12));
+const prev=ref[7];
+const rev48=p=>avg(p.rev.slice(0,48));
+const spinRatio=p=>sum(p.spins.slice(24,48))/sum(p.spins.slice(0,24));
+const baseA=median(ref.map(rev48)),baseB=median(ref.map(spinRatio));
+function make(c){
+ const p=profile(c.seed,1,c.vis,c.spin,c.pay,c.rtp);
+ const factor=baseA*c.ar/100/rev48(p);p.rev=p.rev.map(v=>v*factor);
+ const ratio=baseB*c.br/100/spinRatio(p);p.spins=p.spins.map((v,i)=>i>=24&&i<48?v*ratio:i>=48?v*(1+(ratio-1)*Math.exp(-(i-48)/36)):v);
+ return p;
+}
+const selected=cases.map(make);
+const verdict=(a,b)=>a<CRITICAL_A?{key:'critical',label:'실행',cls:'act',reason:'매출 비중이 예시 하한을 밑돌았습니다.'}:a<LIMIT_A&&b<LIMIT_B?{key:'both',label:'실행',cls:'act',reason:'매출 비중과 스핀 유지율이 모두 예시 기준을 밑돌았습니다.'}:a<LIMIT_A?{key:'watch',label:'관찰',cls:'watch',reason:'매출 비중이 기준보다 낮아 추가 관찰이 필요합니다.'}:{key:'keep',label:'유지',cls:'keep',reason:'매출 비중이 기준 이상으로 추가 출시를 검토하지 않습니다.'};
+const windowMean=(arr,n)=>arr.map((_,i)=>avg(arr.slice(Math.max(0,i-n+1),i+1)));
+function cumulative(p){
+ let sp=0,all=0,weighted=0;const visit=[],share=[],per=[],rtp=[];
+ for(let i=0;i<N;i++){sp+=p.spins[i];all+=p.allSpins[i];weighted+=p.spins[i]*p.rtpHour[i];visit.push(p.au[i]/p.allAu[i]*100);share.push(sp/all*100);per.push(sp/p.au[i]);rtp.push(weighted/sp);}
+ return {visit,share,per,rtp,rev:windowMean(p.rev,6)};
+}
+const rc=ref.map(cumulative),pc=cumulative(prev),sc=selected.map(cumulative);
+function summary(p,q,h){
+ const i=h-1;return {rev:avg(p.rev.slice(0,h)),visit:q.visit[i],share:q.share[i],rtp:q.rtp[i],au:p.au[i],spins:sum(p.spins.slice(0,h)),per:q.per[i],reach:clamp(.42+(p.pay-1)*.18,.25,.7)*100,conv:clamp(13.5*p.pay,2,40)};
+}
+function medObj(rows){const o={};Object.keys(rows[0]).forEach(k=>o[k]=median(rows.map(x=>x[k])));return o}
+function bars(id,vals,labels,isRtp,rngVals){
+ const colors=[C.cur,C.prev,C.med],max=Math.max(...vals)*1.08;
+ const lo=Math.min(...vals,...rngVals)-.35,hi=Math.max(...vals,...rngVals)+.35;
+ const pos=v=>clamp((v-lo)/(hi-lo)*100,0,100);
+ return vals.map((v,i)=>'<div class="barrow"><span>'+labels[i]+'</span>'+(isRtp?'<div class="rtp-track"><i class="rtp-band" style="left:'+pos(rngVals[0])+'%;width:'+(pos(rngVals[1])-pos(rngVals[0]))+'%"></i><i class="rtp-marker" style="left:'+pos(v)+'%;background:'+colors[i]+'"></i></div>':'<div class="track"><i class="fill" style="width:'+(v/max*100)+'%;background:'+colors[i]+'"></i></div>')+'<strong>'+pct(v,isRtp?2:1)+'</strong></div>').join('');
+}
+function gauge(id,v,cut,limit){
+ const pos=x=>clamp(x/160*100,0,100);
+ $(id).innerHTML='<span class="zone red" style="width:'+pos(cut)+'%"></span><span class="zone yellow" style="left:'+pos(cut)+'%;width:'+(pos(limit)-pos(cut))+'%"></span>'+[cut,limit].filter((x,i,a)=>i===0||x!==a[0]).map(x=>'<span class="tick" style="left:'+pos(x)+'%"><b>'+x+'%</b></span>').join('')+'<i class="pointer" style="left:'+pos(v)+'%"></i>';
+}
+function renderDecision(p,h){
+ const a=rev48(p)/baseA*100,b=spinRatio(p)/baseB*100,v=verdict(a,b);
+ $('verdict').className='pill '+v.cls;$('verdict').textContent=v.label;$('verdictContext').textContent='1~2일차 반영';$('verdictReason').textContent=v.reason;
+ $('aValue').textContent=pct(a,0);$('bValue').textContent=pct(b,0);
+ gauge('aGauge',a,CRITICAL_A,LIMIT_A);gauge('bGauge',b,LIMIT_B,LIMIT_B);
+ $('aDetail').textContent='선택 '+pct(rev48(p),2)+' ÷ 중앙값 '+pct(baseA,2);
+ $('bDetail').textContent='선택 '+fmt(spinRatio(p),2)+' ÷ 중앙값 '+fmt(baseB,2);
+ $('rules').innerHTML=[['critical','실행','act','A '+CRITICAL_A+'% 미만'],['both','실행','act','A·B 모두 기준 하회'],['watch','관찰','watch','A만 기준 하회'],['keep','유지','keep','A 기준 이상']].map(x=>'<div class="ruleitem '+(x[0]===v.key?'current':'')+'"><span class="pill '+x[2]+'">'+x[1]+'</span>'+x[3]+'</div>').join('');
+ return v.key;
+}
+function renderSummary(p,q,h){
+ const cur=summary(p,q,h),pr=summary(prev,pc,h),rows=ref.map((x,i)=>summary(x,rc[i],h)),med=medObj(rows),rtps=rows.map(x=>x.rtp);
+ $('metricRows').innerHTML=[['매출 비중','rev'],['방문 비율','visit'],['스핀 점유율','share'],['단위 승률','rtp']].map(([label,key])=>{
+  const isRtp=key==='rtp',val=isRtp?signed(cur[key]-med[key],2)+'%p':signed(pctDiff(cur[key],med[key]))+'%';
+  return '<div class="metric-row"><div><div class="metric-name">'+label+'</div><div class="metric-val">'+val+'</div></div><div>'+bars(key,[cur[key],pr[key],med[key]],['선택 슬롯','직전 슬롯','8개 중앙값'],isRtp,[Math.min(...rtps),Math.max(...rtps)])+'</div></div>';
+ }).join('');
+ $('auxRows').innerHTML=[['1인당 스핀 수','per',x=>num(x)+'회'],['누적 AU','au',x=>num(x)+'명'],['누적 스핀','spins',x=>num(x)+'회'],['100스핀 도달 비율','reach',x=>pct(x)],['결제 전환율','conv',x=>pct(x,2)]].map(([label,k,f])=>'<tr><td>'+label+'</td><td>'+f(cur[k])+'</td><td>'+f(pr[k])+'</td><td>'+f(med[k])+'</td></tr>').join('');
+}
+let charts={},state={index:0,full:false,daily:false};
+function replaceChart(id,config){if(charts[id])charts[id].destroy();charts[id]=new Chart($(id),config);}
+const baseOptions=()=>({responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{padding:9,displayColors:true}},scales:{x:{grid:{display:false},border:{display:false},ticks:{color:C.tick,font:{size:10},maxTicksLimit:8,maxRotation:0}},y:{grid:{color:C.grid},border:{display:false},ticks:{color:C.tick,font:{size:10},maxTicksLimit:6}}}});
+function ds(label,data,color,extra={}){return Object.assign({label,data,borderColor:color,backgroundColor:color,borderWidth:1.8,pointRadius:0,pointHoverRadius:3,tension:.18,spanGaps:false},extra)}
+const weekmark={id:'weekmark',afterDraw(ch){const o=ch.options.plugins.weekmark;if(!o||!o.index||o.index>=ch.data.labels.length)return;const x=ch.scales.x.getPixelForValue(o.index),ctx=ch.ctx,top=ch.chartArea.top,bottom=ch.chartArea.bottom;ctx.save();ctx.strokeStyle='#c8ccd5';ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,bottom);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#87909e';ctx.font='10px sans-serif';ctx.fillText('2주차',x+4,top+12);ctx.restore();}};
+function seriesChart(id,key,cur,pr,refs,h,options={}){
+ const daily=!!options.daily,step=daily?24:3,total=state.full?N:Math.min(N,Math.max(24,h)),samples=[];
+ for(let j=0;j<total;j+=step)samples.push(j);
+ const labels=samples.map(j=>daily?'D+'+Math.floor(j/24):'D+'+Math.floor(j/24)+(j%24?' '+j%24+'h':''));
+ function value(arr,j,limit=N){if(j>=limit)return null;return daily?avg(arr.slice(j,Math.min(j+24,limit))):arr[j];}
+ const curValues=samples.map(j=>value(cur,j,h)),prevValues=samples.map(j=>value(pr,j)),lists=samples.map(j=>refs.map(r=>value(r,j)));
+ const lo=lists.map(x=>Math.min(...x)),hi=lists.map(x=>Math.max(...x)),mid=lists.map(median);
+ const o=baseOptions();o.plugins.tooltip.filter=x=>!x.dataset.hiddenTooltip;o.plugins.tooltip.callbacks={label:i=>i.dataset.label+': '+(options.format||pct)(i.parsed.y)};o.scales.y.ticks.callback=options.format||pct;o.scales.y.beginAtZero=key!=='rtp';o.plugins.weekmark={index:samples.indexOf(168)};
+ if(key==='rtp'){o.scales.y.suggestedMin=92;o.scales.y.suggestedMax=100;}
+ replaceChart(id,{type:'line',plugins:[weekmark],data:{labels,datasets:[ds('하한',lo,'transparent',{hiddenTooltip:true,borderWidth:0,order:5}),ds('비교 범위',hi,'transparent',{hiddenTooltip:true,borderWidth:0,fill:'-1',backgroundColor:C.band,order:5}),ds('8개 중앙값',mid,C.med,{order:4}),ds('직전 슬롯',prevValues,C.prev,{borderDash:[4,3],order:3}),ds('선택 슬롯',curValues,C.cur,{borderWidth:2.5,order:1,pointRadius:ctx=>ctx.dataIndex===curValues.filter(v=>v!==null).length-1?3.5:0})]},options:o});
+}
+function renderTimeCharts(){
+ const i=state.index,h=cases[i].hours,q=sc[i],p=selected[i];
+ seriesChart('revChart','rev',state.daily?p.rev:q.rev,state.daily?prev.rev:pc.rev,state.daily?ref.map(x=>x.rev):rc.map(x=>x.rev),h,{daily:state.daily});
+ for(const [id,k,f] of [['visitChart','visit',pct],['shareChart','share',pct],['perChart','per',x=>num(x)+'회'],['rtpChart','rtp',x=>pct(x,1)]])seriesChart(id,k,q[k],pc[k],rc.map(x=>x[k]),h,{format:f});
+}
+function funnel(p,h){
+ const total=p.au[h-1],f=p.pay;
+ return thresholds.map((t,i)=>i===0?Math.round(total):t===100?Math.round(total*clamp(.42+(f-1)*.18,.25,.7)):Math.round(total*Math.exp(-Math.pow(Math.log1p(t)/5.6,1.8))*(1+(f-1)*.25))).map((v,i,a)=>i?Math.min(v,...a.slice(0,i)):v);
+}
+function renderFunnel(p,h){
+ const a=funnel(p,h),all=ref.map(x=>funnel(x,h)),b=thresholds.map((_,i)=>Math.round(median(all.map(x=>x[i])))),max=Math.max(a[0],b[0])*1.04;
+ $('funnelRows').innerHTML=thresholds.map((t,i)=>{
+ const ap=100*a[i]/a[0],bp=100*b[i]/b[0],an=i?100*a[i]/a[i-1]:null,bn=i?100*b[i]/b[i-1]:null;
+ return '<tr><td>'+num(t)+'회 이상</td><td><div class="funnelbar"><i class="fill" style="background:'+C.cur+';width:'+a[i]/max*100+'%"></i><i class="mid" style="left:'+b[i]/max*100+'%"></i></div></td><td>'+num(a[i])+'명</td><td class="ref">'+num(b[i])+'명</td><td>'+pct(ap)+'</td><td class="ref">'+pct(bp)+'</td><td class="cur">'+(i?pct(an):'—')+'</td><td class="ref">'+(i?pct(bn):'—')+'</td><td>'+(i?signed(an-bn)+'%p':'—')+'</td></tr>';
+ }).join('');
+}
+function stepSeries(p,h){
+ const r=rng(p.seed*19+1),total=p.au[h-1],out={arpu:[],conv:[],win:[],unit:[],counts:[]};
+ for(let j=0;j<stepLabels.length;j++){
+  const x=j+1,n=Math.max(9,Math.round(total*.065*Math.exp(-j/11)));
+  out.counts.push(n);out.arpu.push((3.5*x+12*Math.log1p(x))*p.pay*(.87+r()*.26));
+  out.conv.push(clamp((8+60*(1-Math.exp(-x/17)))*p.pay+(r()-.5)*5,0,95));
+  out.win.push(91+5*(1-Math.exp(-x/6))+(r()-.5)*(11-5*Math.exp(-x/20)));
+  out.unit.push(81+17*(1-Math.exp(-x/3))+(r()-.5)*3.5);
+ }
+ return out;
+}
+function renderPayments(p,h){
+ const a=stepSeries(p,h),rows=ref.map(x=>stepSeries(x,h)),b={};Object.keys(a).forEach(k=>b[k]=stepLabels.map((_,i)=>median(rows.map(x=>x[k][i]))));
+ const labels=stepLabels.map((x,i)=>i===49?'5,000+':num(x));
+ for(const [id,k,f] of [['arpuChart','arpu',x=>'$'+num(x)],['convChart','conv',x=>pct(x,0)],['winChart','win',x=>pct(x,0)],['unitChart','unit',x=>pct(x,0)]]){
+  const o=baseOptions();o.scales.y.ticks.callback=f;o.plugins.tooltip.callbacks={label:i=>i.dataset.label+': '+f(i.parsed.y)};if(k==='conv'){o.scales.y.min=0;o.scales.y.max=100}
+  function line(label,vals,counts,color){return ds(label,vals,color,{segment:{borderColor:ctx=>counts[ctx.p1DataIndex]<100?color+'55':color}})}
+  replaceChart(id,{type:'line',data:{labels,datasets:[line('직전 8개 중앙값',b[k],b.counts,C.med),line('선택 슬롯',a[k],a.counts,C.cur)]},options:o});
+ }
+}
+const cats=['추천 A','신규','인기','추천 B'],catColors=['#278e83','#5944d6','#c5863c','#bc4d8a'];
+function renderCuration(c){
+ const r=rng(c.seed*113),days=Array.from({length:28},(_,i)=>i+1),labels=days.map(x=>'D−'+(28-x)),a=[],b=[];
+ days.forEach((x,i)=>{const phase=i%7;const vals=[6+4*Math.cos(i*.37),7+4*Math.exp(-phase/3),4+2*Math.sin(i*.52),8+3*Math.cos(i*.26+1)];a.push(vals.map(v=>Math.max(1,v*(.88+r()*.24))));b.push(vals.map((v,j)=>v*(.41+j*.075)*(.87+r()*.26)));});
+ $('curationLegend').innerHTML=cats.map((x,i)=>'<span><i class="dot" style="background:'+catColors[i]+'"></i>'+x+'</span>').join('');
+ for(const [id,rows] of [['curRevenue',a],['curSpins',b]]){const o=baseOptions();o.scales.x.stacked=true;o.scales.y.stacked=true;o.scales.y.beginAtZero=true;o.scales.y.ticks.callback=x=>x+'%';o.plugins.tooltip.callbacks={label:i=>i.dataset.label+': '+pct(i.parsed.y)};replaceChart(id,{type:'bar',data:{labels,datasets:cats.map((x,j)=>({label:x,data:rows.map(v=>v[j]),backgroundColor:catColors[j],borderWidth:0,barPercentage:.85,categoryPercentage:.92}))},options:o})}
+}
+function render(){
+ const i=state.index,c=cases[i],p=selected[i],h=c.hours;
+ $('elapsed').textContent='D+'+Math.floor(h/24)+' · '+h%24+'시간';$('statusline').textContent='출시 후 '+h+'시간 · 가상 시나리오';
+ renderDecision(p,h);renderSummary(p,sc[i],h);renderTimeCharts();renderFunnel(p,h);renderPayments(p,h);renderCuration(c);
+}
+function setPressed(id,on){$(id).setAttribute('aria-pressed',String(on))}
+function range(full){state.full=full;setPressed('rangeNow',!full);setPressed('rangeAll',full);renderTimeCharts()}
+function period(daily){state.daily=daily;setPressed('hourly',!daily);setPressed('daily',daily);renderTimeCharts()}
+$('scenario').innerHTML=cases.map((c,i)=>'<option value="'+i+'">'+c.name+'</option>').join('');
+$('scenario').addEventListener('change',()=>{state.index=Number($('scenario').value);render()});
+$('rangeNow').addEventListener('click',()=>range(false));$('rangeAll').addEventListener('click',()=>range(true));$('hourly').addEventListener('click',()=>period(false));$('daily').addEventListener('click',()=>period(true));
+const legend='<span><i class="sw"></i>선택 슬롯</span><span><i class="sw prev"></i>직전 슬롯</span><span><i class="sw med"></i>직전 8개 중앙값</span><span><i class="sw band"></i>직전 8개 범위</span>';
+document.querySelectorAll('.sharedLegend').forEach(el=>el.innerHTML=legend);
+if(typeof Chart==='undefined'){$('verdictReason').textContent='차트 라이브러리를 불러오지 못했습니다.';renderDecision(selected[0],cases[0].hours);renderSummary(selected[0],sc[0],cases[0].hours);renderFunnel(selected[0],cases[0].hours);return;}
+render();
 })();
-
-</script>
-<script>
-/*
- * 신규 슬롯 트래킹 대시보드 · 데모 렌더러
- * 목적  : data.js 의 합성 시나리오를 선택해 판정 카드·표·차트 6개 섹션을 다시 그린다.
- * 입력  : window.SLOT_DATA (data.js), URL 해시(#weak | #strong | #avg)로 초기 시나리오 지정 가능
- * 출력  : DOM 렌더링(Chart.js 4.4). 외부 요청 없음.
- * 색    : 금주=파랑, 전주=주황, 기준(8개 평균)=회색(비교 기준은 무채색). 판정 색(초록/빨강)은 최근 8개 슬롯 범위를 벗어난 값에만 사용.
- */
-(function () {
-  'use strict';
-  var D = window.SLOT_DATA.scenarios;
-  var C = { s1: '#2a78d6', s2: '#eb6834', s3: '#1baf7a', s4: '#eda100', ref: '#6B7280', other: '#C4C9D4', grid: '#EEF0F3', tick: '#9CA3AF' };
-  var CAT_COLORS = [C.s1, C.s2, C.s3, C.s4, C.other];
-  var charts = [];
-  var MINUS = '−';
-
-  function $(id) { return document.getElementById(id); }
-  function sg(v, d) { d = d == null ? 1 : d; var s = Math.abs(v).toFixed(d); return (v < 0 ? MINUS : '+') + s; }
-  function pct(v, d) { return v == null ? '–' : v.toFixed(d == null ? 1 : d) + '%'; }
-  function int(v) { return Math.round(v).toLocaleString('en-US'); }
-  function spinFmt(v) { return v >= 1e6 ? int(v / 1e4) + '만 회' : int(v) + ' 회'; }
-  function auFmt(v) { return int(v) + '명'; }
-
-  // 최근 8개 슬롯 범위 대비 상태: 범위 밖일 때만 색(g/b). higherGood=값이 클수록 유리한 지표인지
-  function status(v, lo, hi, higherGood) {
-    if (v < lo) return { c: higherGood ? 'b' : 'g', t: '범위 하회', i: '▼' };
-    if (v > hi) return { c: higherGood ? 'g' : 'b', t: '범위 상회', i: '▲' };
-    return { c: 'n', t: '범위 내', i: '●' };
-  }
-  function chip(st) { return '<span class="k-chip ' + st.c + '"><span aria-hidden="true">' + st.i + '</span>' + st.t + '</span>'; }
-
-  // ---------- 판정 + KPI ----------
-  function renderVerdict(s) {
-    var M = s.M, now = s.now;
-    var q=s.decision;
-    var lowRev=q.rev<q.revBase,lowSpin=q.spin<q.spinBase,review=q.ready&&lowRev&&lowSpin;
-    var el=$('v-badge');
-    el.className='v-badge '+(review?'review':'hold');
-    el.textContent=!q.ready?'데이터 집계 중':review?'추가 출시 검토':'관찰 유지';
-    $('v-sum').textContent=!q.ready?'출시 2일차까지 집계한 뒤 판단합니다.':review?'매출 비중과 스핀 유지율이 모두 예시 기준을 하회했습니다.':'두 지표가 동시에 예시 기준을 하회하지 않았습니다.';
-    $('decision-body').innerHTML=[
-      ['출시 후 2일 평균 매출 비중',q.rev,q.revBase,lowRev],
-      ['2일차 스핀 비중 유지율',q.spin,q.spinBase,lowSpin]
-    ].map(function(x){
-      return '<tr><td>'+x[0]+'</td><td class="num">'+pct(x[1])+'</td><td class="num">'+pct(x[2])+'</td><td class="num">'+sg(x[1]-x[2])+'%p</td><td><span class="k-chip '+(x[3]?'b':'n')+'">'+(x[3]?'기준 하회':'기준 이상')+'</span></td></tr>';
-    }).join('');
-    var base = '최근 8개 슬롯 같은 경과 시간(' + now + '시간) 평균';
-    var stPk = status(M.cur.peak, M.peak.min, M.peak.max, true);
-    var stNow = status(M.cur.cur, M.now.min, M.now.max, true);
-    var stDr = status(M.cur.dropPct, M.dropPct.min, M.dropPct.max, false);
-    var stAu = status(s.AU.cur, s.AU.min, s.AU.max, true);
-    var stSp = status(s.SP.cur, s.SP.min, s.SP.max, true);
-    var auD = (s.AU.cur / s.AU.avg - 1) * 100, spD = (s.SP.cur / s.SP.avg - 1) * 100;
-    var drDiff = M.cur.dropPct - M.dropPct.avg;
-    var tiles = [
-      { l: '초반 매출 비중 최고치', n: pct(M.cur.peak), st: stPk,
-        sub: '최근 8개 슬롯 평균 ' + pct(M.peak.avg) + ' 대비 ' + sg(M.cur.peak - M.peak.avg) + '%p<br>8개 슬롯 범위 ' + M.peak.min.toFixed(1) + '~' + M.peak.max.toFixed(1) + '%' },
-      { l: '현재 매출 비중 (6시간 이동평균)', n: pct(M.cur.cur), st: stNow,
-        sub: base + ' ' + pct(M.now.avg) + ' 대비 ' + sg(M.cur.cur - M.now.avg) + '%p<br>8개 슬롯 범위 ' + M.now.min.toFixed(1) + '~' + M.now.max.toFixed(1) + '%' },
-      { l: '최고치 대비 하락폭', n: MINUS + M.cur.dropPct.toFixed(0) + '%', st: stDr, small: '(' + MINUS + M.cur.dropPp.toFixed(1) + '%p)',
-        sub: base + ' ' + MINUS + M.dropPct.avg.toFixed(0) + '% 대비 ' + Math.abs(drDiff).toFixed(0) + '%p ' + (drDiff > 0 ? '더 큰' : '더 작은') + ' 하락<br>8개 슬롯 범위 ' + MINUS + M.dropPct.min.toFixed(0) + '~' + MINUS + M.dropPct.max.toFixed(0) + '%' },
-      { l: '누적 AU (오픈 후 같은 경과 시간)', n: sg(auD, 0) + '%', st: stAu,
-        sub: base + ' ' + auFmt(s.AU.avg) + ' 대비<br>누적 스핀 ' + sg(spD, 0) + '% (' + stSp.t + ')' }
-    ];
-    $('kpis').innerHTML = tiles.map(function (t) {
-      return '<div class="kpi"><div class="k-label">' + t.l + '</div><div class="k-num num">' + t.n + (t.small ? '<small>' + t.small + '</small>' : '') + '</div>' + chip(t.st) + '<div class="k-sub">' + t.sub + '</div></div>';
-    }).join('');
-  }
-
-  // ---------- 공용 차트 헬퍼 ----------
-  function legend(el, items) {
-    el.innerHTML = items.map(function (it) {
-      var cls = it.kind === 'box' ? 'sw box' : it.kind === 'band' ? 'sw band' : it.kind === 'thick' ? 'sw thick' : 'sw';
-      var st = it.kind === 'box' || it.kind === 'band' ? (it.kind === 'box' ? 'background:' + it.color : '') : 'border-color:' + it.color + (it.dash ? ';border-top-style:dashed' : '');
-      return '<span><i class="' + cls + '" style="' + st + '"></i>' + it.text + '</span>';
-    }).join('');
-  }
-  var baseOpts = function () {
-    return {
-      responsive: true, maintainAspectRatio: false, animation: false,
-      interaction: { mode: 'index', intersect: false },
-      layout: { padding: { top: 4, right: 16 } },
-      plugins: {
-        legend: { display: false },
-        tooltip: { backgroundColor: 'rgba(17,24,39,.92)', padding: 10, titleFont: { size: 11.5, weight: '600' }, bodyFont: { size: 11.5 }, boxWidth: 8, boxHeight: 8, usePointStyle: true, cornerRadius: 8 }
-      }
-    };
-  };
-  function yScale(fmt, extra) {
-    var o = { grid: { color: C.grid, drawTicks: false }, border: { display: false }, ticks: { color: C.tick, font: { size: 10.5 }, padding: 6, maxTicksLimit: 6, callback: fmt } };
-    Object.keys(extra || {}).forEach(function (k) { o[k] = extra[k]; });
-    return o;
-  }
-  var xCat = { grid: { display: false }, border: { color: '#E5E7EB' }, ticks: { color: C.tick, font: { size: 10.5 }, padding: 4, maxRotation: 0, autoSkip: true } };
-
-  // 세로 십자선 + 현재 시점 점선(섹션 1)
-  var markers = {
-    id: 'markers',
-    afterDatasetsDraw: function (ch) {
-      var x = ch.scales.x, y = ch.scales.y, c = ch.ctx, o = ch.options.plugins.markers;
-      if (!o) return;
-      c.save();
-      if (o.now != null) {
-        var px = x.getPixelForValue(o.now);
-        c.setLineDash([4, 4]); c.strokeStyle = 'rgba(79,70,229,.55)'; c.lineWidth = 1;
-        c.beginPath(); c.moveTo(px, y.top); c.lineTo(px, y.bottom); c.stroke(); c.setLineDash([]);
-        c.fillStyle = '#4F46E5'; c.font = '600 10.5px sans-serif';
-        var label = '현재 ' + o.now + '시간';
-        var w = c.measureText(label).width;
-        var lx = px + 6 + w > x.right ? px - w - 6 : px + 6;
-        c.fillText(label, lx, y.top + 11);
-      }
-      var tt = ch.tooltip;
-      if (tt && tt.getActiveElements && tt.getActiveElements().length) {
-        var ax = tt.getActiveElements()[0].element.x;
-        c.strokeStyle = 'rgba(17,24,39,.28)'; c.lineWidth = 1;
-        c.beginPath(); c.moveTo(ax, y.top); c.lineTo(ax, y.bottom); c.stroke();
-      }
-      c.restore();
-    }
-  };
-
-  // ---------- 1. 시간 단위 매출 비중 흐름 ----------
-  function chart1(s) {
-    var pts = function (arr) { return arr.map(function (v, i) { return { x: i, y: +v.toFixed(3) }; }); };
-    var now = s.now;
-    var cur = pts(s.curMa);
-    var rt = cur.slice(Math.max(0, now - 5));
-    var o = baseOpts();
-    o.parsing = false;
-    o.plugins.markers = { now: now };
-    o.plugins.tooltip.filter = function (it) { return it.dataset.tt !== false; };
-    o.plugins.tooltip.callbacks = {
-      title: function (it) { var h = it[0].parsed.x; return '오픈 후 ' + h + '시간 (D+' + Math.floor(h / 24) + ')'; },
-      label: function (it) { return ' ' + it.dataset.label + ': ' + it.parsed.y.toFixed(1) + '%'; },
-      afterBody: function (it) {
-        var h = it[0].parsed.x;
-        return ['최근 8개 슬롯 범위: ' + s.lo[h].toFixed(1) + '~' + s.hi[h].toFixed(1) + '%'];
-      }
-    };
-    o.scales = {
-      x: { type: 'linear', min: 0, max: 336, grid: { display: false }, border: { color: '#E5E7EB' },
-        ticks: { stepSize: 24, color: C.tick, font: { size: 10.5 }, padding: 4, callback: function (v) { return v === 0 ? '오픈' : v + 'h'; } },
-        title: { display: true, text: '오픈 후 경과 시간', color: C.tick, font: { size: 10.5 } } },
-      y: yScale(function (v) { return v + '%'; }, { beginAtZero: true })
-    };
-    o.onResize = function (ch, size) { ch.options.scales.x.ticks.stepSize = size.width < 520 ? 72 : size.width < 800 ? 48 : 24; };
-    var line = function (label, data, color, extra) {
-      return Object.assign({ label: label, data: data, borderColor: color, backgroundColor: color, borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, pointHoverBackgroundColor: color, pointHoverBorderColor: '#fff', pointHoverBorderWidth: 2, tension: 0.25 }, extra || {});
-    };
-    charts.push(new Chart($('c1'), {
-      type: 'line', plugins: [markers],
-      data: { datasets: [
-        line('최근 8개 최소', pts(s.lo), 'rgba(0,0,0,0)', { tt: false, borderWidth: 0, pointHoverRadius: 0, order: 6 }),
-        line('최근 8개 범위', pts(s.hi), 'rgba(0,0,0,0)', { tt: false, borderWidth: 0, pointHoverRadius: 0, fill: '-1', backgroundColor: 'rgba(107,114,128,.14)', order: 6 }),
-        line('최근 8개 슬롯 평균', pts(s.avg), C.ref, { order: 4 }),
-        line('전주 오픈 슬롯', pts(s.prevMa), C.s2, { order: 3 }),
-        line('금주 오픈 슬롯', cur, C.s1, { order: 2 }),
-        line('최근 6시간', rt, C.s1, { tt: false, borderWidth: 5, pointRadius: function (c) { return c.dataIndex === rt.length - 1 ? 5 : 0; }, pointBackgroundColor: '#fff', pointBorderColor: C.s1, pointBorderWidth: 2.5, order: 1 })
-      ] },
-      options: o
-    }));
-    legend($('lg1'), [
-      { text: '금주 오픈 슬롯', color: C.s1 }, { text: '최근 6시간', color: C.s1, kind: 'thick' },
-      { text: '전주 오픈 슬롯', color: C.s2 }, { text: '최근 8개 슬롯 평균', color: C.ref }, { text: '최근 8개 슬롯 범위', kind: 'band' }
-    ]);
-  }
-
-  // ---------- 2. 누적 AU · 스핀 (불릿 바) ----------
-  function renderBullets(s) {
-    $('s2sub').textContent = '오픈 후 ' + s.now + '시간(D+' + Math.floor(s.now / 24) + ') 시점 · 같은 경과 시간 기준 금주 슬롯 vs 최근 8개 슬롯 평균';
-    var one = function (title, o, f) {
-      var mx = Math.max(o.cur, o.max) * 1.06;
-      var w = function (v) { return (v / mx * 100).toFixed(1) + '%'; };
-      var d = (o.cur / o.avg - 1) * 100, st = status(o.cur, o.min, o.max, true);
-      return '<div class="bul"><div class="bul-h"><b>' + title + '</b><span class="delta ' + st.c + '">최근 8개 슬롯 같은 경과 시간 평균 대비 ' + sg(d, 1) + '% · ' + st.t + '</span></div>' +
-        '<div class="brow"><span class="bl">금주</span><div class="track" title="금주 ' + f(o.cur) + '"><div class="fill" style="width:' + w(o.cur) + ';background:' + C.s1 + '"></div></div><span class="bv num">' + f(o.cur) + '</span></div>' +
-        '<div class="brow"><span class="bl">8개 평균</span><div class="track" title="8개 평균 ' + f(o.avg) + ' (범위 ' + f(o.min) + ' ~ ' + f(o.max) + ')"><div class="fill" style="width:' + w(o.avg) + ';background:' + C.ref + ';opacity:.7"></div>' +
-        '<div class="rangebar" style="left:' + w(o.min) + ';width:calc(' + w(o.max) + ' - ' + w(o.min) + ');top:5px;background:rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(17,24,39,.35)"></div></div><span class="bv num">' + f(o.avg) + '</span></div>' +
-        '<div class="cmp">8개 슬롯 범위 ' + f(o.min) + ' ~ ' + f(o.max) + '</div></div>';
-    };
-    $('bul').innerHTML = one('누적 AU', s.AU, auFmt) + one('누적 스핀', s.SP, spinFmt);
-  }
-
-  // ---------- 3. 일별 매출 비중 표 ----------
-  function renderDaily(s) {
-    var mx = 0;
-    s.daily.forEach(function (r) { mx = Math.max(mx, r.cur || 0, r.prev || 0, r.avg); });
-    var tint = function (v) { return 'background:rgba(42,120,214,' + (0.04 + v / mx * 0.2).toFixed(3) + ')'; };
-    var rows = s.daily.map(function (r) {
-      var c = r.reached
-        ? '<td class="num ' + (r.reached === 1 ? 'part' : '') + '" style="' + tint(r.cur) + '">' + pct(r.cur) + (r.reached === 1 ? '<span class="tag">진행 중</span>' : '') + '</td>'
-        : '<td class="dim">–</td>';
-      var dl = r.reached ? '<td class="num" style="color:var(--ink2)">' + sg(r.cur - r.avg) + '%p</td>' : '<td class="dim">–</td>';
-      return '<tr><td>D+' + r.d + '</td>' + c + (r.prevReached ? '<td class="num ' + (r.prevReached === 1 ? 'part' : '') + '" style="' + tint(r.prev) + '">' + pct(r.prev) + (r.prevReached === 1 ? '<span class="tag">진행 중</span>' : '') + '</td>' : '<td class="dim">–</td>') + '<td class="num" style="' + tint(r.avg) + '">' + pct(r.avg) + '</td>' + dl + '</tr>';
-    }).join('');
-    $('t3').innerHTML = '<thead><tr><th>경과일</th><th>금주</th><th>전주</th><th>최근 8개 평균</th><th>평균 대비</th></tr></thead><tbody>' + rows + '</tbody>';
-  }
-
-  // ---------- 4. 스핀 구간별 유저 수 ----------
-  function renderRetention(s) {
-    var rows = s.stepLabels.map(function (st, j) {
-      var a = s.ret.cur, b = s.ret.avg;
-      var cell = function (r, cls) {
-        return '<td class="num ' + cls + '">' + int(r.users[j]) + '</td><td class="num"><div class="vb"><i style="width:' + Math.max(2, r.pctFirst[j] * 0.7).toFixed(0) + 'px"></i>' + pct(r.pctFirst[j]) + '</div></td><td class="num">' + (j === 0 ? '–' : pct(r.pctPrev[j])) + '</td>';
-      };
-      return '<tr><td>spin_' + int(st) + '</td>' + cell(a, 'sep') + cell(b, 'sep') + '</tr>';
-    }).join('');
-    $('t4').innerHTML = '<thead><tr><th rowspan="2" style="vertical-align:bottom">구간</th><th class="grp sep" colspan="3">금주 오픈 슬롯</th><th class="grp sep" colspan="3">최근 8개 슬롯 평균</th></tr>' +
-      '<tr><th class="sep">유저 수</th><th>% 첫 구간</th><th>% Previous</th><th class="sep">유저 수</th><th>% 첫 구간</th><th>% Previous</th></tr></thead><tbody>' + rows + '</tbody>';
-  }
-
-  // ---------- 5. 스핀 단계별 4종 ----------
-  function chart5(s) {
-    var labels = s.stepLabels.map(function (v) { return int(v); });
-    var mk = function (id, key, fmt, yopt) {
-      var o = baseOpts();
-      o.plugins.tooltip.callbacks = {
-        title: function (it) { return 'spin_' + it[0].label; },
-        label: function (it) { return ' ' + it.dataset.label + ': ' + fmt(it.parsed.y); }
-      };
-      o.scales = { x: Object.assign({}, xCat, { title: { display: true, text: '스핀 구간', color: C.tick, font: { size: 10 } } }), y: yScale(fmt, yopt) };
-      var ds = function (label, data, color) {
-        return { label: label, data: data, borderColor: color, backgroundColor: color, borderWidth: 2, pointRadius: 3, pointHoverRadius: 5, pointBorderColor: '#fff', pointBorderWidth: 1.5, tension: 0.3 };
-      };
-      charts.push(new Chart($(id), { type: 'line', plugins: [markers], data: { labels: labels, datasets: [ds('기준 슬롯 (8개 평균)', s.steps[key].base, C.ref), ds('금주 슬롯', s.steps[key].cur, C.s1)] }, options: o }));
-    };
-    mk('c5a', 'arpu', function (v) { return '$' + v.toFixed(v < 1 ? 2 : 1); }, { beginAtZero: true });
-    mk('c5b', 'conv', function (v) { return v.toFixed(1) + '%'; }, { beginAtZero: true });
-    mk('c5c', 'rtp', function (v) { return v.toFixed(1) + '%'; }, { min: 90, max: 102 });
-    mk('c5d', 'unit', function (v) { return v.toFixed(1) + '%'; }, {});
-    legend($('lg5'), [{ text: '금주 슬롯', color: C.s1 }, { text: '기준 슬롯 (최근 8개 평균)', color: C.ref }]);
-  }
-
-  // ---------- 6. 큐레이션 100% 누적 막대 ----------
-  function chart6(s) {
-    var lbl = s.dates.map(function (d, i) { return i === s.openIdx ? d + '*' : d; });
-    var mk = function (id, rows) {
-      var o = baseOpts();
-      o.plugins.tooltip.callbacks = {
-        title: function (it) { return it[0].label.replace('*', '') + (it[0].label.indexOf('*') > -1 ? ' · 금주 슬롯 오픈일' : ''); },
-        label: function (it) { return ' ' + it.dataset.label + ': ' + it.parsed.y.toFixed(1) + '%'; }
-      };
-      o.scales = { x: Object.assign({}, xCat, { stacked: true, ticks: Object.assign({}, xCat.ticks, { font: { size: 10 }, autoSkip: false, maxRotation: 60, minRotation: window.innerWidth < 560 ? 60 : 0 }) }), y: yScale(function (v) { return v + '%'; }, { stacked: true, min: 0, max: 100, ticks: { color: C.tick, font: { size: 10.5 }, stepSize: 25, padding: 6, callback: function (v) { return v + '%'; } } }) };
-      var ds = s.cats.map(function (c, k) {
-        return { label: c, data: rows.map(function (r) { return r[k]; }), backgroundColor: CAT_COLORS[k], borderColor: '#fff', borderWidth: 2, borderSkipped: false, barPercentage: 0.82, categoryPercentage: 0.9 };
-      });
-      charts.push(new Chart($(id), { type: 'bar', data: { labels: lbl, datasets: ds }, options: o }));
-    };
-    mk('c6a', s.cur.rev); mk('c6b', s.cur.spin);
-    legend($('lg6'), s.cats.map(function (c, k) { return { text: c, color: CAT_COLORS[k], kind: 'box' }; }));
-    var tbl = function (rows) {
-      return '<thead><tr><th>일자</th>' + s.cats.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr></thead><tbody>' +
-        rows.map(function (r, i) { return '<tr><td>' + lbl[i] + '</td>' + r.map(function (v) { return '<td class="num">' + v.toFixed(1) + '%</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>';
-    };
-    $('t6a').innerHTML = '<caption style="text-align:left;font-weight:600;font-size:12px;padding-bottom:4px">매출 비중</caption>' + tbl(s.cur.rev);
-    $('t6b').innerHTML = '<caption style="text-align:left;font-weight:600;font-size:12px;padding-bottom:4px">스핀 비중</caption>' + tbl(s.cur.spin);
-  }
-
-  // ---------- 전체 렌더 ----------
-  function render(idx) {
-    var s = D[idx];
-    charts.forEach(function (c) { c.destroy(); }); charts = [];
-    $('asof').textContent = s.asof;
-    $('p-prev').textContent = s.prevLabel;
-    $('p-base').textContent = s.baseRange;
-    renderVerdict(s); chart1(s); renderBullets(s); renderDaily(s); renderRetention(s); chart5(s); chart6(s);
-    try { history.replaceState(null, '', '#' + s.key); } catch (e) {}
-  }
-
-  var sel = $('sel');
-  sel.innerHTML = D.map(function (s, i) { return '<option value="' + i + '">' + s.label + ' · ' + s.tab + '</option>'; }).join('');
-  sel.addEventListener('change', function () { render(+sel.value); });
-  $('tg6').addEventListener('click', function () {
-    var on = this.getAttribute('aria-pressed') !== 'true';
-    this.setAttribute('aria-pressed', on); this.textContent = on ? '차트로 보기' : '표로 보기';
-    $('s6c').classList.toggle('hide', on); $('s6t').classList.toggle('hide', !on);
-  });
-  var h = (location.hash || '').slice(1), start = 0;
-  D.forEach(function (s, i) { if (s.key === h) start = i; });
-  sel.value = start;
-  render(start);
-})();
-
 </script>
 </body>
 </html>

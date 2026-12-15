@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>차한영 포트폴리오 — Game Business &amp; Live Operations</title>
+  <meta name="description" content="차한영의 게임 사업PM 지원 포트폴리오. 게임 경제, 콘텐츠 성과, 라이브 서비스 운영, 유저 경험 및 AI 활용." />
+  <meta name="author" content="차한영" />
+  <link rel="canonical" href="https://chahanyeong.github.io/portfolio/business-pm/" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta property="og:title" content="차한영 포트폴리오 — Game Business &amp; Live Operations" />
+  <meta property="og:description" content="차한영의 게임 사업PM 지원 포트폴리오. 게임 경제, 콘텐츠 성과, 라이브 서비스 운영, 유저 경험 및 AI 활용." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://chahanyeong.github.io/portfolio/business-pm/" />
+  <meta property="og:site_name" content="차한영 포트폴리오" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:image" content="https://chahanyeong.github.io/portfolio/assets/img/profile.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="robots" content="noindex, follow" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","name":"차한영 포트폴리오","url":"https://chahanyeong.github.io/portfolio/business-pm/","mainEntity":{"@type":"Person","name":"차한영","alternateName":"Hanyeong Cha","jobTitle":"Game Data Analyst","url":"https://chahanyeong.github.io/portfolio/business-pm/","image":"https://chahanyeong.github.io/portfolio/assets/img/profile.jpg","sameAs":["https://github.com/chahanyeong","https://chahanyeong.notion.site/Hanyeong-Cha-6f855f6f99364fd5a6c2a667da46aec0"]}}</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700' font-size='18'%3Ec%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html, body {
+      font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* === M3: Modal entry/exit animation === */
+    #modal {
+      opacity: 0;
+      transition: opacity 220ms ease;
+    }
+    #modal.is-open { opacity: 1; }
+    #modal-box {
+      opacity: 0;
+      transform: scale(0.96) translateY(8px);
+      transition: opacity 260ms ease, transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #modal.is-open #modal-box {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    /* === M2: Chapter heading layout === */
+    .chapter {
+      margin-top: 56px;
+      padding-top: 32px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .chapter:first-of-type { margin-top: 44px; padding-top: 0; border-top: none; }
+    .chapter__num {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      color: #0284c7;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .chapter__title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: #0f172a;
+      line-height: 1.35;
+    }
+
+    /* === M5: fig caption (Stripe docs tone) === */
+    .fig-caption {
+      margin-top: 10px;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 12px;
+      letter-spacing: 0.02em;
+      color: #475569;
+    }
+
+    /* Mermaid sizing inside modal */
+    #modal-content .mermaid { display: flex; justify-content: center; min-height: 200px; font-size: 14px; overflow-x: auto; }
+    #modal-content .ba-diagram { overflow-x: auto; }
+
+    /* Dashboard iframe scale inside modal */
+    .dash-frame {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      overflow: hidden;
+      background: #f1f5f9;
+    }
+    .dash-frame iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 200%; height: 200%;
+      border: none;
+      transform: scale(0.5);
+      transform-origin: top left;
+      pointer-events: none;
+    }
+
+    /* === M4: Before/After toggle with color signals === */
+    .ba-toggle {
+      display: inline-flex;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 9999px;
+      background: #f1f5f9;
+      margin-bottom: 18px;
+    }
+    .ba-toggle__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 20px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      transition: all 220ms ease;
+    }
+    .ba-toggle__btn::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.5;
+    }
+    .ba-toggle__btn:hover { color: #0f172a; }
+    .ba-toggle__btn[data-state="before"].is-active {
+      background: #fff1f2;
+      color: #be123c;
+    }
+    .ba-toggle__btn[data-state="after"].is-active {
+      background: #ecfdf5;
+      color: #047857;
+    }
+    .ba-toggle__btn.is-active::before { opacity: 1; }
+
+    /* Stack two diagrams in same grid cell so mermaid can measure each */
+    .ba-stage {
+      display: grid;
+      grid-template-areas: 'stack';
+    }
+    .ba-diagram {
+      grid-area: stack;
+      margin: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 300ms ease, visibility 0s 300ms;
+    }
+    .ba-diagram.is-active {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 300ms ease, visibility 0s 0s;
+    }
+    .ba-diagram figcaption {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    /* === P3: Project card hover left accent (per-project color) === */
+    .proj-card { position: relative; transition: all 200ms ease; }
+    .proj-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0;
+      border-radius: 16px 0 0 16px;
+      transition: width 200ms ease;
+    }
+    .proj-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08); }
+    .proj-card:hover::before { width: 4px; }
+    .proj-card--sky::before { background: #0284c7; }
+    .proj-card--sky:hover { border-color: #bae6fd; }
+    .proj-card--emerald::before { background: #059669; }
+    .proj-card--emerald:hover { border-color: #a7f3d0; }
+    .proj-card--violet::before { background: #7c3aed; }
+    .proj-card--violet:hover { border-color: #ddd6fe; }
+    .proj-card--amber::before { background: #d97706; }
+    .proj-card--amber:hover { border-color: #fde68a; }
+
+    /* === Body text override (designer feedback: #222) === */
+    .body-ink { color: #222222; }
+
+    /* Business PM edition: retain the original portfolio visual system. */
+    [class*="max-w-(--breakpoint-xl)"] { max-width:1280px; }
+    main, section { scroll-margin-top:24px; }
+    .pm-section { margin-top:76px; }
+    .pm-game-card { position:relative; overflow:hidden; border-top:3px solid var(--accent); }
+    .pm-game-card .game-row + .game-row { border-top:1px solid #f1f5f9; padding-top:12px; }
+    .pm-game-card .game-row { min-width:0; }
+    .pm-game-card .game-meter { height:5px; background:#f1f5f9; border-radius:99px; overflow:hidden; }
+    .pm-game-card .game-meter span { display:block;height:100%;border-radius:99px;background:var(--accent); }
+    .pm-project-summary { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px; }
+    .pm-project-summary > div { border:1px solid #e2e8f0;border-radius:12px;padding:16px;background:#f8fafc; }
+    .pm-project-summary b { display:block;color:#0369a1;font-size:11px;letter-spacing:.08em;margin-bottom:6px; }
+    .pm-project-summary p { color:#334155;font-size:14px;line-height:1.65;word-break:keep-all; }
+    @media(max-width:640px) { .pm-section { margin-top:52px; } .pm-project-summary { grid-template-columns:1fr; } }
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:0s!important;transition-duration:0s!important;}}
+  </style>
+</head>
+<body>
+  <div class="max-w-(--breakpoint-xl) mx-auto px-5">
+    <header class="flex flex-col lg:flex-row justify-between items-center my-5">
+      <nav class="flex w-full flex-col gap-4 lg:w-auto lg:flex-row lg:items-center">
+        <div class="flex w-full items-center justify-between lg:w-auto">
+          <a href="#top" class="text-lg">
+            <span class="font-bold text-slate-900">차한영</span><span class="text-slate-500"> · Game Business PM 지원</span>
+          </a>
+        </div>
+        <ul class="flex flex-wrap gap-x-3 gap-y-1">
+          <li><a href="#about" class="flex px-0 py-2 text-sm text-gray-600 hover:text-gray-900 lg:px-3">소개</a></li>
+          <li><a href="#gaming" class="flex px-0 py-2 text-sm text-gray-600 hover:text-gray-900 lg:px-3">게임 경험</a></li>
+          <li><a href="#projects" class="flex px-0 py-2 text-sm text-gray-600 hover:text-gray-900 lg:px-3">프로젝트</a></li>
+          <li><a href="#ai" class="flex px-0 py-2 text-sm text-gray-600 hover:text-gray-900 lg:px-3">AI 활용</a></li>
+          <li><a href="#skills" class="flex px-0 py-2 text-sm text-gray-600 hover:text-gray-900 lg:px-3">핵심 역량</a></li>
+          <li><a href="#growup" class="flex px-0 py-2 text-sm text-gray-600 hover:text-gray-900 lg:px-3">Grow Up</a></li>
+          <li><a href="https://chahanyeong.notion.site/Hanyeong-Cha-6f855f6f99364fd5a6c2a667da46aec0" target="_blank" rel="noopener" class="flex px-0 py-2 text-sm text-gray-600 hover:text-gray-900 lg:px-3">이력서 ↗</a></li>
+          <li><a href="#contact" class="flex px-0 py-2 text-sm text-gray-600 hover:text-gray-900 lg:px-3">연락</a></li>
+        </ul>
+        <div class="lg:hidden">
+          <a href="#contact" class="rounded-sm text-center w-full px-4 py-2 bg-slate-900 text-white hover:bg-slate-700">문의하기</a>
+        </div>
+      </nav>
+      <div>
+        <div class="hidden lg:flex items-center gap-4">
+          <a href="#contact" class="rounded-sm text-center px-4 py-2 bg-slate-900 text-white hover:bg-slate-700">문의하기</a>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <div class="max-w-(--breakpoint-xl) mx-auto px-5 pb-24" id="top">
+
+    <!-- ===== HERO ===== -->
+    <section id="about" class="mt-8 md:mt-12 rounded-3xl border border-slate-200 bg-[radial-gradient(circle_at_20%_10%,#e0f2fe_0%,#f8fafc_45%,#ffffff_100%)] p-8 md:p-12">
+      <p class="text-xs font-semibold tracking-[0.28em] text-sky-700">GAME BUSINESS · LIVE OPERATIONS · PORTFOLIO</p>
+      <div class="mt-5 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+        <div>
+          <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900">Game Business<br>&amp; Live Operations.</h1>
+          <p class="mt-5 max-w-2xl text-base md:text-lg leading-relaxed text-[#222]">
+            유저의 행동을 이해하고, 데이터와 협업으로 게임의 성장 방향을 제시합니다.
+          </p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href="#projects" class="inline-flex items-center gap-2 rounded-sm bg-slate-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-slate-700">프로젝트 보기 →</a>
+            <a href="mailto:chahanyeong@naver.com" class="inline-flex items-center gap-2 rounded-sm border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-[#222] transition hover:bg-slate-100">연락하기 →</a>
+          </div>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white/80 p-6 backdrop-blur-sm">
+          <p class="text-xs font-bold tracking-widest text-sky-700">EXPERIENCE</p><p class="mt-2 text-xl font-bold text-slate-900">더블유게임즈 · GS팀</p><p class="mt-1 text-sm text-slate-600">2024.11 – 현재 · 게임 데이터 분석 및 운영 의사결정 지원</p><p class="mt-5 text-sm font-semibold text-slate-500">사업PM 관련 경험</p>
+          <ul class="mt-4 space-y-3 text-sm text-[#222]">
+            <li class="flex items-start gap-2"><span class="text-emerald-600 mt-0.5">✓</span> 라이브 서비스 운영 · 유저 경험 개선</li>
+            <li class="flex items-start gap-2"><span class="text-emerald-600 mt-0.5">✓</span> 게임 경제 · 매출 및 상품 정책 분석</li>
+            <li class="flex items-start gap-2"><span class="text-emerald-600 mt-0.5">✓</span> 콘텐츠 성과 · A/B 테스트 운영 지원</li>
+            <li class="flex items-start gap-2"><span class="text-emerald-600 mt-0.5">✓</span> AI 기반 운영 자동화 · 리스크 대응</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="gaming" class="pm-section"><p class="text-xs font-bold tracking-[0.28em] text-sky-700">GAMING EXPERIENCE</p><div class="mt-3 flex flex-wrap items-end justify-between gap-4"><div><h2 class="text-3xl md:text-4xl font-bold tracking-tight text-slate-900">게임을 즐기는 유저의 시각</h2><p class="mt-3 text-slate-600 break-keep">PC · 모바일 · 콘솔을 넘나들며 성장, 경쟁, 탐험 등 서로 다른 재미를 경험했습니다.</p></div><div class="flex flex-wrap gap-2"><span class="rounded-full border border-slate-200 px-3 py-1.5 text-xs font-semibold tracking-wider text-slate-600">PC</span><span class="rounded-full border border-slate-200 px-3 py-1.5 text-xs font-semibold tracking-wider text-slate-600">MOBILE</span><span class="rounded-full border border-slate-200 px-3 py-1.5 text-xs font-semibold tracking-wider text-slate-600">CONSOLE</span></div></div><div class="mt-7 grid gap-4 grid-cols-2 md:grid-cols-4"><div class="rounded-xl bg-slate-900 px-4 py-5 md:px-5 text-white"><p class="text-xl md:text-2xl font-bold tracking-tight tabular-nums">2,608h</p><p class="mt-2 text-xs leading-relaxed text-slate-300 break-keep">리그 오브 레전드</p></div><div class="rounded-xl bg-slate-900 px-4 py-5 md:px-5 text-white"><p class="text-xl md:text-2xl font-bold tracking-tight tabular-nums">Lv.280</p><p class="mt-2 text-xs leading-relaxed text-slate-300 break-keep">메이플스토리</p></div><div class="rounded-xl bg-slate-900 px-4 py-5 md:px-5 text-white"><p class="text-xl md:text-2xl font-bold tracking-tight tabular-nums">148일</p><p class="mt-2 text-xs leading-relaxed text-slate-300 break-keep">원신</p></div><div class="rounded-xl bg-slate-900 px-4 py-5 md:px-5 text-white"><p class="text-xl md:text-2xl font-bold tracking-tight tabular-nums">장기 플레이</p><p class="mt-2 text-xs leading-relaxed text-slate-300 break-keep">던파 모바일 · 마인크래프트 · Switch 2</p></div></div><div class="mt-5 grid gap-5 md:grid-cols-2"><article class="pm-game-card rounded-2xl border border-slate-200 bg-white p-5 md:p-7" style="--accent:#0284c7"><div class="flex items-start justify-between gap-2"><div><p class="font-mono text-xs font-bold tracking-widest" style="color:#0284c7">01 · PROGRESSION</p><h3 class="mt-2 text-xl font-bold text-slate-900">RPG · 성장형 게임</h3></div></div><div class="mt-6 space-y-3"><div class="game-row"><div class="flex items-baseline justify-between gap-3"><span class="min-w-0 font-semibold text-slate-800 break-keep">메이플스토리</span><span class="shrink-0 text-sm font-medium text-slate-600 tabular-nums">Lv.280 · 유니온 8,939</span></div><p class="mt-1 font-mono text-[10px] tracking-wider text-slate-400">PC</p></div><div class="game-row"><div class="flex items-baseline justify-between gap-3"><span class="min-w-0 font-semibold text-slate-800 break-keep">던전앤파이터 모바일</span><span class="shrink-0 text-sm font-medium text-slate-600 tabular-nums">장기 플레이</span></div><p class="mt-1 font-mono text-[10px] tracking-wider text-slate-400">MOBILE</p></div><div class="game-row"><div class="flex items-baseline justify-between gap-3"><span class="min-w-0 font-semibold text-slate-800 break-keep">원신</span><span class="shrink-0 text-sm font-medium text-slate-600 tabular-nums">148일</span></div><p class="mt-1 font-mono text-[10px] tracking-wider text-slate-400">MULTI</p></div><div class="game-row"><div class="flex items-baseline justify-between gap-3"><span class="min-w-0 font-semibold text-slate-800 break-keep">메이플스토리M</span><span class="shrink-0 text-sm font-medium text-slate-600 tabular-nums">플레이 경험</span></div><p class="mt-1 font-mono text-[10px] tracking-wider text-slate-400">MOBILE</p></div></div><div class="mt-6 border-t border-slate-200 pt-4"><p class="text-[10px] font-semibold tracking-widest text-slate-400">PM 관점에서 살펴볼 요소</p><p class="mt-1 text-sm font-medium text-slate-600 break-keep">성장 구조 · 재화 경제 · 캐릭터 육성</p></div></article><article class="pm-game-card rounded-2xl border border-slate-200 bg-white p-5 md:p-7" style="--accent:#7c3aed"><div class="flex items-start justify-between gap-2"><div><p class="font-mono text-xs font-bold tracking-widest" style="color:#7c3aed">02 · COMPETITION</p><h3 class="mt-2 text-xl font-bold text-slate-900">MOBA · FPS · 전략</h3></div></div><div class="mt-6 space-y-3"><div class="game-row"><div class="flex items-baseline justify-between gap-3"><span class="min-w-0 font-semibold text-slate-800 break-keep">리그 오브 레전드</span><span class="shrink-0 text-sm font-medium text-slate-600 tabular-nums">2,608시간</span></div><p class="mt-1 font-mono text-[10px] tracking-wider text-slate-400">PC</p><div class="game-meter mt-2" aria-hidden="true"><span style="width:100.00%"></span></div></div><div class="game-row"><div class="flex items-baseline justify-between gap-3"><span class="min-w-0 font-semibold text-slate-800 break-keep">PUBG: 배틀그라운드</span><span class="shrink-0 text-sm font-medium text-slate-600 tabular-nums">693시간</span></div><p class="mt-1 font-mono text-[10px] tracking-wider text-slate-400">PC</p><div class="game-meter mt-2" aria-hidden="true"><span style="width:26.57%"></span></div></div><div class="game-row"><div class="flex items-baseline justify-between gap-3"><span class="min-w-0 font-semibold text-slate-800 break-keep">서든어택</span><span class="shrink-0 text-sm font-medium text-slate-600 tabular-nums">540시간</span></div><p class="mt-1 font-mono text-[10px] tracking-wider text-slate-400">PC</p><div class="game-meter mt-2" aria-hidden="true"><span style="width:20.71%"></span></div></div><div class="game-row"><div class="flex items-baseline justify-between gap-3"><span class="min-w-0 font-semibold text-slate-800 break-keep">오버워치 · SUPER PEOPLE 2 · 스타크래프트</span><span class="shrink-0 text-sm font-medium text-slate-600 tabular-nums">플레이 경험</span></div><p class="mt-1 font-mono text-[10px] tracking-wider text-slate-400">PC</p></div></div><div class="mt-6 border-t border-slate-200 pt-4"><p class="text-[10px] font-semibold tracking-widest text-slate-400">PM 관점에서 살펴볼 요소</p><p class="mt-1 text-sm font-medium text-slate-600 break-keep">매칭 · 경쟁 시스템 · 시즌 운영</p></div></article><article class="pm-game-card rounded-2xl border border-slate-200 bg-white p-5 md:p-7" style="--accent:#059669"><div class="flex items-start justify-between gap-2"><div><p class="font-mono text-xs font-bold tracking-widest" style="color:#059669">03 · EXPLORATION</p><h3 class="mt-2 text-xl font-bold text-slate-900">샌드박스 · 콘솔</h3></div></div><div class="mt-6 space-y-3"><div class="game-row"><div class="flex items-baseline justify-between gap-3"><span class="min-w-0 font-semibold text-slate-800 break-keep">마인크래프트</span><span class="shrink-0 text-sm font-medium text-slate-600 tabular-nums">장기 플레이</span></div><p class="mt-1 font-mono text-[10px] tracking-wider text-slate-400">SANDBOX</p></div><div class="game-row"><div class="flex items-baseline justify-between gap-3"><span class="min-w-0 font-semibold text-slate-800 break-keep">팰월드</span><span class="shrink-0 text-sm font-medium text-slate-600 tabular-nums">10시간</span></div><p class="mt-1 font-mono text-[10px] tracking-wider text-slate-400">SURVIVAL</p><div class="game-meter mt-2" aria-hidden="true"><span style="width:0.38%"></span></div></div><div class="game-row"><div class="flex items-baseline justify-between gap-3"><span class="min-w-0 font-semibold text-slate-800 break-keep">Nintendo Switch</span><span class="shrink-0 text-sm font-medium text-slate-600 tabular-nums">195시간</span></div><p class="mt-1 font-mono text-[10px] tracking-wider text-slate-400">CONSOLE</p><div class="game-meter mt-2" aria-hidden="true"><span style="width:7.48%"></span></div></div><div class="game-row"><div class="flex items-baseline justify-between gap-3"><span class="min-w-0 font-semibold text-slate-800 break-keep">Nintendo Switch 2</span><span class="shrink-0 text-sm font-medium text-slate-600 tabular-nums">장기 플레이</span></div><p class="mt-1 font-mono text-[10px] tracking-wider text-slate-400">CONSOLE</p></div></div><div class="mt-6 border-t border-slate-200 pt-4"><p class="text-[10px] font-semibold tracking-widest text-slate-400">PM 관점에서 살펴볼 요소</p><p class="mt-1 text-sm font-medium text-slate-600 break-keep">탐험 · 자유도 · 플랫폼별 경험</p></div></article><article class="pm-game-card rounded-2xl border border-slate-200 bg-white p-5 md:p-7" style="--accent:#d97706"><div class="flex items-start justify-between gap-2"><div><p class="font-mono text-xs font-bold tracking-widest" style="color:#d97706">04 · SPORTS &amp; RACING</p><h3 class="mt-2 text-xl font-bold text-slate-900">스포츠 · 레이싱</h3></div></div><div class="mt-6 space-y-3"><div class="game-row"><div class="flex items-baseline justify-between gap-3"><span class="min-w-0 font-semibold text-slate-800 break-keep">FC 온라인</span><span class="shrink-0 text-sm font-medium text-slate-600 tabular-nums">구단 레벨 57</span></div><p class="mt-1 font-mono text-[10px] tracking-wider text-slate-400">SPORTS</p></div><div class="game-row"><div class="flex items-baseline justify-between gap-3"><span class="min-w-0 font-semibold text-slate-800 break-keep">피파온라인 2 · 3</span><span class="shrink-0 text-sm font-medium text-slate-600 tabular-nums">플레이 경험</span></div><p class="mt-1 font-mono text-[10px] tracking-wider text-slate-400">SPORTS</p></div><div class="game-row"><div class="flex items-baseline justify-between gap-3"><span class="min-w-0 font-semibold text-slate-800 break-keep">크레이지레이싱 카트라이더</span><span class="shrink-0 text-sm font-medium text-slate-600 tabular-nums">플레이 경험</span></div><p class="mt-1 font-mono text-[10px] tracking-wider text-slate-400">RACING</p></div></div><div class="mt-6 border-t border-slate-200 pt-4"><p class="text-[10px] font-semibold tracking-widest text-slate-400">PM 관점에서 살펴볼 요소</p><p class="mt-1 text-sm font-medium text-slate-600 break-keep">경쟁 · 조작 경험 · 수집</p></div></article></div><p class="mt-4 text-xs leading-relaxed text-slate-500 break-keep">플레이 기록은 확인된 시간·일수·캐릭터 정보만 표기했습니다. 시간 막대는 2,608시간을 기준으로 동일한 축을 사용하며, 확인되지 않은 플레이 시간은 합산하지 않았습니다.</p></section>
+<section id="impact" class="pm-section"><p class="text-xs font-bold tracking-[0.28em] text-sky-700">BUSINESS IMPACT</p><h2 class="mt-3 text-3xl md:text-4xl font-bold tracking-tight text-slate-900">데이터를 사업 의사결정으로</h2><p class="mt-3 text-slate-600 break-keep">글로벌 게임 라이브 서비스에서 운영 개선안과 성과 판단 기준을 마련했습니다.</p><div class="mt-6 grid gap-4 grid-cols-2 lg:grid-cols-4"><div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-3xl md:text-4xl font-bold text-sky-700 tabular-nums">11건</p><p class="mt-2 text-sm text-slate-600 break-keep">게임 운영 의사결정 지원</p></div><div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-3xl md:text-4xl font-bold text-sky-700 tabular-nums">33건</p><p class="mt-2 text-sm text-slate-600 break-keep">2026년 A/B 테스트 자동 추적</p></div><div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-3xl md:text-4xl font-bold text-sky-700 tabular-nums">45개</p><p class="mt-2 text-sm text-slate-600 break-keep">신규 슬롯 성과 평가</p></div><div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-3xl md:text-4xl font-bold text-sky-700 tabular-nums">60%</p><p class="mt-2 text-sm text-slate-600 break-keep">이슈 조치 소요시간 단축</p></div></div></section>
+<!-- ===== PROJECTS ===== -->
+    <section id="projects" class="pm-section">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-slate-900">대표 프로젝트</h2>
+          <p class="mt-3 text-[#222]">카드 클릭 시 상세 내용</p>
+        </div>
+      </div>
+      <div class="mt-8 grid gap-5 md:grid-cols-2">
+
+        <article onclick="openModal('p2')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('p2')}" class="proj-card proj-card--emerald cursor-pointer h-full rounded-2xl border border-slate-200 bg-white p-6 flex flex-col"><p class="text-xs font-mono font-bold tracking-widest text-emerald-700">CASE STUDY 01</p><h3 class="mt-3 text-xl font-semibold text-slate-900 leading-snug">게임 경제 및 결제 상품 구조 개선</h3><ul class="mt-4 space-y-2 text-base text-slate-700 flex-grow break-keep"><li>· 기획팀과 협업해 구매 후 재화 소비 수준을 분석하고 고액 상품 지급량 약 20% 추가 상향에 기여</li><li>· 시행 약 10주 후 $99 이상 상품 판매 건수 +4.5%, 결제자 수 +5.1% 확인</li><li>· 2차 정책의 예상 효과와 대응 시나리오 마련, 고액 결제군 후속 베팅 조정 제언</li></ul><div class="mt-5 flex flex-wrap gap-1.5"><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">BM · 게임 경제</span><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">매출 예측</span><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">정책 효과 검증</span></div><div class="mt-4 text-xs font-medium text-sky-700">프로젝트 상세 보기 →</div></article>
+<article onclick="openModal('p4')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('p4')}" class="proj-card proj-card--amber cursor-pointer h-full rounded-2xl border border-slate-200 bg-white p-6 flex flex-col"><p class="text-xs font-mono font-bold tracking-widest text-amber-700">CASE STUDY 02</p><h3 class="mt-3 text-xl font-semibold text-slate-900 leading-snug">콘텐츠 성과 평가 및 라이브 운영 전략</h3><ul class="mt-4 space-y-2 text-base text-slate-700 flex-grow break-keep"><li>· A/B 테스트 등록·지표 확인·성과 판정 체계 구축, 2026년 33건 자동 추적</li><li>· 신규 슬롯 45개 성과 평가: 매출·진입·플레이·승률 변화 확인</li><li>· 콘텐츠 성과 부진 시 추가 출시를 판단할 정량 기준 마련</li></ul><div class="mt-5 flex flex-wrap gap-1.5"><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">콘텐츠 운영</span><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">A/B 테스트</span><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">KPI</span></div><div class="mt-4 text-xs font-medium text-sky-700">프로젝트 상세 보기 →</div></article>
+<article onclick="openModal('p1')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('p1')}" class="proj-card proj-card--sky cursor-pointer h-full rounded-2xl border border-slate-200 bg-white p-6 flex flex-col"><p class="text-xs font-mono font-bold tracking-widest text-sky-700">CASE STUDY 03</p><h3 class="mt-3 text-xl font-semibold text-slate-900 leading-snug">라이브 서비스 운영 및 리스크 관리</h3><ul class="mt-4 space-y-2 text-base text-slate-700 flex-grow break-keep"><li>· 주간 매출·유저 행동 분석으로 운영 의사결정 11건 지원</li><li>· VIP 중복 푸시 개선으로 중복 발송 99.6% 감소 확인</li><li>· 배포 영향도 사전 분석 및 추적으로 이슈 20건 추가 식별, 조치 소요시간 60% 단축</li></ul><div class="mt-5 flex flex-wrap gap-1.5"><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">Live Ops</span><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">유저 경험</span><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">유관 부서 협업</span></div><div class="mt-4 text-xs font-medium text-sky-700">프로젝트 상세 보기 →</div></article>
+<article onclick="openModal('p3')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('p3')}" class="proj-card proj-card--violet cursor-pointer h-full rounded-2xl border border-slate-200 bg-white p-6 flex flex-col"><p class="text-xs font-mono font-bold tracking-widest text-violet-700">CASE STUDY 04</p><h3 class="mt-3 text-xl font-semibold text-slate-900 leading-snug">결제 경험 개선 및 글로벌 운영 지원</h3><ul class="mt-4 space-y-2 text-base text-slate-700 flex-grow break-keep"><li>· 결제 미지급 문의를 정량화하고 개발팀 수정 후 주간 미지급 462건 → 5건 확인</li><li>· 재화 데이터 정합성 개선으로 서비스 운영 판단의 신뢰도 확보</li><li>· 인수 게임사 데이터 이관 및 공통 모니터링 체계 구축</li></ul><div class="mt-5 flex flex-wrap gap-1.5"><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">결제 경험</span><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">글로벌 서비스</span><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">운영 안정성</span></div><div class="mt-4 text-xs font-medium text-sky-700">프로젝트 상세 보기 →</div></article>
+
+      </div>
+    </section>
+
+    <section id="ai" class="pm-section rounded-3xl border border-slate-200 bg-slate-50 p-6 md:p-10"><p class="text-xs font-bold tracking-[0.28em] text-sky-700">AI &amp; AUTOMATION</p><h2 class="mt-3 text-2xl md:text-3xl font-bold text-slate-900 break-keep">반복 운영 업무를 정형화하고 자동화합니다.</h2><p class="mt-3 text-slate-600 break-keep">정보를 모으는 시간은 줄이고, 유저 경험과 운영 방향을 판단하는 데 집중합니다.</p><div class="mt-6 grid gap-4 md:grid-cols-3"><article class="rounded-2xl border border-slate-200 bg-white p-5"><p class="font-mono text-xs text-sky-700">01</p><h3 class="mt-2 text-lg font-bold">정보 수집</h3><p class="mt-2 text-sm leading-relaxed text-slate-600 break-keep">배포·패치 공지를 캘린더에 자동 기록하고 적용 대상과 영향 범위를 정리합니다.</p></article><article class="rounded-2xl border border-slate-200 bg-white p-5"><p class="font-mono text-xs text-sky-700">02</p><h3 class="mt-2 text-lg font-bold">원인 조사</h3><p class="mt-2 text-sm leading-relaxed text-slate-600 break-keep">이슈의 판단 근거를 정형화하여 AI 에이전트가 관련 데이터를 확인하고 조사 결과를 공유하도록 구성했습니다.</p></article><article class="rounded-2xl border border-slate-200 bg-white p-5"><p class="font-mono text-xs text-sky-700">03</p><h3 class="mt-2 text-lg font-bold">검증·개선</h3><p class="mt-2 text-sm leading-relaxed text-slate-600 break-keep">AI 판정을 직접 검토하며 피드백을 축적하고, 데이터 접근 권한은 읽기 전용으로 제한합니다.</p></article></div><div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-sky-100 bg-sky-50 p-4"><span class="text-3xl font-bold text-sky-700">약 50%</span><span class="text-sm text-slate-700">배포·패치 기록 관련 반복 업무 시간 절감</span></div></section>
+<!-- ===== SKILLS ===== -->
+    <section id="skills" class="mt-18 md:mt-24 grid gap-6 lg:grid-cols-[1fr_1.4fr]">
+      <div class="rounded-2xl bg-slate-900 p-7 text-white">
+        <h2 class="text-2xl md:text-3xl font-bold">핵심 역량</h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-300">
+          유저 행동 이해 → 사업적 판단 → 개선안 제언 → 성과 검증
+        </p>
+        <div class="mt-6 space-y-3 text-sm">
+          <p class="flex items-center gap-2"><span class="text-sky-300">—</span> 라이브 서비스 운영 · 리스크 관리</p>
+          <p class="flex items-center gap-2"><span class="text-sky-300">—</span> 게임 경제 · 매출 예측 · 정책 효과 판정</p>
+          <p class="flex items-center gap-2"><span class="text-sky-300">—</span> A/B 테스트 대상자 설계 · 결과 트래킹</p>
+          <p class="flex items-center gap-2"><span class="text-sky-300">—</span> AI 에이전트 · 업무 자동화 · 협업</p>
+        </div>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-7">
+        <h3 class="text-lg font-semibold text-slate-900">Data &amp; AI Tools</h3>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="rounded-sm bg-slate-100 px-3 py-1.5 text-sm text-[#222]">Python</span>
+          <span class="rounded-sm bg-slate-100 px-3 py-1.5 text-sm text-[#222]">SQL</span>
+          <span class="rounded-sm bg-slate-100 px-3 py-1.5 text-sm text-[#222]">HTML/CSS</span>
+          <span class="rounded-sm bg-slate-100 px-3 py-1.5 text-sm text-[#222]">Redshift</span>
+          <span class="rounded-sm bg-slate-100 px-3 py-1.5 text-sm text-[#222]">PostgreSQL</span>
+          <span class="rounded-sm bg-slate-100 px-3 py-1.5 text-sm text-[#222]">MySQL</span>
+          <span class="rounded-sm bg-slate-100 px-3 py-1.5 text-sm text-[#222]">Dagster</span>
+          <span class="rounded-sm bg-slate-100 px-3 py-1.5 text-sm text-[#222]">Docker</span>
+          <span class="rounded-sm bg-slate-100 px-3 py-1.5 text-sm text-[#222]">Bitbucket CI/CD</span>
+          <span class="rounded-sm bg-slate-100 px-3 py-1.5 text-sm text-[#222]">Excel</span>
+          <span class="rounded-sm bg-slate-100 px-3 py-1.5 text-sm text-[#222]">PowerPoint</span>
+          <span class="rounded-sm bg-slate-100 px-3 py-1.5 text-sm text-[#222]">DBeaver</span>
+          <span class="rounded-sm bg-slate-100 px-3 py-1.5 text-sm text-[#222]">Redash</span>
+          <span class="rounded-sm bg-slate-100 px-3 py-1.5 text-sm text-[#222]">Jupyter</span>
+          <span class="rounded-sm bg-slate-100 px-3 py-1.5 text-sm text-[#222]">Slack</span>
+          <span class="rounded-sm bg-slate-100 px-3 py-1.5 text-sm text-[#222]">Jira</span>
+          <span class="rounded-sm bg-slate-100 px-3 py-1.5 text-sm text-[#222]">Confluence</span>
+          <span class="rounded-sm bg-slate-100 px-3 py-1.5 text-sm text-[#222]">Google Workspace</span>
+          <span class="rounded-sm bg-slate-100 px-3 py-1.5 text-sm text-[#222]">Claude Code</span>
+          <span class="rounded-sm bg-slate-100 px-3 py-1.5 text-sm text-[#222]">Codex</span>
+          <span class="rounded-sm bg-slate-100 px-3 py-1.5 text-sm text-[#222]">GPT</span>
+          <span class="rounded-sm bg-slate-100 px-3 py-1.5 text-sm text-[#222]">Anthropic API</span>
+          <span class="rounded-sm bg-slate-100 px-3 py-1.5 text-sm text-[#222]">Chart.js</span>
+          <span class="rounded-sm bg-slate-100 px-3 py-1.5 text-sm text-[#222]">D3.js</span>
+          <span class="rounded-sm bg-slate-100 px-3 py-1.5 text-sm text-[#222]">Mermaid</span>
+          <span class="rounded-sm bg-slate-100 px-3 py-1.5 text-sm text-[#222]">Tailwind</span>
+          <span class="rounded-sm bg-slate-100 px-3 py-1.5 text-sm text-[#222]">Selenium</span>
+          <span class="rounded-sm bg-slate-100 px-3 py-1.5 text-sm text-[#222]">Playwright</span>
+          <span class="rounded-sm bg-slate-100 px-3 py-1.5 text-sm text-[#222]">A/B Testing</span>
+          <span class="rounded-sm bg-slate-100 px-3 py-1.5 text-sm text-[#222]">시계열 예측</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GROW UP · learning projects ===== -->
+    <section id="growup" class="mt-18 md:mt-24">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-slate-900">Grow Up</h2>
+          <p class="mt-3 text-[#222] break-keep">카드 클릭 시 상세 내용</p>
+        </div>
+      </div>
+      <div class="mt-8 grid gap-5 md:grid-cols-2">
+
+        <article onclick="openModal('g1')" class="proj-card proj-card--sky cursor-pointer h-full rounded-2xl border border-slate-200 bg-white p-6 flex flex-col">
+          <h3 class="text-xl font-semibold text-slate-900 leading-snug">해표면 물질 궤적 모의 · 예측</h3>
+          <ul class="mt-4 space-y-2 text-base text-[#222] flex-grow break-keep">
+            <li>· 2023.09 – 11 해양과학 빅데이터 경진대회 · 3인 팀</li>
+            <li>· DTW · Ward 연결법으로 뜰개 궤적 <strong>31개</strong>를 <strong>3개 군집</strong>으로 분류</li>
+            <li>· 격자 기상 데이터 Bilinear 보간, XGBoost 궤적 예측 구현</li>
+          </ul>
+          <div class="mt-5 flex flex-wrap gap-1.5">
+            <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-[#222]">Python</span>
+            <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-[#222]">XGBoost</span>
+            <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-[#222]">scikit-learn</span>
+            <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-[#222]">TensorFlow</span>
+            <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-[#222]">xarray</span>
+            <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-[#222]">Cartopy</span>
+          </div>
+          <div class="mt-4 flex items-center justify-between gap-3">
+            <span class="text-xs font-medium text-sky-700">자세히 보기 →</span>
+            <a href="https://github.com/chahanyeong/Predicting-the-movement-path-of-surface-water-substances" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-700 transition"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" clip-rule="evenodd" /></svg> GitHub ↗</a>
+          </div>
+        </article>
+
+        <article onclick="openModal('g2')" class="proj-card proj-card--emerald cursor-pointer h-full rounded-2xl border border-slate-200 bg-white p-6 flex flex-col">
+          <h3 class="text-xl font-semibold text-slate-900 leading-snug">딥페이크 영상 판별 모델 개발</h3>
+          <ul class="mt-4 space-y-2 text-base text-[#222] flex-grow break-keep">
+            <li>· 2023.11 – 12 국방 AI 경진대회 · 4인 팀, <strong>후원기업상 · 6위</strong></li>
+            <li>· Real · Fake 프레임 길이 차이 → Data balancing, 분류 정확도 <strong>1.3배</strong></li>
+            <li>· MTCNN 얼굴 확대 파인튜닝, 30프레임 정확도 <strong>97.27%</strong></li>
+          </ul>
+          <div class="mt-5 flex flex-wrap gap-1.5">
+            <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-[#222]">Python</span>
+            <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-[#222]">TensorFlow</span>
+            <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-[#222]">Keras</span>
+            <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-[#222]">MTCNN</span>
+            <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-[#222]">OpenCV</span>
+          </div>
+          <div class="mt-4 flex items-center justify-between gap-3">
+            <span class="text-xs font-medium text-emerald-700">자세히 보기 →</span>
+            <a href="https://github.com/chahanyeong/Detection-deepfake-video" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-700 transition"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" clip-rule="evenodd" /></svg> GitHub ↗</a>
+          </div>
+        </article>
+
+        <article onclick="openModal('g3')" class="proj-card proj-card--violet cursor-pointer h-full rounded-2xl border border-slate-200 bg-white p-6 flex flex-col">
+          <h3 class="text-xl font-semibold text-slate-900 leading-snug">C++ 코드 간 유사성 판단</h3>
+          <ul class="mt-4 space-y-2 text-base text-[#222] flex-grow break-keep">
+            <li>· 2024.03 – 04 DACON 코드 유사성 판단 시즌2 · 2인 팀, <strong>리더보드 5위</strong></li>
+            <li>· 주석 · 전처리기 구문 제거로 512 토큰 한도 대응</li>
+            <li>· 샘플링 방법별 비교, Public Score <strong>97.74</strong></li>
+          </ul>
+          <div class="mt-5 flex flex-wrap gap-1.5">
+            <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-[#222]">Python</span>
+            <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-[#222]">PyTorch</span>
+            <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-[#222]">Transformers</span>
+            <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-[#222]">scikit-learn</span>
+            <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-[#222]">pandas</span>
+          </div>
+          <div class="mt-4 flex items-center justify-between gap-3">
+            <span class="text-xs font-medium text-violet-700">자세히 보기 →</span>
+            <a href="https://github.com/chahanyeong/cpp-code-similarity" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-700 transition"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" clip-rule="evenodd" /></svg> GitHub ↗</a>
+          </div>
+        </article>
+
+        <article onclick="openModal('g4')" class="proj-card proj-card--amber cursor-pointer h-full rounded-2xl border border-slate-200 bg-white p-6 flex flex-col">
+          <h3 class="text-xl font-semibold text-slate-900 leading-snug">메이플스토리 캐릭터 추적 알고리즘</h3>
+          <ul class="mt-4 space-y-2 text-base text-[#222] flex-grow break-keep">
+            <li>· 2024.03 – 04 개인 프로젝트</li>
+            <li>· 모션 6가지 이미지 <strong>193장</strong> 라벨링 · Augmentation → YOLOv8 파인튜닝</li>
+            <li>· Re-ID · BoT-SORT로 보스 레이드 중인 내 캐릭터 추적</li>
+          </ul>
+          <div class="mt-5 flex flex-wrap gap-1.5">
+            <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-[#222]">Python</span>
+            <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-[#222]">PyTorch</span>
+            <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-[#222]">YOLOv8</span>
+            <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-[#222]">BoxMOT</span>
+            <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-[#222]">OpenCV</span>
+            <span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-[#222]">Roboflow</span>
+          </div>
+          <div class="mt-4 flex items-center justify-between gap-3">
+            <span class="text-xs font-medium text-amber-700">자세히 보기 →</span>
+            <a href="https://github.com/chahanyeong/Maplestory-mycharacter_Tracking" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-700 transition"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" clip-rule="evenodd" /></svg> GitHub ↗</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="mt-18 md:mt-24 rounded-3xl border border-sky-200 bg-sky-50 p-8 md:p-12">
+      <div class="grid gap-8 md:grid-cols-[1.1fr_1fr] md:items-center">
+        <div>
+          <p class="text-sm font-bold tracking-[0.28em] text-sky-700">APPROACH</p>
+          <p class="mt-5 text-xl md:text-2xl font-bold tracking-tight text-slate-900 break-keep">안녕하세요. 유저와 사업을 함께 생각하는 차한영입니다.</p>
+          <ol class="mt-6 space-y-5">
+            <li class="flex gap-4">
+              <span class="shrink-0 pt-1 font-mono text-xs font-bold tracking-widest text-sky-700">01</span>
+              <p class="text-base md:text-lg leading-relaxed text-[#222] break-keep">
+                유저의 행동과 서비스 지표를 함께 살펴 <strong class="font-bold text-slate-900">유저 경험과 사업 성과</strong>를 고려한 개선 방향을 찾습니다.
+              </p>
+            </li>
+            <li class="flex gap-4">
+              <span class="shrink-0 pt-1 font-mono text-xs font-bold tracking-widest text-sky-700">02</span>
+              <p class="text-base md:text-lg leading-relaxed text-[#222] break-keep">
+                기획·개발의 의도를 이해하고, <strong class="font-bold text-slate-900">근거가 명확한 개선안</strong>을 제안하여 동료들과 의사결정을 내릴 수 있도록 돕습니다.
+              </p>
+            </li>
+            <li class="flex gap-4">
+              <span class="shrink-0 pt-1 font-mono text-xs font-bold tracking-widest text-sky-700">03</span>
+              <p class="text-base md:text-lg leading-relaxed text-[#222] break-keep">
+                반복되는 업무를 정형화하고 AI로 효율화하여 <strong class="font-bold text-slate-900">게임의 성장 방향을 고민하는 시간</strong>을 확보합니다.
+              </p>
+            </li>
+          </ol>
+        </div>
+
+        <!-- vCard -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
+          <p class="text-2xl font-bold text-slate-900 tracking-tight">차한영</p>
+          <p class="text-sm text-slate-500">Game Business PM 지원</p>
+
+          <div class="mt-6 space-y-3">
+            <a href="mailto:chahanyeong@naver.com" class="group flex items-center gap-3 text-sm text-[#222]">
+              <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-50 text-sky-700 group-hover:bg-sky-100 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" /></svg>
+              </span>
+              <span class="group-hover:text-sky-700 transition">chahanyeong@naver.com</span>
+            </a>
+            <a href="tel:+821075416426" class="group flex items-center gap-3 text-sm text-[#222]">
+              <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-50 text-sky-700 group-hover:bg-sky-100 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" /></svg>
+              </span>
+              <span class="group-hover:text-sky-700 transition">010-7541-6426</span>
+            </a>
+            <a href="https://github.com/chahanyeong" target="_blank" rel="noopener" class="group flex items-center gap-3 text-sm text-[#222]">
+              <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-50 text-sky-700 group-hover:bg-sky-100 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" clip-rule="evenodd" /></svg>
+              </span>
+              <span class="group-hover:text-sky-700 transition">github.com/chahanyeong</span>
+            </a>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-slate-100">
+            <a href="https://chahanyeong.notion.site/Hanyeong-Cha-6f855f6f99364fd5a6c2a667da46aec0" target="_blank" rel="noopener" class="block text-center rounded-sm border border-slate-300 bg-white px-3 py-2.5 text-xs font-medium text-[#222] hover:bg-slate-50 transition">Resume ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ===== MODAL ===== -->
+  <div id="modal" class="fixed inset-0 z-50 hidden" onclick="closeModal()">
+    <div class="absolute inset-0 bg-slate-900/65 backdrop-blur-sm"></div>
+    <div class="relative flex min-h-screen items-start md:items-center justify-center p-4 md:p-8">
+      <div class="relative w-full max-w-6xl rounded-2xl bg-white shadow-2xl" id="modal-box" onclick="event.stopPropagation()">
+        <div class="absolute right-4 top-4 z-10 flex items-center gap-3">
+          <span class="hidden md:inline text-xs font-mono tracking-widest text-slate-400 uppercase">ESC</span>
+          <button onclick="closeModal()" aria-label="닫기" class="flex h-9 w-9 items-center justify-center rounded-full text-2xl text-slate-400 transition hover:bg-slate-100 hover:text-slate-900">&times;</button>
+        </div>
+        <div class="max-h-[88vh] overflow-y-auto p-6 md:p-10" id="modal-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HIDDEN MODAL CONTENT TEMPLATES ===== -->
+  <div class="hidden">
+
+    <!-- Project 01 content -->
+    <div id="content-p1">
+      <!-- M1: revamped header -->
+      <div class="flex items-start gap-5">
+        <div class="flex-shrink-0 h-16 w-16 flex items-center justify-center rounded-2xl bg-sky-50 border border-sky-100">
+          <span class="text-3xl font-bold tracking-tight text-sky-700">03</span>
+        </div>
+        <div>
+          <p class="text-xs font-bold tracking-[0.3em] text-sky-700 uppercase">PROJECT</p>
+          <h2 class="mt-1 text-3xl font-bold tracking-tight text-slate-900">라이브 서비스 운영 및 리스크 관리</h2>
+          <p class="mt-2 text-sm text-slate-500">2025.08 – 2026.07 · 기획 · 개발 · 운영</p>
+        </div>
+      </div>
+      <div class="mt-5 inline-flex items-center flex-wrap gap-x-2 rounded-lg bg-sky-50 px-4 py-2.5 text-sm">
+        <span class="font-semibold text-slate-900">이슈 조치 소요시간 -60%</span>
+        <span class="text-[#222]">· 2026 상반기 얼럿으로 이슈 <strong class="text-slate-900">8건</strong> 조기 식별</span>
+      </div>
+
+      <div class="pm-project-summary"><div><b>01 · 사업적 문제</b><p>개별 지표 변화만으로는 전체 서비스 리스크와 운영 우선순위를 판단하기 어려웠습니다.</p></div><div><b>02 · 유저 행동 및 데이터</b><p>핵심 지표에서 세부 유저 행동까지 좁히고 이벤트·업데이트 내역과 연결해 원인을 확인했습니다.</p></div><div><b>03 · 개선안 및 협업</b><p>푸시 발송 정책 개선 등 운영 방향을 제언하고, 배포 영향도 사전 분석과 개발팀 연계 체계를 구축했습니다.</p></div><div><b>04 · 성과 및 후속 운영</b><p>운영 의사결정 11건 지원, 이슈 20건 추가 식별, 이슈 조치 소요시간 60% 단축으로 이어졌습니다.</p></div></div>
+<section class="chapter">
+        <p class="chapter__num">CH.01</p>
+        <h3 class="chapter__title">주간 모니터링 보고로 운영 의사결정 11건 지원</h3>
+        <div class="mt-5 grid gap-6 md:grid-cols-2 items-start">
+          <ul class="space-y-3 text-base text-[#222] leading-relaxed break-keep">
+            <li>· 매출 예측으로 주간 KPI 설정 및 신뢰구간 밖 변동 시 원인 점검 프로세스 구축</li>
+            <li>· 28일 결제력 기반 세그먼트별 지표 변화 주간 보고</li>
+            <li>· 고결제 유저는 이벤트보다 게임 내 지표 변화에 민감함을 발견</li>
+            <li>· 2025 하반기 ~ 2026 하반기 운영 의사결정 <strong>11건</strong> 지원 — VIP 푸시 중복 발송 개선, 신규 슬롯 추가 출시 정량적 기준 마련 등</li>
+            <li>· VIP 푸시 발송 시각 분산으로 직전 동일 요일 4주 평균 대비 중복 발송 <strong>99.6%</strong> 감소 (2026.09)</li>
+          </ul>
+          <figure>
+            <div class="rounded-lg overflow-hidden border border-slate-200">
+              <img src="../assets/img/project1_1.png" alt="유저 세그먼트별 4주 대비 변화율" class="w-full block" />
+            </div>
+            <p class="fig-caption">fig.01 — 유저 세그먼트별 4주 대비 변화율 히트맵</p>
+          </figure>
+        </div>
+      </section>
+
+      <section class="chapter">
+        <p class="chapter__num">CH.02</p>
+        <h3 class="chapter__title">앱 상태를 판단할 헬스케어 지표 정의 · 관리</h3>
+        <ul class="mt-5 space-y-3 text-base text-[#222] leading-relaxed break-keep">
+          <li>· 결제 · 재화 · 접속 · 게임 플레이 영역별 헬스케어 지표 정의, 2026 상반기 데이터 기반으로 얼럿 지표별 이상 임계치 재정의</li>
+          <li>· 2026 상반기 Type별 일 단위 오퍼 얼럿 · 프리코인 얼럿 추가</li>
+          <li>· 2026.09 인수 게임사 결제 · 게임 지표 정의, 자사 게임과 같은 기준으로 대조</li>
+        </ul>
+        <figure class="mt-5">
+          <div class="rounded-lg overflow-hidden border border-slate-200">
+            <img src="../assets/img/project1_healthcare_dashboard.png" alt="게임별 헬스케어 지표 화면 — 지표마다 최근 8주 평균 대비 변화, 정상 범위 판정, 원인 메모" loading="lazy" class="w-full block" />
+          </div>
+          <p class="fig-caption">fig.02 — 게임별 헬스케어 지표 모니터링 화면 · 예시 데이터</p>
+        </figure>
+      </section>
+
+      <section class="chapter">
+        <p class="chapter__num">CH.03</p>
+        <h3 class="chapter__title">배포 영향도 사전 분석 프로세스 구축 — 이슈 20건 추가 식별</h3>
+        <div class="mt-5 grid gap-6 md:grid-cols-2 items-start">
+          <ul class="space-y-3 text-base text-[#222] leading-relaxed break-keep">
+            <li>· 2026 상반기 AI 에이전트로 배포 · 패치 내역을 팀 캘린더에 자동 기록 → 반복 업무 시간 약 <strong>50%</strong> 절감</li>
+            <li>· 강제 업데이트 · 상점 개편 · 광고 도입 등 배포 전 영향도 분석 · 배포 후 추적으로 이슈 <strong>20건</strong> 추가 식별</li>
+            <li>· 배포 직후 이상 탐지 알림 개발 → 과거 배포 사고 재현 시 사람보다 <strong>4시간 45분</strong> 빠르게 탐지, 과거 릴리즈 <strong>596건</strong> 오탐 0건</li>
+          </ul>
+          <figure>
+            <div class="rounded-lg overflow-hidden border border-slate-200">
+              <img src="../assets/img/project1_deploy_calendar.png" alt="배포 · 패치 내역이 자동 기록된 팀 캘린더와 배포 일정 상세" loading="lazy" class="w-full block" />
+            </div>
+            <p class="fig-caption">fig.03 — AI 에이전트가 배포 · 패치 내역을 기록한 팀 캘린더</p>
+          </figure>
+        </div>
+      </section>
+
+      <section class="chapter">
+        <p class="chapter__num">CH.04</p>
+        <h3 class="chapter__title">얼럿 서버 인프라 직접 구축 — 크론탭 → Dagster + Bitbucket CI/CD</h3>
+        <div class="mt-5 grid gap-5 md:grid-cols-2">
+          <div class="rounded-lg border border-rose-100 bg-rose-50 p-5">
+            <p class="text-xs font-semibold tracking-widest text-rose-600 uppercase">기존 운영의 한계</p>
+            <ul class="mt-3 space-y-2 text-base text-[#222]">
+              <li>· 주피터 노트북 직접 사용 → 버전 관리 불가</li>
+              <li>· 크론탭 UI · 로그 부재 → 점검 비용 큼</li>
+              <li>· 라이브 서버 직접 수정 · 배포</li>
+            </ul>
+          </div>
+          <div class="rounded-lg border border-emerald-100 bg-emerald-50 p-5">
+            <p class="text-xs font-semibold tracking-widest text-emerald-700 uppercase">현재 운영 인프라</p>
+            <ul class="mt-3 space-y-2 text-base text-[#222]">
+              <li>· Bitbucket 코드 버전 관리 · 롤백 체계 표준화</li>
+              <li>· Bitbucket Runner CI/CD 자동 배포</li>
+              <li>· Dagster UI로 실행 로그 · 작업 흐름 시각화</li>
+              <li>· 크론탭 얼럿 <strong>42개</strong> → Dagster 마이그레이션 완료</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-6 grid gap-6 md:grid-cols-2 items-start">
+          <ul class="space-y-3 text-base text-[#222] leading-relaxed">
+            <li>· 분 단위부터 일 단위까지 이상탐지 얼럿 제작 · 운영</li>
+            <li>· 자사 <strong class="text-slate-900">5개 게임</strong> · 본부 공유 서버로 확장</li>
+            <li>· 2026.11 기준 운영 스케줄 <strong class="text-slate-900">114개</strong> · 센서 <strong class="text-slate-900">10개</strong>, 운영 레포 커밋 <strong class="text-slate-900">55%</strong> 직접 작성</li>
+            <li>· 얼럿 쿼리 실행 시간 <strong class="text-slate-900">186초 → 28초</strong> 단축</li>
+          </ul>
+          <figure>
+            <div class="rounded-lg overflow-hidden border border-slate-200">
+              <img src="../assets/img/alert-server-timeline.png" alt="Dagster 실행 타임라인 — 게임별 얼럿 잡 실행 기록" class="w-full block" />
+            </div>
+            <p class="fig-caption">fig.04 — Dagster 얼럿 실행 타임라인</p>
+          </figure>
+        </div>
+
+        <div class="mt-6 rounded-lg border border-slate-200 bg-white p-5">
+          <p class="text-xs font-mono tracking-widest text-slate-500 mb-3">FIG.04 — 운영 흐름 비교</p>
+          <div class="ba-toggle" role="tablist" aria-label="Before/After 다이어그램 전환">
+            <button type="button" class="ba-toggle__btn is-active" data-state="before" role="tab" aria-selected="true">기존 운영</button>
+            <button type="button" class="ba-toggle__btn" data-state="after" role="tab" aria-selected="false">현재 운영</button>
+          </div>
+          <div class="ba-stage">
+            <figure class="ba-diagram is-active" data-state="before">
+              <div class="mermaid">
+flowchart LR
+    A([요구사항 접수]) --> B[쿼리 작성]
+    B --> C[파이프라인 코드 작성]
+    C --> D[포맷 룰 수동 점검<br/>config · DB헬퍼 · 하드코딩 등]
+    D --> E[디버깅 · 검증]
+    E -->|오류 발생| C
+    E --> F([수정 버전 배포<br/>라이브 직접 반영])
+
+    style D fill:#ffd6d6,stroke:#ff4444
+    style E fill:#ffd6d6,stroke:#ff4444
+    style F fill:#ffe0b2,stroke:#ff6600
+              </div>
+              <figcaption>포맷 점검 · 디버깅 수동, 검증 없이 라이브 직접 반영</figcaption>
+            </figure>
+            <figure class="ba-diagram" data-state="after">
+              <div class="mermaid">
+flowchart LR
+    subgraph MGR [관리자]
+        direction TB
+        TASK([요구사항 전달])
+        APPR([검토 및 승인])
+        PAR[/다른 분석 업무 병행/]
+    end
+    subgraph AGBOX [AI 에이전트]
+        direction TB
+        AG[Claude Code]
+        RB[CLAUDE.md 포맷]
+        AG -.-> RB
+    end
+    DV[(dagster_dev<br/>개발 환경)]
+    LV[(dagster<br/>라이브 환경)]
+    TASK -->|① 요구사항 전달| AG
+    AG -->|② 코드 작성 및 검증| DV
+    DV -->|③ 결과 확인| APPR
+    APPR -->|④ 승인| LV
+    style MGR fill:#f9fafb,stroke:#6b7280
+    style AGBOX fill:#e8f5e9,stroke:#4CAF50
+    style RB fill:#e8f4fd,stroke:#2196F3
+    style DV fill:#eff6ff,stroke:#3b82f6
+    style LV fill:#dcfce7,stroke:#16a34a
+    style PAR fill:#fff9c4,stroke:#ffc107
+              </div>
+              <figcaption>AI 에이전트가 Dev에서 작업 → 관리자 검토 → Live 반영, 그동안 관리자는 다른 분석 병행</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter">
+        <p class="chapter__num">CH.05</p>
+        <h3 class="chapter__title">얼럿이 실제 이슈를 잡는지 4개 지표로 평가 · 반기 개선</h3>
+        <div class="mt-5 grid gap-6 md:grid-cols-2 items-start">
+          <ul class="space-y-3 text-base text-[#222] leading-relaxed">
+            <li>· 2025 하반기 자사 앱 운영 얼럿 <strong>44개</strong> 리뷰, 평가용 2025년 개발 이슈 <strong>75건</strong> 리스트업</li>
+            <li>· 평가 가능한 <strong>15개</strong> 얼럿을 <strong>Recall · 정밀도 · 반응성 · 오탐률</strong> 4가지 지표로 정량 평가</li>
+            <li>· 반기 단위 평가 · 개선 사이클로 운영되는 얼럿 품질 관리 체계 수립</li>
+          </ul>
+          <figure>
+            <div class="rounded-lg overflow-hidden border border-slate-200">
+              <img src="../assets/img/project2_1.png" alt="얼럿 품질 평가 지표 — Recall · 정밀도 · 반응성 · 오탐률" class="w-full block" />
+            </div>
+            <p class="fig-caption">fig.05 — 얼럿 품질 4지표 평가 결과</p>
+          </figure>
+        </div>
+      </section>
+
+      <section class="chapter">
+        <p class="chapter__num">CH.06</p>
+        <h3 class="chapter__title">이슈 발생 시 지표별 매뉴얼 대응 · 유관 부서 연계</h3>
+        <ul class="mt-5 space-y-3 text-base text-[#222] leading-relaxed break-keep">
+          <li>· 이슈 발생 시 지표별 대응 매뉴얼로 원인 점검 → 유관 부서 공유 · 조치 연계</li>
+        </ul>
+        <div class="mt-5 overflow-x-auto rounded-lg border border-slate-200">
+          <table class="w-full text-sm">
+            <thead class="bg-slate-50 text-xs text-slate-500">
+              <tr>
+                <th class="px-3 py-2 text-left font-medium whitespace-nowrap">날짜</th>
+                <th class="px-3 py-2 text-left font-medium">이슈</th>
+                <th class="px-3 py-2 text-left font-medium">탐지</th>
+                <th class="px-3 py-2 text-left font-medium">대응</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-[#222] align-top">
+              <tr>
+                <td class="px-3 py-2.5 whitespace-nowrap font-mono text-xs text-slate-500">2026.11.06</td>
+                <td class="px-3 py-2.5">플랫폼 DB 이관 중 매출 데이터 일부 유실</td>
+                <td class="px-3 py-2.5">매출 지표 이상 직접 발견</td>
+                <td class="px-3 py-2.5">원인 역추적 · 재백업 요청</td>
+              </tr>
+              <tr>
+                <td class="px-3 py-2.5 whitespace-nowrap font-mono text-xs text-slate-500">2026.11.02</td>
+                <td class="px-3 py-2.5">페이스북 유입 경로 급감</td>
+                <td class="px-3 py-2.5">VIP 방문율 얼럿</td>
+                <td class="px-3 py-2.5">원인 분석 · 영향 산정 · 복귀 대상 추출</td>
+              </tr>
+              <tr>
+                <td class="px-3 py-2.5 whitespace-nowrap font-mono text-xs text-slate-500">2026.09.08</td>
+                <td class="px-3 py-2.5">시즌 교체 시 아이템 2중 지급</td>
+                <td class="px-3 py-2.5">지급량 얼럿</td>
+                <td class="px-3 py-2.5">반복 발생 패턴 규명 · 개발팀 전달</td>
+              </tr>
+              <tr>
+                <td class="px-3 py-2.5 whitespace-nowrap font-mono text-xs text-slate-500">2026.04.06</td>
+                <td class="px-3 py-2.5">패치 배포 중 접속자 급감</td>
+                <td class="px-3 py-2.5">접속자 얼럿</td>
+                <td class="px-3 py-2.5">3분 내 라이브 채널 공유 → 즉시 롤백</td>
+              </tr>
+              <tr>
+                <td class="px-3 py-2.5 whitespace-nowrap font-mono text-xs text-slate-500">2025.09.15</td>
+                <td class="px-3 py-2.5">첫 스핀 베팅 서버 코인 미반영</td>
+                <td class="px-3 py-2.5">직접 발견</td>
+                <td class="px-3 py-2.5">이슈 제기 → 원인 규명 · 수정</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- Project 02 content -->
+    <div id="content-p2">
+      <div class="flex items-start gap-5">
+        <div class="flex-shrink-0 h-16 w-16 flex items-center justify-center rounded-2xl bg-emerald-50 border border-emerald-100">
+          <span class="text-3xl font-bold tracking-tight text-emerald-700">01</span>
+        </div>
+        <div>
+          <p class="text-xs font-bold tracking-[0.3em] text-emerald-700 uppercase">PROJECT</p>
+          <h2 class="mt-1 text-3xl font-bold tracking-tight text-slate-900">게임 경제 및 결제 상품 구조 개선</h2>
+          <p class="mt-2 text-sm text-slate-500">1차 2025.03 – 04 · 2차 2026.10 – 11</p>
+        </div>
+      </div>
+      <div class="mt-5 inline-flex items-center flex-wrap gap-x-2 rounded-lg bg-emerald-50 px-4 py-2.5 text-sm">
+        <span class="font-semibold text-slate-900">2차 매출 첫 주 +24.8% · 2주 +12.8%</span>
+        <span class="text-[#222]">· 1차 고액 상품 코인 지급량 <strong class="text-slate-900">약 20% 추가 상향</strong>에 기여</span>
+      </div>
+
+      <div class="pm-project-summary"><div><b>01 · 사업적 문제</b><p>상품별 재화 지급량이 실제 유저의 소비 수준에 맞는지 검토할 필요가 있었습니다.</p></div><div><b>02 · 유저 행동 및 데이터</b><p>구매 이후 베팅 수준과 재화 소비 추세를 분석해 가격대별 소비 구조를 파악했습니다.</p></div><div><b>03 · 개선안 및 협업</b><p>분석 근거를 기획팀과 공유해 고액 상품 지급량 조정을 지원하고 후속 정책 개선안을 제언했습니다.</p></div><div><b>04 · 성과 및 후속 운영</b><p>정책 시행 후 매출·결제자·재화 소진을 추적하여 상품 및 게임 경제의 변화를 확인했습니다.</p></div></div>
+<section class="chapter">
+        <p class="chapter__num">CH.01</p>
+        <h3 class="chapter__title">1차 · 오픈 전 분석 · 효과 추적</h3>
+        <div class="mt-5 grid gap-6 md:grid-cols-2 items-start">
+          <ul class="space-y-3 text-base text-[#222] leading-relaxed break-keep">
+            <li>· 결제 코인 대비 베팅 수준 분석 → 상품 가격과 베팅 수준의 비례 관계 확인</li>
+            <li>· 회귀모형으로 인플레이션 후 코인 소비 추세 예측 → 고액 상품 코인 지급량 <strong class="text-slate-900">약 20% 추가 상향</strong>에 기여</li>
+            <li>· 2025.04 결제 코인이 더 지급된 이슈 기간을 간접 실험으로 분석 → 보유 코인 증가 시 베팅 상향 · 소진 속도 유지 확인</li>
+            <li>· 오픈 후 주간 보고로 KPI · 세그먼트별 매출 · 결제 유저 스핀 추적</li>
+            <li>· 오픈 후 2주간 KPI 달성률 <strong class="text-slate-900">93.31% → 103.96%</strong>, 10주 후 $99 이상 판매 건수 <strong class="text-slate-900">+4.5%</strong> · 결제자 수 <strong class="text-slate-900">+5.1%</strong></li>
+          </ul>
+          <figure>
+            <div class="rounded-lg overflow-hidden border border-slate-200">
+              <img src="../assets/img/project1_decision_betting.png" alt="가격대별 결제 코인과 최빈 베팅 금액" class="w-full block" />
+            </div>
+            <p class="fig-caption">fig.01 — 가격대별 결제 코인 · 최빈 베팅 금액</p>
+          </figure>
+        </div>
+      </section>
+
+      <section class="chapter">
+        <p class="chapter__num">CH.02</p>
+        <h3 class="chapter__title">2차 · 액션 플랜 · 효과 판정</h3>
+        <div class="mt-5 grid gap-6 md:grid-cols-2 items-start">
+          <ul class="space-y-3 text-base text-[#222] leading-relaxed break-keep">
+            <li>· 2026.10 1차 실측 기반 2차 액션 플랜 수립, 매출 판정 기준 · 주차별 가이드라인 · 대응 시나리오 설계</li>
+            <li>· 오픈 전 상품 <strong>2,705개</strong> 코인 지급량 전수 점검 → 이상 0건, 영향 얼럿 · 마트 <strong>60여 개</strong> 사전 점검</li>
+            <li>· 프리코인 감축 점검 대시보드 구축, 결제 정합성 · 구매 성공률 점검 → 오픈 1주차 기능 이슈 0건</li>
+            <li>· 오픈 첫 주 매출 <strong class="text-slate-900">+24.8%</strong>, 판정 기준 +12.6% · 1차 첫 주 +17.8% 모두 상회</li>
+            <li>· 2주차 고액 유저 보유코인 <strong>+95%</strong> 누적 조기 감지 → 신규 슬롯 추가 출시 · 베팅 레인지 AB 제언</li>
+          </ul>
+          <figure>
+            <div class="rounded-lg border border-slate-200 bg-white px-3 pt-3 pb-2">
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 px-1 pb-2 text-xs text-slate-500">
+                <span>7일 평균</span>
+                <span class="inline-flex items-center gap-1.5 text-slate-700"><svg width="18" height="10" aria-hidden="true"><line x1="1" y1="5" x2="17" y2="5" stroke="#059669" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="5" r="3.5" fill="#059669" stroke="#fff" stroke-width="1.5"/></svg>2차 <strong class="font-semibold text-slate-900">+24.8%</strong></span>
+                <span class="inline-flex items-center gap-1.5 text-slate-700"><svg width="18" height="10" aria-hidden="true"><line x1="1" y1="5" x2="17" y2="5" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/></svg>1차 <strong class="font-semibold text-slate-900">+17.8%</strong></span>
+                <span class="inline-flex items-center gap-1.5 text-slate-700"><svg width="18" height="10" aria-hidden="true"><line x1="1" y1="5" x2="17" y2="5" stroke="#475569" stroke-width="2" stroke-dasharray="4 3"/></svg>판정 기준 <strong class="font-semibold text-slate-900">+12.6%</strong></span>
+              </div>
+              <svg viewBox="0 0 440 230" class="w-full h-auto block" role="img" aria-label="오픈 첫 주 일별 매출 변화율. 7일 평균 2차 +24.8%, 1차 +17.8%, 판정 기준 +12.6%. 2차가 7일 모두 판정 기준과 1차보다 높음">
+                <line x1="40" x2="356" y1="200.0" y2="200.0" stroke="#cbd5e1" stroke-width="1" shape-rendering="crispEdges" vector-effect="non-scaling-stroke"/>
+                <text x="34" y="204.0" text-anchor="end" font-size="11" class="text-[15px] md:text-[11px]" fill="#64748b">0%</text>
+                <line x1="40" x2="356" y1="162.4" y2="162.4" stroke="#e2e8f0" stroke-width="1" shape-rendering="crispEdges" vector-effect="non-scaling-stroke"/>
+                <text x="34" y="166.4" text-anchor="end" font-size="11" class="text-[15px] md:text-[11px]" fill="#64748b">10%</text>
+                <line x1="40" x2="356" y1="124.8" y2="124.8" stroke="#e2e8f0" stroke-width="1" shape-rendering="crispEdges" vector-effect="non-scaling-stroke"/>
+                <text x="34" y="128.8" text-anchor="end" font-size="11" class="text-[15px] md:text-[11px]" fill="#64748b">20%</text>
+                <line x1="40" x2="356" y1="87.2" y2="87.2" stroke="#e2e8f0" stroke-width="1" shape-rendering="crispEdges" vector-effect="non-scaling-stroke"/>
+                <text x="34" y="91.2" text-anchor="end" font-size="11" class="text-[15px] md:text-[11px]" fill="#64748b">30%</text>
+                <line x1="40" x2="356" y1="49.6" y2="49.6" stroke="#e2e8f0" stroke-width="1" shape-rendering="crispEdges" vector-effect="non-scaling-stroke"/>
+                <text x="34" y="53.6" text-anchor="end" font-size="11" class="text-[15px] md:text-[11px]" fill="#64748b">40%</text>
+                <line x1="40" x2="356" y1="12.0" y2="12.0" stroke="#e2e8f0" stroke-width="1" shape-rendering="crispEdges" vector-effect="non-scaling-stroke"/>
+                <text x="34" y="16.0" text-anchor="end" font-size="11" class="text-[15px] md:text-[11px]" fill="#64748b">50%</text>
+                <text x="52" y="222" text-anchor="middle" font-size="11" class="text-[14px] md:text-[11px]" fill="#64748b">1일차</text>
+                <text x="102" y="222" text-anchor="middle" font-size="11" class="text-[14px] md:text-[11px]" fill="#64748b">2일차</text>
+                <text x="152" y="222" text-anchor="middle" font-size="11" class="text-[14px] md:text-[11px]" fill="#64748b">3일차</text>
+                <text x="202" y="222" text-anchor="middle" font-size="11" class="text-[14px] md:text-[11px]" fill="#64748b">4일차</text>
+                <text x="252" y="222" text-anchor="middle" font-size="11" class="text-[14px] md:text-[11px]" fill="#64748b">5일차</text>
+                <text x="302" y="222" text-anchor="middle" font-size="11" class="text-[14px] md:text-[11px]" fill="#64748b">6일차</text>
+                <text x="352" y="222" text-anchor="middle" font-size="11" class="text-[14px] md:text-[11px]" fill="#64748b">7일차</text>
+                <polyline points="52,92.0 102,168.8 152,151.2 202,121.9 252,174.7 302,170.8 352,188.2" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>
+                <polyline points="52,38.3 102,131.2 152,138.6 202,138.5 252,155.1 302,172.4 352,156.8" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+                <polyline points="52,19.0 102,92.6 152,97.3 202,119.7 252,152.8 302,145.5 352,119.5" fill="none" stroke="#059669" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+                <circle cx="52" cy="19.0" r="4" fill="#059669" stroke="#fff" stroke-width="2"/>
+                <circle cx="102" cy="92.6" r="4" fill="#059669" stroke="#fff" stroke-width="2"/>
+                <circle cx="152" cy="97.3" r="4" fill="#059669" stroke="#fff" stroke-width="2"/>
+                <circle cx="202" cy="119.7" r="4" fill="#059669" stroke="#fff" stroke-width="2"/>
+                <circle cx="252" cy="152.8" r="4" fill="#059669" stroke="#fff" stroke-width="2"/>
+                <circle cx="302" cy="145.5" r="4" fill="#059669" stroke="#fff" stroke-width="2"/>
+                <circle cx="352" cy="119.5" r="4" fill="#059669" stroke="#fff" stroke-width="2"/>
+                <circle cx="52" cy="92.0" r="10" fill="#000" fill-opacity="0"><title>판정 기준 · 1일차 +28.73%</title></circle>
+                <circle cx="102" cy="168.8" r="10" fill="#000" fill-opacity="0"><title>판정 기준 · 2일차 +8.29%</title></circle>
+                <circle cx="152" cy="151.2" r="10" fill="#000" fill-opacity="0"><title>판정 기준 · 3일차 +12.98%</title></circle>
+                <circle cx="202" cy="121.9" r="10" fill="#000" fill-opacity="0"><title>판정 기준 · 4일차 +20.76%</title></circle>
+                <circle cx="252" cy="174.7" r="10" fill="#000" fill-opacity="0"><title>판정 기준 · 5일차 +6.74%</title></circle>
+                <circle cx="302" cy="170.8" r="10" fill="#000" fill-opacity="0"><title>판정 기준 · 6일차 +7.76%</title></circle>
+                <circle cx="352" cy="188.2" r="10" fill="#000" fill-opacity="0"><title>판정 기준 · 7일차 +3.15%</title></circle>
+                <circle cx="52" cy="38.3" r="10" fill="#000" fill-opacity="0"><title>1차 · 1일차 +43.00%</title></circle>
+                <circle cx="102" cy="131.2" r="10" fill="#000" fill-opacity="0"><title>1차 · 2일차 +18.29%</title></circle>
+                <circle cx="152" cy="138.6" r="10" fill="#000" fill-opacity="0"><title>1차 · 3일차 +16.33%</title></circle>
+                <circle cx="202" cy="138.5" r="10" fill="#000" fill-opacity="0"><title>1차 · 4일차 +16.35%</title></circle>
+                <circle cx="252" cy="155.1" r="10" fill="#000" fill-opacity="0"><title>1차 · 5일차 +11.94%</title></circle>
+                <circle cx="302" cy="172.4" r="10" fill="#000" fill-opacity="0"><title>1차 · 6일차 +7.33%</title></circle>
+                <circle cx="352" cy="156.8" r="10" fill="#000" fill-opacity="0"><title>1차 · 7일차 +11.48%</title></circle>
+                <circle cx="52" cy="19.0" r="10" fill="#000" fill-opacity="0"><title>2차 · 1일차 +48.15%</title></circle>
+                <circle cx="102" cy="92.6" r="10" fill="#000" fill-opacity="0"><title>2차 · 2일차 +28.56%</title></circle>
+                <circle cx="152" cy="97.3" r="10" fill="#000" fill-opacity="0"><title>2차 · 3일차 +27.31%</title></circle>
+                <circle cx="202" cy="119.7" r="10" fill="#000" fill-opacity="0"><title>2차 · 4일차 +21.35%</title></circle>
+                <circle cx="252" cy="152.8" r="10" fill="#000" fill-opacity="0"><title>2차 · 5일차 +12.55%</title></circle>
+                <circle cx="302" cy="145.5" r="10" fill="#000" fill-opacity="0"><title>2차 · 6일차 +14.49%</title></circle>
+                <circle cx="352" cy="119.5" r="10" fill="#000" fill-opacity="0"><title>2차 · 7일차 +21.41%</title></circle>
+                <text x="361" y="123.5" font-size="12" class="text-[16px] md:text-[12px]" font-weight="600" fill="#0f172a">2차</text>
+                <text x="361" y="160.8" font-size="12" class="text-[16px] md:text-[12px]" font-weight="500" fill="#475569">1차</text>
+                <text x="361" y="192.2" font-size="12" class="text-[16px] md:text-[12px]" font-weight="500" fill="#475569">판정 기준</text>
+              </svg>
+            </div>
+            <p class="fig-caption">fig.02 — 오픈 첫 주 일별 매출 변화율 · 오픈 전 같은 요일 8주 평균 대비</p>
+          </figure>
+        </div>
+      </section>
+    </div>
+
+    <!-- Project 03 content -->
+    <div id="content-p3">
+      <div class="flex items-start gap-5">
+        <div class="flex-shrink-0 h-16 w-16 flex items-center justify-center rounded-2xl bg-violet-50 border border-violet-100">
+          <span class="text-3xl font-bold tracking-tight text-violet-700">04</span>
+        </div>
+        <div>
+          <p class="text-xs font-bold tracking-[0.3em] text-violet-700 uppercase">PROJECT</p>
+          <h2 class="mt-1 text-3xl font-bold tracking-tight text-slate-900">결제 경험 개선 및 글로벌 운영 지원</h2>
+          <p class="mt-2 text-sm text-slate-500">2025.01 – 현재</p>
+        </div>
+      </div>
+      <div class="mt-5 inline-flex items-center flex-wrap gap-x-2 rounded-lg bg-violet-50 px-4 py-2.5 text-sm">
+        <span class="font-semibold text-slate-900">안드 결제 미지급 -99%</span>
+        <span class="text-[#222]">· 코인 정합성 오차율 <strong class="text-slate-900">-76.8%p</strong> · 일 1.7억 행 규모 데이터 이관</span>
+      </div>
+
+      <div class="pm-project-summary"><div><b>01 · 사업적 문제</b><p>결제 후 재화가 지급되지 않는 문제와 게임사별로 상이한 지표 정의가 안정적인 운영을 어렵게 했습니다.</p></div><div><b>02 · 유저 행동 및 데이터</b><p>구매 퍼널과 스토어 영수증을 대조해 미지급 유형과 규모를 파악했습니다.</p></div><div><b>03 · 개선안 및 협업</b><p>개발팀 수정 배포 효과를 검증하고 재발 감지 체계를 마련했습니다. 인수 게임사의 지표를 기존 게임과 비교할 수 있도록 정리했습니다.</p></div><div><b>04 · 성과 및 후속 운영</b><p>주간 결제 미지급 462건에서 5건으로 감소했으며, 인수 게임사에 공통 모니터링 기준을 적용했습니다.</p></div></div>
+<section class="chapter">
+        <p class="chapter__num">CH.01</p>
+        <h3 class="chapter__title">안드로이드 상품 구매 시 재화 미지급 추적</h3>
+        <div class="mt-5 grid gap-6 md:grid-cols-2 items-start">
+          <ul class="space-y-3 text-base text-[#222] leading-relaxed">
+            <li>· 실시간 급증 문의를 데이터 이슈로 정의, 구매 로그 퍼널 분석으로 미지급 유형 분류</li>
+            <li>· Play Console 영수증 크롤링 → 결제 테이블 대조로 미지급 건수 정량화</li>
+            <li>· 2025 상반기 개발팀 수정 배포 효과 추적 → 주간 미지급 <strong class="text-slate-900">462 → 5건 (-99%)</strong>, <strong class="text-slate-900">$16,000 → $300 (-98%)</strong></li>
+            <li>· 재발 감지 얼럿 추가</li>
+          </ul>
+          <figure>
+            <div class="rounded-lg overflow-hidden border border-slate-200">
+              <img src="../assets/img/project3_2.png" alt="안드로이드 결제 이력 정합성" class="w-full block" />
+            </div>
+            <p class="fig-caption">fig.01 — Google Play 영수증 크롤링 + 결제 테이블 대조</p>
+          </figure>
+        </div>
+      </section>
+
+      <section class="chapter">
+        <p class="chapter__num">CH.02</p>
+        <h3 class="chapter__title">서버 코인 및 유저 트랜잭션 코인 트레킹</h3>
+        <div class="mt-5 grid gap-6 md:grid-cols-2 items-start">
+          <ul class="space-y-3 text-base text-[#222] leading-relaxed">
+            <li>· 2025.07 통계 페이지 코인 정합성 오차율 <strong class="text-slate-900">88.90% → 12.10%</strong></li>
+            <li>· 중복 useridx 유저 <strong>1,155명</strong> 정리 · 비디오포커 기록 보정으로 오차 원인 해소</li>
+            <li>· 대시보드를 이상치 탐지 도구로 전환, 코인 정합성 얼럿 상시 운영</li>
+          </ul>
+          <figure>
+            <div class="rounded-lg overflow-hidden border border-slate-200">
+              <img src="../assets/img/project3_1.png" alt="서버 코인 및 유저 트랜잭션 코인 트레킹" class="w-full block" />
+            </div>
+            <p class="fig-caption">fig.02 — 서버 ↔ 유저 트랜잭션 코인 정합성 추적</p>
+          </figure>
+        </div>
+      </section>
+
+      <section class="chapter">
+        <p class="chapter__num">CH.03</p>
+        <h3 class="chapter__title">인수 게임사 분석 데이터 마이그레이션</h3>
+        <div class="mt-5 grid gap-6 md:grid-cols-2 items-start">
+          <ul class="space-y-3 text-base text-[#222] leading-relaxed">
+            <li>· 2026.09 인수 게임사 DWH 전환에 맞춰 분석 데이터 이관 설계</li>
+            <li>· 일 약 <strong class="text-slate-900">1.7억 행</strong> 규모 원천 분석 → 이관 테이블 <strong>7종</strong> 정의 · 명세화</li>
+            <li>· 게임로그 집계 로직 설계 → 집계 누락 당첨금 <strong class="text-slate-900">26.72% → 2.93%</strong></li>
+            <li>· 슬롯 데이터 흐름 <strong>6계층 42개 객체</strong> 문서화</li>
+          </ul>
+          <figure>
+            <div class="overflow-x-auto rounded-lg border border-slate-200">
+              <table class="w-full text-sm">
+                <thead class="bg-slate-50 text-xs text-slate-500">
+                  <tr>
+                    <th class="px-3 py-2 text-left font-medium">이관 테이블</th>
+                    <th class="px-3 py-2 text-right font-medium">일 행수</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-[#222]">
+                  <tr><td class="px-3 py-2">프리코인 지급</td><td class="px-3 py-2 text-right tabular-nums">~139만</td></tr>
+                  <tr><td class="px-3 py-2">게임로그</td><td class="px-3 py-2 text-right tabular-nums">~90만</td></tr>
+                  <tr><td class="px-3 py-2">로그인</td><td class="px-3 py-2 text-right tabular-nums">~8.5만</td></tr>
+                  <tr><td class="px-3 py-2">이벤트 · 마켓</td><td class="px-3 py-2 text-right tabular-nums">~7.5만</td></tr>
+                  <tr><td class="px-3 py-2">리텐션</td><td class="px-3 py-2 text-right tabular-nums">~4.0만</td></tr>
+                  <tr><td class="px-3 py-2">잭팟</td><td class="px-3 py-2 text-right tabular-nums">~3.0만</td></tr>
+                  <tr><td class="px-3 py-2">결제 주문</td><td class="px-3 py-2 text-right tabular-nums">~0.9만</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="fig-caption">fig.03 — 이관 테이블 7종 · 일 행수</p>
+          </figure>
+        </div>
+      </section>
+
+      <section class="chapter">
+        <p class="chapter__num">CH.04</p>
+        <h3 class="chapter__title">인수 게임사 이상 탐지 확장</h3>
+        <ul class="mt-5 space-y-3 text-base text-[#222] leading-relaxed">
+          <li>· 2025.09 VIP 방문 · 매출 · PU · ARPPU 이상 감지 얼럿 신설</li>
+          <li>· 2026.08 자사 게임과 같은 형태의 이상탐지 마트 <strong>3종</strong> 구축</li>
+          <li>· 인수 게임사도 자사 게임과 같은 기준으로 매일 이상 판정</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- Project 04 content -->
+    <div id="content-p4">
+      <div class="flex items-start gap-5">
+        <div class="flex-shrink-0 h-16 w-16 flex items-center justify-center rounded-2xl bg-amber-50 border border-amber-100">
+          <span class="text-3xl font-bold tracking-tight text-amber-700">02</span>
+        </div>
+        <div>
+          <p class="text-xs font-bold tracking-[0.3em] text-amber-700 uppercase">PROJECT</p>
+          <h2 class="mt-1 text-3xl font-bold tracking-tight text-slate-900">콘텐츠 성과 평가 및 라이브 운영 전략</h2>
+          <p class="mt-2 text-sm text-slate-500">2025 – 현재</p>
+        </div>
+      </div>
+      <div class="mt-5 inline-flex items-center flex-wrap gap-x-2 rounded-lg bg-amber-50 px-4 py-2.5 text-sm">
+        <span class="font-semibold text-slate-900">2026 실험 33건 자동 트래킹 · 판정</span>
+        <span class="text-[#222]">· 신규 슬롯 평가 대시보드로 출시 슬롯 <strong class="text-slate-900">45개</strong> 평가</span>
+      </div>
+
+      <div class="pm-project-summary"><div><b>01 · 사업적 문제</b><p>콘텐츠와 이벤트의 성과를 일관된 기준으로 평가하고 후속 운영 여부를 결정할 필요가 있었습니다.</p></div><div><b>02 · 유저 행동 및 데이터</b><p>실험군·대조군 및 결제 규모별 반응을 추적하고 콘텐츠 진입부터 플레이 지속과 결제까지 살폈습니다.</p></div><div><b>03 · 개선안 및 협업</b><p>기획과 운영에 활용할 공통 대시보드를 구축하고 신규 콘텐츠 추가 출시 판단 기준을 마련했습니다.</p></div><div><b>04 · 성과 및 후속 운영</b><p>2026년 실험 33건을 자동 추적하고 출시 슬롯 45개 평가에 활용했습니다.</p></div></div>
+<section class="chapter">
+        <p class="chapter__num">CH.01</p>
+        <h3 class="chapter__title">실험 등록부터 판정까지 한 화면 — AB 테스트 자동 트래킹 대시보드</h3>
+        <div class="mt-5 grid gap-6 md:grid-cols-2 items-start">
+          <ul class="space-y-3 text-base text-[#222] leading-relaxed break-keep">
+            <li>· 2026.10 – 11 구축 · 재설계, 실험 등록 → 지표 집계 → 판정을 한 화면에</li>
+            <li>· 인앱 결제 · 광고 AB, 마킹형 · 규칙형 실험 모두 지원, 2026 실험 <strong class="text-slate-900">33건</strong> 자동 트래킹</li>
+            <li>· 판정 카드에 주 지표 차이 · 유의성을 한 줄로, 유의할 때만 초록 · 빨강으로 표시</li>
+            <li>· 누적 매출 · 일별 AU · 구매 전환율 · 유저당 매출 차트, 매출 유지율 표, 세그먼트별 세부 분석</li>
+            <li>· 용어 · 판정 규칙을 담은 가이드 탭, 규칙형 실험 등록 화면</li>
+          </ul>
+          <div>
+            <a href="../dashboards/ab-demo/index.html" target="_blank" class="block rounded-lg border border-slate-200 overflow-hidden hover:border-amber-400 transition">
+              <div class="dash-frame">
+                <iframe src="../dashboards/ab-demo/index.html" loading="lazy" title="AB 테스트 대시보드 데모" tabindex="-1"></iframe>
+              </div>
+              <div class="flex items-center justify-between px-4 py-3 text-sm font-medium text-amber-700">
+                <span>AB 테스트 대시보드 데모 열기</span>
+                <span>↗</span>
+              </div>
+            </a>
+            <p class="fig-caption">fig.01 — AB 테스트 대시보드 데모 · 예시 데이터</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter">
+        <p class="chapter__num">CH.02</p>
+        <h3 class="chapter__title">추가 출시를 판단하는 신규 슬롯 평가 대시보드 — 출시 슬롯 45개 평가</h3>
+        <div class="mt-5 grid gap-6 md:grid-cols-2 items-start">
+          <ul class="space-y-3 text-base text-[#222] leading-relaxed break-keep">
+            <li>· 2025.09 신규 슬롯 추가 출시 정량적 기준 마련 — 실시간 머니인 · 전체 매출 대신 오픈 초반 매출 비중과 이후 하락 속도를 최근 8개 슬롯과 비교</li>
+            <li>· 매출 비중 흐름(6시간 이동평균 · 일별), 누적 AU · 스핀, 스핀 구간별 리텐션, 스핀 단계별 ARPU · 결제 전환율 · 승률, 큐레이션별 매출 비중을 한 화면에</li>
+            <li>· 2025.12 ~ 2026.11 GS팀 주간 보고서에서 출시 슬롯 <strong class="text-slate-900">45개</strong> 평가에 활용</li>
+          </ul>
+          <div>
+            <a href="../dashboards/slot-demo/index.html" target="_blank" class="block rounded-lg border border-slate-200 overflow-hidden hover:border-amber-400 transition">
+              <div class="dash-frame">
+                <iframe src="../dashboards/slot-demo/index.html" loading="lazy" title="신규 슬롯 평가 대시보드 데모" tabindex="-1"></iframe>
+              </div>
+              <div class="flex items-center justify-between px-4 py-3 text-sm font-medium text-amber-700">
+                <span>신규 슬롯 평가 대시보드 데모 열기</span>
+                <span>↗</span>
+              </div>
+            </a>
+            <p class="fig-caption">fig.02 — 신규 슬롯 평가 대시보드 데모 · 예시 데이터</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===== GROW UP MODALS (g1~g4, build_growup_projects.py 생성) ===== -->
+    <div id="content-g1">
+      <div class="flex items-start gap-5">
+        <div class="flex-shrink-0 h-16 w-16 flex items-center justify-center rounded-2xl bg-sky-50 border border-sky-100">
+          <span class="text-3xl font-bold tracking-tight text-sky-700">01</span>
+        </div>
+        <div>
+          <p class="text-xs font-bold tracking-[0.3em] text-sky-700 uppercase">GROW UP</p>
+          <h2 class="mt-1 text-3xl font-bold tracking-tight text-slate-900 break-keep">해표면 물질 <span class="text-sky-700">궤적 모의</span> · 예측</h2>
+          <p class="mt-2 text-sm text-slate-500">2023.09 – 11 · 제3회 해양과학 빅데이터 경진대회 · 3인 팀</p>
+          <div class="mt-4 flex flex-wrap items-center gap-2">
+            <a href="https://github.com/chahanyeong/Predicting-the-movement-path-of-surface-water-substances/tree/main" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-sm font-semibold text-white hover:bg-slate-700 transition"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" clip-rule="evenodd" /></svg> GitHub ↗</a>
+            <a href="https://oceantrio.notion.site/PPT-7a90f262507a425787549d1cc5823044" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-800 hover:border-sky-500 hover:text-sky-700 transition">발표 자료 ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="mt-5 inline-flex items-center flex-wrap gap-x-2 rounded-lg bg-sky-50 px-4 py-2.5 text-sm">
+        <span class="font-semibold text-slate-900">뜰개 궤적 31개 → 3개 군집 분류 · 궤적 모의</span>
+        <span class="text-[#222]">· XGBoost 궤적 예측 알고리즘 구현</span>
+      </div>
+
+      <div class="mt-4 rounded-xl border border-slate-200 bg-slate-50 px-5 py-4">
+        <p class="text-xs font-bold tracking-[0.2em] text-sky-700">개발 환경</p>
+        <dl class="mt-3 grid grid-cols-[5.5rem_1fr] gap-x-4 gap-y-2 text-sm">
+          <dt class="font-semibold text-slate-900">언어</dt><dd class="text-[#222] break-keep">Python 3.11</dd>
+          <dt class="font-semibold text-slate-900">라이브러리</dt><dd class="text-[#222] break-keep">TensorFlow · scikit-learn · XGBoost · Cartopy · seaborn · xarray</dd>
+          <dt class="font-semibold text-slate-900">API</dt><dd class="text-[#222] break-keep">Copernicus Marine Service · CDS API</dd>
+          <dt class="font-semibold text-slate-900">실행 환경</dt><dd class="text-[#222] break-keep">Jupyter Notebook</dd>
+        </dl>
+      </div>
+
+      <section class="chapter">
+        <p class="chapter__num">개요</p>
+        <h3 class="chapter__title">대회 · 담당 역할</h3>
+        <div class="mt-5 space-y-5">
+          <ul class="space-y-3 text-base text-[#222] leading-relaxed break-keep">
+            <li>· 해표면 물질(뜰개)의 이동 궤적을 모의 · 예측하는 해양과학 빅데이터 경진대회</li>
+            <li>· DTW · Ward 연결법으로 뜰개 궤적 Clustering <span class="text-slate-500">· 기여도 80%</span></li>
+            <li>· 궤적 예측에 쓸 회귀 모델 비교 <span class="text-slate-500">· 기여도 70%</span></li>
+            <li>· XGBoost 궤적 예측 알고리즘 구현 <span class="text-slate-500">· 기여도 100%</span></li>
+          </ul>
+
+        </div>
+      </section>
+
+      <section class="chapter">
+        <p class="chapter__num">차별화 전략 1</p>
+        <h3 class="chapter__title">궤적 군집화 · 모의</h3>
+        <div class="mt-5 space-y-5">
+          <ul class="space-y-3 text-base text-[#222] leading-relaxed break-keep">
+            <li>· DTW 거리 · Ward 연결법으로 뜰개 궤적 <strong class="text-slate-900">31개</strong>를 <strong class="text-slate-900">3개 군집</strong>으로 분류</li>
+            <li>· 군집별 주요 경로: 쓰가루 해협 · 오키 제도 · 라페루즈 해협</li>
+            <li>· 군집별 궤적 특성을 반영해 궤적 모의</li>
+          </ul>
+          <figure>
+            <div class="grid gap-3 sm:grid-cols-2 items-center"><div class="rounded-lg overflow-hidden border border-slate-200"><img src="../assets/img/gu-ocean-clusters-a.jpg" alt="군집 A 뜰개 궤적 — 쓰가루 해협" loading="lazy" class="w-full block" /></div><div class="rounded-lg overflow-hidden border border-slate-200"><img src="../assets/img/gu-ocean-clusters-bc.jpg" alt="군집 B·C 뜰개 궤적 — 오키 제도 · 라페루즈 해협" loading="lazy" class="w-full block" /></div></div>
+            <p class="fig-caption">fig.01 — 군집별 뜰개 궤적 · A 쓰가루 해협 · B 오키 제도 · C 라페루즈 해협</p>
+          </figure>
+        </div>
+      </section>
+
+      <section class="chapter">
+        <p class="chapter__num">차별화 전략 2</p>
+        <h3 class="chapter__title">기상 데이터 보간 · 궤적 예측</h3>
+        <div class="mt-5 space-y-5">
+          <ul class="space-y-3 text-base text-[#222] leading-relaxed break-keep">
+            <li>· 격자 형식 기상 데이터에 Bilinear Interpolation 적용 → 원하는 경도 · 위도의 기상값 생성</li>
+            <li>· Copernicus Marine Service · CDS API로 해양 · 기상 데이터 활용</li>
+            <li>· 회귀 모델 비교 후 XGBoost로 궤적 예측 알고리즘 구현</li>
+          </ul>
+          <figure>
+            <div class="grid gap-3 sm:grid-cols-2 items-center"><div class="rounded-lg overflow-hidden border border-slate-200"><img src="../assets/img/gu-ocean-grid.jpg" alt="격자 기상 데이터 보간 도식" loading="lazy" class="w-full block" /></div><div class="rounded-lg overflow-hidden border border-slate-200"><img src="../assets/img/gu-ocean-formula.png" alt="Bilinear Interpolation 식" loading="lazy" class="w-full block" /></div></div>
+            <p class="fig-caption">fig.02 — 격자 기상 데이터 Bilinear Interpolation</p>
+          </figure>
+        </div>
+      </section>
+    </div>
+
+    <div id="content-g2">
+      <div class="flex items-start gap-5">
+        <div class="flex-shrink-0 h-16 w-16 flex items-center justify-center rounded-2xl bg-emerald-50 border border-emerald-100">
+          <span class="text-3xl font-bold tracking-tight text-emerald-700">02</span>
+        </div>
+        <div>
+          <p class="text-xs font-bold tracking-[0.3em] text-emerald-700 uppercase">GROW UP</p>
+          <h2 class="mt-1 text-3xl font-bold tracking-tight text-slate-900 break-keep">딥페이크 <span class="text-emerald-700">영상 판별</span> 모델 개발</h2>
+          <p class="mt-2 text-sm text-slate-500">2023.11 – 12 · 2023 국방 AI 경진대회 · 4인 팀</p>
+          <div class="mt-4 flex flex-wrap items-center gap-2">
+            <a href="https://github.com/chahanyeong/Detection-deepfake-video" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-sm font-semibold text-white hover:bg-slate-700 transition"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" clip-rule="evenodd" /></svg> GitHub ↗</a>
+            <a href="https://maicon.kr/%eb%9f%b0%ed%83%80%ec%9e%84%ec%97%90%eb%9f%ac/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-800 hover:border-emerald-500 hover:text-emerald-700 transition">대회 페이지 ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="mt-5 inline-flex items-center flex-wrap gap-x-2 rounded-lg bg-emerald-50 px-4 py-2.5 text-sm">
+        <span class="font-semibold text-slate-900">일반인 부문 후원기업상 · 6위</span>
+        <span class="text-[#222]">· 30프레임 기준 분류 정확도 97.27%</span>
+      </div>
+
+      <div class="mt-4 rounded-xl border border-slate-200 bg-slate-50 px-5 py-4">
+        <p class="text-xs font-bold tracking-[0.2em] text-emerald-700">개발 환경</p>
+        <dl class="mt-3 grid grid-cols-[5.5rem_1fr] gap-x-4 gap-y-2 text-sm">
+          <dt class="font-semibold text-slate-900">언어</dt><dd class="text-[#222] break-keep">Python 3.8</dd>
+          <dt class="font-semibold text-slate-900">프레임워크</dt><dd class="text-[#222] break-keep">Keras · TensorFlow</dd>
+          <dt class="font-semibold text-slate-900">라이브러리</dt><dd class="text-[#222] break-keep">OpenCV(cv2) · facenet-pytorch(MTCNN) · scikit-learn</dd>
+          <dt class="font-semibold text-slate-900">실행 환경</dt><dd class="text-[#222] break-keep">Elice Cloud · Jupyter Notebook</dd>
+          <dt class="font-semibold text-slate-900">GPU</dt><dd class="text-[#222] break-keep">A100-1G · VRAM 20GB × 4대</dd>
+        </dl>
+      </div>
+
+      <section class="chapter">
+        <p class="chapter__num">개요</p>
+        <h3 class="chapter__title">대회 · 담당 역할</h3>
+        <div class="mt-5 grid gap-6 md:grid-cols-2 items-start">
+          <ul class="space-y-3 text-base text-[#222] leading-relaxed break-keep">
+            <li>· 딥페이크 영상의 Real · Fake 판별 모델 개발</li>
+            <li>· 영상 데이터 전처리 · EDA <span class="text-slate-500">· 기여도 90%</span></li>
+            <li>· Xception · EfficientNet 모델 성능 비교 <span class="text-slate-500">· 기여도 90%</span></li>
+            <li>· 딥페이크 영상 판별 프로세스 구현 <span class="text-slate-500">· 기여도 95%</span></li>
+          </ul>
+          <figure>
+            <div class="rounded-lg overflow-hidden border border-slate-200"><img src="../assets/img/gu-deepfake-award.jpg" alt="2023 국방 AI 경진대회 시상 사진" loading="lazy" class="w-full block" /></div>
+            <p class="fig-caption">fig.01 — 2023 국방 AI 경진대회 시상</p>
+          </figure>
+        </div>
+      </section>
+
+      <section class="chapter">
+        <p class="chapter__num">차별화 전략 1</p>
+        <h3 class="chapter__title">프레임 길이 차이 발견 → Data balancing</h3>
+        <div class="mt-5 space-y-5">
+          <ul class="space-y-3 text-base text-[#222] leading-relaxed break-keep">
+            <li>· Real · Fake 영상의 평균 프레임 길이가 약 4배 차이 나는 것을 확인</li>
+            <li>· 이 차이를 계기로 Data balancing → 분류 정확도 <strong class="text-slate-900">1.3배</strong> 향상</li>
+          </ul>
+          <figure>
+            <div class="rounded-lg overflow-hidden border border-slate-200"><img src="../assets/img/gu-deepfake-frames.png" alt="Real · Fake 영상 프레임 수 히스토그램" loading="lazy" class="w-full block" /></div>
+            <p class="fig-caption">fig.02 — Real · Fake 영상 프레임 수 분포</p>
+          </figure>
+        </div>
+      </section>
+
+      <section class="chapter">
+        <p class="chapter__num">차별화 전략 2</p>
+        <h3 class="chapter__title">얼굴 영역 확대 · 파인튜닝</h3>
+        <div class="mt-5 space-y-5">
+          <ul class="space-y-3 text-base text-[#222] leading-relaxed break-keep">
+            <li>· Fake 영상 대부분이 Face Swap · Facial Expression 등 얼굴 위주 변형임을 확인</li>
+            <li>· MTCNN으로 얼굴 영역을 확대한 뒤 Fine-Tuning</li>
+          </ul>
+          <figure>
+            <div class="rounded-lg overflow-hidden border border-slate-200"><img src="../assets/img/gu-deepfake-mtcnn.jpg" alt="MTCNN으로 얼굴 영역을 찾아 확대한 예시" loading="lazy" class="w-full block" /></div>
+            <p class="fig-caption">fig.03 — MTCNN 얼굴 영역 추출 · 확대</p>
+          </figure>
+        </div>
+      </section>
+
+      <section class="chapter">
+        <p class="chapter__num">차별화 전략 3</p>
+        <h3 class="chapter__title">판별 프레임 수 최적화</h3>
+        <div class="mt-5 grid gap-6 md:grid-cols-2 items-start">
+          <ul class="space-y-3 text-base text-[#222] leading-relaxed break-keep">
+            <li>· 판별에 쓰는 프레임 수를 바꿔 가며 모델 평가 → 프레임이 많을수록 정확도 상승</li>
+            <li>· 10프레임 93.2% → 30프레임 <strong class="text-slate-900">97.27%</strong></li>
+            <li>· 정확도와 함께 모델 훈련 · 코드 시간 복잡도 최적화</li>
+          </ul>
+          <figure>
+            <div class="rounded-lg overflow-hidden border border-slate-200"><img src="../assets/img/gu-deepfake-acc.png" alt="프레임 수별 분류 정확도 그래프" loading="lazy" class="w-full block" /></div>
+            <p class="fig-caption">fig.04 — 프레임 수별 분류 정확도</p>
+          </figure>
+        </div>
+      </section>
+    </div>
+
+    <div id="content-g3">
+      <div class="flex items-start gap-5">
+        <div class="flex-shrink-0 h-16 w-16 flex items-center justify-center rounded-2xl bg-violet-50 border border-violet-100">
+          <span class="text-3xl font-bold tracking-tight text-violet-700">03</span>
+        </div>
+        <div>
+          <p class="text-xs font-bold tracking-[0.3em] text-violet-700 uppercase">GROW UP</p>
+          <h2 class="mt-1 text-3xl font-bold tracking-tight text-slate-900 break-keep">C++ 코드 간 <span class="text-violet-700">유사성 판단</span></h2>
+          <p class="mt-2 text-sm text-slate-500">2024.03 – 04 · DACON 코드 유사성 판단 시즌2 AI 경진대회 · 2인 팀</p>
+          <div class="mt-4 flex flex-wrap items-center gap-2">
+            <a href="https://github.com/chahanyeong/cpp-code-similarity" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-sm font-semibold text-white hover:bg-slate-700 transition"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" clip-rule="evenodd" /></svg> GitHub ↗</a>
+            <a href="https://dacon.io/competitions/official/236228/codeshare/9931?page=1&amp;dtype=recent" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-800 hover:border-violet-500 hover:text-violet-700 transition">대회 코드 공유 ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="mt-5 inline-flex items-center flex-wrap gap-x-2 rounded-lg bg-violet-50 px-4 py-2.5 text-sm">
+        <span class="font-semibold text-slate-900">리더보드 5위 수상</span>
+        <span class="text-[#222]">· 샘플링 방법별 비교 · Public Score 97.74</span>
+      </div>
+
+      <div class="mt-4 rounded-xl border border-slate-200 bg-slate-50 px-5 py-4">
+        <p class="text-xs font-bold tracking-[0.2em] text-violet-700">개발 환경</p>
+        <dl class="mt-3 grid grid-cols-[5.5rem_1fr] gap-x-4 gap-y-2 text-sm">
+          <dt class="font-semibold text-slate-900">언어</dt><dd class="text-[#222] break-keep">Python 3.10</dd>
+          <dt class="font-semibold text-slate-900">프레임워크</dt><dd class="text-[#222] break-keep">PyTorch</dd>
+          <dt class="font-semibold text-slate-900">라이브러리</dt><dd class="text-[#222] break-keep">Transformers · scikit-learn · pandas</dd>
+          <dt class="font-semibold text-slate-900">실행 환경</dt><dd class="text-[#222] break-keep">Colab Pro+ · Google Drive</dd>
+          <dt class="font-semibold text-slate-900">GPU</dt><dd class="text-[#222] break-keep">Colab A100 · VRAM 40GB</dd>
+        </dl>
+      </div>
+
+      <section class="chapter">
+        <p class="chapter__num">개요</p>
+        <h3 class="chapter__title">대회 · 담당 역할</h3>
+        <div class="mt-5 grid gap-6 md:grid-cols-2 items-start">
+          <ul class="space-y-3 text-base text-[#222] leading-relaxed break-keep">
+            <li>· 두 C++ 코드 간 유사성을 판단하는 AI 경진대회</li>
+            <li>· C++ 코드 Cleaning <span class="text-slate-500">· 기여도 90%</span></li>
+            <li>· 훈련 데이터 구축 · 샘플링 <span class="text-slate-500">· 기여도 100%</span></li>
+            <li>· 유사도 판단 모델 비교 <span class="text-slate-500">· 기여도 100%</span></li>
+            <li>· 모델 파인튜닝 · 앙상블 프로세스 구현 <span class="text-slate-500">· 기여도 95%</span></li>
+          </ul>
+          <figure>
+            <div class="rounded-lg overflow-hidden border border-slate-200"><img src="../assets/img/gu-cpp-dacon.jpg" alt="DACON 코드 유사성 판단 시즌2 대회 페이지" loading="lazy" class="w-full block" /></div>
+            <p class="fig-caption">fig.01 — DACON 코드 유사성 판단 시즌2</p>
+          </figure>
+        </div>
+      </section>
+
+      <section class="chapter">
+        <p class="chapter__num">차별화 전략 1</p>
+        <h3 class="chapter__title">코드 정제로 입력 길이 최소화</h3>
+        <div class="mt-5 grid gap-6 md:grid-cols-2 items-start">
+          <ul class="space-y-3 text-base text-[#222] leading-relaxed break-keep">
+            <li>· GraphCodeBERT · CodeBERT 입력 한도 512 토큰, 훈련 데이터 360만 행 중 90% 이상이 초과</li>
+            <li>· 주석 · 일부 전처리기 구문을 제거해 핵심 코드만 입력</li>
+          </ul>
+          <figure>
+            <div class="rounded-lg overflow-hidden border border-slate-200"><img src="../assets/img/gu-cpp-code.png" alt="주석 · 전처리기 구문 제거 대상이 표시된 C++ 코드" loading="lazy" class="w-full block" /></div>
+            <p class="fig-caption">fig.02 — 주석 · 전처리기 구문 제거 대상</p>
+          </figure>
+        </div>
+      </section>
+
+      <section class="chapter">
+        <p class="chapter__num">차별화 전략 2</p>
+        <h3 class="chapter__title">훈련 데이터 샘플링</h3>
+        <div class="mt-5 space-y-5">
+          <ul class="space-y-3 text-base text-[#222] leading-relaxed break-keep">
+            <li>· 구축 가능한 약 1억 2,000만 행 중 기간 안에 학습 가능한 양은 일부</li>
+            <li>· BM25plus · 층화 랜덤 샘플링 등 방법별 Public Score 비교 → <strong class="text-slate-900">97.74</strong></li>
+            <li>· 파인튜닝 · 앙상블로 최종 모델 구성</li>
+          </ul>
+          <figure>
+            <div class="grid gap-3 sm:grid-cols-2 items-center"><div class="rounded-lg overflow-hidden border border-slate-200"><img src="../assets/img/gu-cpp-sampling.png" alt="샘플링 방법별 Public Score 표와 층화 추출 도식" loading="lazy" class="w-full block" /></div><div class="rounded-lg overflow-hidden border border-slate-200"><img src="../assets/img/gu-cpp-bm25.png" alt="BM25plus 점수식" loading="lazy" class="w-full block" /></div></div>
+            <p class="fig-caption">fig.03 — 샘플링 방법별 Public Score · BM25plus 점수식</p>
+          </figure>
+        </div>
+      </section>
+    </div>
+
+    <div id="content-g4">
+      <div class="flex items-start gap-5">
+        <div class="flex-shrink-0 h-16 w-16 flex items-center justify-center rounded-2xl bg-amber-50 border border-amber-100">
+          <span class="text-3xl font-bold tracking-tight text-amber-700">04</span>
+        </div>
+        <div>
+          <p class="text-xs font-bold tracking-[0.3em] text-amber-700 uppercase">GROW UP</p>
+          <h2 class="mt-1 text-3xl font-bold tracking-tight text-slate-900 break-keep">메이플스토리 <span class="text-amber-700">캐릭터 추적</span> 알고리즘</h2>
+          <p class="mt-2 text-sm text-slate-500">2024.03 – 04 · 개인 프로젝트</p>
+          <div class="mt-4 flex flex-wrap items-center gap-2">
+            <a href="https://github.com/chahanyeong/Maplestory-mycharacter_Tracking/tree/main" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-sm font-semibold text-white hover:bg-slate-700 transition"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" clip-rule="evenodd" /></svg> GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="mt-5 inline-flex items-center flex-wrap gap-x-2 rounded-lg bg-amber-50 px-4 py-2.5 text-sm">
+        <span class="font-semibold text-slate-900">YOLOv8 + Re-ID · BoT-SORT로 보스 레이드 중 캐릭터 추적</span>
+        <span class="text-[#222]">· 이미지 193장 직접 구축 · 파인튜닝</span>
+      </div>
+
+      <div class="mt-4 rounded-xl border border-slate-200 bg-slate-50 px-5 py-4">
+        <p class="text-xs font-bold tracking-[0.2em] text-amber-700">개발 환경</p>
+        <dl class="mt-3 grid grid-cols-[5.5rem_1fr] gap-x-4 gap-y-2 text-sm">
+          <dt class="font-semibold text-slate-900">언어</dt><dd class="text-[#222] break-keep">Python 3.10</dd>
+          <dt class="font-semibold text-slate-900">프레임워크</dt><dd class="text-[#222] break-keep">PyTorch · Ultralytics(YOLOv8)</dd>
+          <dt class="font-semibold text-slate-900">라이브러리</dt><dd class="text-[#222] break-keep">BoxMOT · OpenCV(cv2)</dd>
+          <dt class="font-semibold text-slate-900">API</dt><dd class="text-[#222] break-keep">Roboflow</dd>
+          <dt class="font-semibold text-slate-900">실행 환경</dt><dd class="text-[#222] break-keep">Colab Pro+ · Google Drive</dd>
+          <dt class="font-semibold text-slate-900">GPU</dt><dd class="text-[#222] break-keep">Colab V100 · VRAM 16GB</dd>
+        </dl>
+      </div>
+
+      <section class="chapter">
+        <p class="chapter__num">CH.01</p>
+        <h3 class="chapter__title">추적 결과</h3>
+        <div class="mt-5 space-y-5">
+          <ul class="space-y-3 text-base text-[#222] leading-relaxed break-keep">
+            <li>· 파인튜닝한 YOLOv8 + Re-ID + BoT-SORT로 보스 레이드 중인 내 캐릭터 추적</li>
+          </ul>
+          <figure>
+            <div class="rounded-lg overflow-hidden border border-slate-200"><img src="../assets/img/gu-maple-tracking.jpg" alt="보스 레이드 중 캐릭터를 추적하는 화면" loading="lazy" class="w-full block" /></div>
+            <p class="fig-caption">fig.01 — 보스 레이드 중 캐릭터 추적</p>
+          </figure>
+        </div>
+      </section>
+
+      <section class="chapter">
+        <p class="chapter__num">CH.02</p>
+        <h3 class="chapter__title">데이터 구축</h3>
+        <div class="mt-5 space-y-5">
+          <ul class="space-y-3 text-base text-[#222] leading-relaxed break-keep">
+            <li>· 추적 대상 캐릭터의 대표 모션 6가지(스탠딩 · 엎드리기 · 점프 · 공격 · 블링크 · 다크사이트) 이미지 수집 · 업로드</li>
+            <li>· Roboflow로 이름 · 바운딩 박스 라벨링</li>
+            <li>· 데미지 스킨 · 펫 · 구조물에 가려지는 장면 대비 이미지 Augmentation으로 노이즈 학습</li>
+          </ul>
+          <figure>
+            <div class="rounded-lg overflow-hidden border border-slate-200"><img src="../assets/img/gu-maple-motions.jpg" alt="대표 모션 6가지 이미지와 Roboflow 업로드 화면" loading="lazy" class="w-full block" /></div>
+            <p class="fig-caption">fig.02 — 대표 모션 6가지 · Roboflow 업로드</p>
+          </figure>
+          <figure>
+            <div class="rounded-lg overflow-hidden border border-slate-200"><img src="../assets/img/gu-maple-labeling.jpg" alt="Roboflow 이름 · 바운딩 박스 라벨링 화면" loading="lazy" class="w-full block" /></div>
+            <p class="fig-caption">fig.03 — 이름 · 바운딩 박스 라벨링</p>
+          </figure>
+          <figure>
+            <div class="grid gap-3 sm:grid-cols-[1.35fr_1fr] items-center"><div class="rounded-lg overflow-hidden border border-slate-200"><img src="../assets/img/gu-maple-occlusion.jpg" alt="데미지 스킨 · 펫 · 구조물에 가려진 캐릭터 사례" loading="lazy" class="w-full block" /></div><div class="rounded-lg overflow-hidden border border-slate-200"><img src="../assets/img/gu-maple-augment.png" alt="Roboflow Augmentation 설정 화면" loading="lazy" class="w-full block" /></div></div>
+            <p class="fig-caption">fig.04 — 가려짐 사례 · Augmentation 설정</p>
+          </figure>
+        </div>
+      </section>
+
+      <section class="chapter">
+        <p class="chapter__num">CH.03</p>
+        <h3 class="chapter__title">YOLOv8 파인튜닝</h3>
+        <div class="mt-5 space-y-5">
+          <ul class="space-y-3 text-base text-[#222] leading-relaxed break-keep">
+            <li>· 총 <strong class="text-slate-900">193장</strong>으로 YOLOv8 파인튜닝 · 평가</li>
+            <li>· 학습 · 검증 loss와 precision · recall · mAP 추이로 학습 상태 확인</li>
+          </ul>
+          <figure>
+            <div class="rounded-lg overflow-hidden border border-slate-200"><img src="../assets/img/gu-maple-training.jpg" alt="YOLOv8 학습 · 검증 loss와 지표 그래프" loading="lazy" class="w-full block" /></div>
+            <p class="fig-caption">fig.05 — YOLOv8 학습 곡선</p>
+          </figure>
+        </div>
+      </section>
+    </div>
+    <!-- ===== /GROW UP MODALS ===== -->
+
+
+  </div>
+
+  <footer class="my-20">
+    <p class="text-center text-sm text-slate-500">Copyright © 2026 차한영. All rights reserved.</p>
+    <p class="text-center text-xs text-slate-500 mt-1"><a href="v2/" class="underline text-sky-700">v2 preview ↗</a></p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    if (window.mermaid) {
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        themeVariables: {
+          fontFamily: 'Pretendard, -apple-system, sans-serif',
+          fontSize: '14px',
+          primaryColor: '#e0f2fe',
+          primaryTextColor: '#0f172a',
+          primaryBorderColor: '#0284c7',
+          lineColor: '#64748b',
+          secondaryColor: '#f1f5f9',
+          tertiaryColor: '#ffffff',
+        },
+        flowchart: {
+          useMaxWidth: false,
+          htmlLabels: true,
+          nodeSpacing: 50,
+          rankSpacing: 60,
+          padding: 16,
+        },
+      });
+    }
+
+    function openModal(key) {
+      const source = document.getElementById('content-' + key);
+      if (!source) return;
+      const target = document.getElementById('modal-content');
+      target.innerHTML = source.innerHTML;
+      const modal = document.getElementById('modal');
+      modal.classList.remove('hidden');
+      // Force reflow then add is-open for transition
+      void modal.offsetWidth;
+      modal.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+      target.scrollTop = 0;
+
+      // Render mermaid AFTER modal animation completes so node sizing uses
+      // final dimensions (avoids text truncation from layout-shift).
+      if (window.mermaid) {
+        const nodes = target.querySelectorAll('.mermaid');
+        if (nodes.length) {
+          nodes.forEach(n => n.removeAttribute('data-processed'));
+          setTimeout(() => {
+            try { mermaid.run({ nodes: Array.from(nodes) }); }
+            catch (e) { console.warn('mermaid run failed:', e); }
+          }, 320);
+        }
+      }
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('modal');
+      modal.classList.remove('is-open');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }, 220);
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    // Before/After toggle inside modal (event delegation)
+    document.getElementById('modal-content').addEventListener('click', (e) => {
+      const btn = e.target.closest('.ba-toggle__btn');
+      if (!btn) return;
+      const state = btn.dataset.state;
+      const root = btn.closest('#modal-content');
+      root.querySelectorAll('.ba-toggle__btn').forEach(b => {
+        const active = b.dataset.state === state;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      root.querySelectorAll('.ba-diagram').forEach(d => {
+        d.classList.toggle('is-active', d.dataset.state === state);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -199,11 +199,7 @@
     .pm-game-card .game-name { min-width:0; overflow-wrap:anywhere; }
     .pm-game-card .game-record { flex-shrink:0; text-align:right; }
     @media(max-width:480px) { .pm-game-card .game-row { flex-wrap:wrap; gap:2px 8px; } .pm-game-card .game-record { font-size:12px; } }
-    .pm-project-summary { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px; }
-    .pm-project-summary > div { border:1px solid #e2e8f0;border-radius:12px;padding:16px;background:#f8fafc; }
-    .pm-project-summary b { display:block;color:#0369a1;font-size:11px;letter-spacing:.08em;margin-bottom:6px; }
-    .pm-project-summary p { color:#334155;font-size:14px;line-height:1.65;word-break:keep-all; }
-    @media(max-width:640px) { .pm-section { margin-top:52px; } .pm-project-summary { grid-template-columns:1fr; } }
+    @media(max-width:640px) { .pm-section { margin-top:52px; } }
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:0s!important;transition-duration:0s!important;}}
   </style>
 </head>
@@ -213,7 +209,7 @@
       <nav class="flex w-full flex-col gap-4 lg:w-auto lg:flex-row lg:items-center">
         <div class="flex w-full items-center justify-between lg:w-auto">
           <a href="#top" class="text-lg">
-            <span class="font-bold text-slate-900">차한영</span><span class="text-slate-500"> · Game Business PM 지원</span>
+            <span class="font-bold text-slate-900">차한영</span><span class="text-slate-500"> · Game Business Portfolio</span>
           </a>
         </div>
         <ul class="flex flex-wrap gap-x-3 gap-y-1">
@@ -314,7 +310,7 @@
       </article>
       </div>
     </section>
-<section id="impact" class="pm-section"><p class="text-xs font-bold tracking-[0.28em] text-sky-700">BUSINESS IMPACT</p><h2 class="mt-3 text-3xl md:text-4xl font-bold tracking-tight text-slate-900">데이터를 사업 의사결정으로</h2><p class="mt-3 text-slate-600 break-keep">글로벌 게임 라이브 서비스에서 운영 개선안과 성과 판단 기준을 마련했습니다.</p><div class="mt-6 grid gap-4 grid-cols-2 lg:grid-cols-4"><div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-3xl md:text-4xl font-bold text-sky-700 tabular-nums">11건</p><p class="mt-2 text-sm text-slate-600 break-keep">2026년 기준 게임 운영 의사결정 지원</p></div><div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-3xl md:text-4xl font-bold text-sky-700 tabular-nums">33건</p><p class="mt-2 text-sm text-slate-600 break-keep">2026년 A/B 테스트 프로세스 관리</p></div><div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-3xl md:text-4xl font-bold text-sky-700 tabular-nums">3개</p><p class="mt-2 text-sm text-slate-600 break-keep">2026년 전사 활용 대시보드 운영</p></div><div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-3xl md:text-4xl font-bold text-sky-700 tabular-nums">60%</p><p class="mt-2 text-sm text-slate-600 break-keep">2026년 상반기 이슈 조치 소요시간 단축</p></div></div></section>
+<section id="impact" class="pm-section"><p class="text-xs font-bold tracking-[0.28em] text-sky-700">BUSINESS IMPACT</p><h2 class="mt-3 text-3xl md:text-4xl font-bold tracking-tight text-slate-900">데이터를 사업 의사결정으로</h2><p class="mt-3 text-slate-600 break-keep">글로벌 게임 라이브 서비스에서 운영 개선안과 성과 판단 기준을 마련했습니다.</p><div class="mt-6 grid gap-4 grid-cols-2 lg:grid-cols-4"><div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-3xl md:text-4xl font-bold text-sky-700 tabular-nums">11건</p><p class="mt-2 text-sm text-slate-600 break-keep">2026년 기준 누적 운영 의사결정 지원</p></div><div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-3xl md:text-4xl font-bold text-sky-700 tabular-nums">33건</p><p class="mt-2 text-sm text-slate-600 break-keep">2026년 A/B 테스트 프로세스 관리</p></div><div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-3xl md:text-4xl font-bold text-sky-700 tabular-nums">3개</p><p class="mt-2 text-sm text-slate-600 break-keep">2026년 전사 활용 대시보드 운영</p></div><div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="text-3xl md:text-4xl font-bold text-sky-700 tabular-nums">60%</p><p class="mt-2 text-sm text-slate-600 break-keep">2026년 상반기 이슈 조치 소요시간 단축</p></div></div></section>
 <!-- ===== PROJECTS ===== -->
     <section id="projects" class="pm-section">
       <div class="flex items-end justify-between gap-4">
@@ -325,10 +321,10 @@
       </div>
       <div class="mt-8 grid gap-5 md:grid-cols-2">
 
-        <article onclick="openModal('p2')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('p2')}" class="proj-card proj-card--emerald cursor-pointer h-full rounded-2xl border border-slate-200 bg-white p-6 flex flex-col"><p class="text-xs font-mono font-bold tracking-widest text-emerald-700">CASE STUDY 01</p><h3 class="mt-3 text-xl font-semibold text-slate-900 leading-snug">게임 경제 및 결제 상품 구조 개선</h3><ul class="mt-4 space-y-2 text-base text-slate-700 flex-grow break-keep"><li>· 기획팀과 협업해 구매 후 재화 소비 수준을 분석하고 고액 상품 지급량 약 20% 추가 상향에 기여</li><li>· 시행 약 10주 후 $99 이상 상품 판매 건수 +4.5%, 결제자 수 +5.1% 확인</li><li>· 2차 정책의 예상 효과와 대응 시나리오 마련, 고액 결제군 후속 베팅 조정 제언</li></ul><div class="mt-5 flex flex-wrap gap-1.5"><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">BM · 게임 경제</span><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">매출 예측</span><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">정책 효과 검증</span></div><div class="mt-4 text-xs font-medium text-sky-700">프로젝트 상세 보기 →</div></article>
-<article onclick="openModal('p4')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('p4')}" class="proj-card proj-card--amber cursor-pointer h-full rounded-2xl border border-slate-200 bg-white p-6 flex flex-col"><p class="text-xs font-mono font-bold tracking-widest text-amber-700">CASE STUDY 02</p><h3 class="mt-3 text-xl font-semibold text-slate-900 leading-snug">콘텐츠 성과 평가 및 라이브 운영 전략</h3><ul class="mt-4 space-y-2 text-base text-slate-700 flex-grow break-keep"><li>· 2026년 A/B 테스트 33건 프로세스 관리: 실험 등록·지표 확인·성과 판정</li><li>· 신규 슬롯 45개 성과 평가: 매출·진입·플레이·승률 변화 확인</li><li>· 콘텐츠 성과 부진 시 추가 출시를 판단할 정량 기준 마련</li></ul><div class="mt-5 flex flex-wrap gap-1.5"><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">콘텐츠 운영</span><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">A/B 테스트</span><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">KPI</span></div><div class="mt-4 text-xs font-medium text-sky-700">프로젝트 상세 보기 →</div></article>
-<article onclick="openModal('p1')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('p1')}" class="proj-card proj-card--sky cursor-pointer h-full rounded-2xl border border-slate-200 bg-white p-6 flex flex-col"><p class="text-xs font-mono font-bold tracking-widest text-sky-700">CASE STUDY 03</p><h3 class="mt-3 text-xl font-semibold text-slate-900 leading-snug">라이브 서비스 운영 및 리스크 관리</h3><ul class="mt-4 space-y-2 text-base text-slate-700 flex-grow break-keep"><li>· 주간 매출·유저 행동 분석으로 운영 의사결정 11건 지원</li><li>· VIP 중복 푸시 개선으로 중복 발송 99.6% 감소 확인</li><li>· 배포 영향도 사전 분석 및 추적으로 이슈 20건 추가 식별, 조치 소요시간 60% 단축</li></ul><div class="mt-5 flex flex-wrap gap-1.5"><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">Live Ops</span><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">유저 경험</span><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">유관 부서 협업</span></div><div class="mt-4 text-xs font-medium text-sky-700">프로젝트 상세 보기 →</div></article>
-<article onclick="openModal('p3')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('p3')}" class="proj-card proj-card--violet cursor-pointer h-full rounded-2xl border border-slate-200 bg-white p-6 flex flex-col"><p class="text-xs font-mono font-bold tracking-widest text-violet-700">CASE STUDY 04</p><h3 class="mt-3 text-xl font-semibold text-slate-900 leading-snug">결제 경험 개선 및 글로벌 운영 지원</h3><ul class="mt-4 space-y-2 text-base text-slate-700 flex-grow break-keep"><li>· 결제 미지급 문의를 정량화하고 개발팀 수정 후 주간 미지급 462건 → 5건 확인</li><li>· 재화 데이터 정합성 개선으로 서비스 운영 판단의 신뢰도 확보</li><li>· 인수 게임사 데이터 이관 및 공통 모니터링 체계 구축</li></ul><div class="mt-5 flex flex-wrap gap-1.5"><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">결제 경험</span><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">글로벌 서비스</span><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">운영 안정성</span></div><div class="mt-4 text-xs font-medium text-sky-700">프로젝트 상세 보기 →</div></article>
+        <article onclick="openModal('p2')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('p2')}" class="proj-card proj-card--emerald cursor-pointer h-full rounded-2xl border border-slate-200 bg-white p-6 flex flex-col"><p class="text-xs font-mono font-bold tracking-widest text-emerald-700">CASE STUDY 01</p><h3 class="mt-3 text-xl font-semibold text-slate-900 leading-snug">게임 경제 및 결제 상품 구조 개선</h3><ul class="mt-4 space-y-2 text-base text-slate-700 flex-grow break-keep"><li>· 기획팀과 협업해 구매 후 재화 소비 수준을 분석하고 고액 상품 지급량 약 20% 추가 상향에 기여</li><li>· 시행 약 10주 후 $99 이상 상품 판매 건수 +4.5%, 결제자 수 +5.1% 확인</li><li>· 2차 정책 시행 전 기대 효과와 대응 기준 수립, 고액 결제 유저의 베팅 범위 조정 제언</li></ul><div class="mt-5 flex flex-wrap gap-1.5"><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">BM · 게임 경제</span><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">매출 예측</span><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">정책 효과 검증</span></div><div class="mt-4 text-xs font-medium text-sky-700">프로젝트 상세 보기 →</div></article>
+<article onclick="openModal('p4')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('p4')}" class="proj-card proj-card--amber cursor-pointer h-full rounded-2xl border border-slate-200 bg-white p-6 flex flex-col"><p class="text-xs font-mono font-bold tracking-widest text-amber-700">CASE STUDY 02</p><h3 class="mt-3 text-xl font-semibold text-slate-900 leading-snug">콘텐츠 성과 평가 및 라이브 운영 전략</h3><ul class="mt-4 space-y-2 text-base text-slate-700 flex-grow break-keep"><li>· 2026년 A/B 테스트 33건 프로세스 관리: 실험 대상자 추출·지표 확인·효과 검증</li><li>· 신규 콘텐츠 매출 비중 및 유저 플레이 흐름을 분석하여 추가 출시 판단 기준 수립</li><li>· 추가 출시 후 동일요일 8주 평균 대비 매출 변화율 <strong class="text-slate-900">+2.37~+9.09%p</strong> 개선 확인</li></ul><div class="mt-5 flex flex-wrap gap-1.5"><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">콘텐츠 운영</span><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">A/B 테스트</span><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">KPI</span></div><div class="mt-4 text-xs font-medium text-sky-700">프로젝트 상세 보기 →</div></article>
+<article onclick="openModal('p1')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('p1')}" class="proj-card proj-card--sky cursor-pointer h-full rounded-2xl border border-slate-200 bg-white p-6 flex flex-col"><p class="text-xs font-mono font-bold tracking-widest text-sky-700">CASE STUDY 03</p><h3 class="mt-3 text-xl font-semibold text-slate-900 leading-snug">라이브 서비스 운영 및 리스크 관리</h3><ul class="mt-4 space-y-2 text-base text-slate-700 flex-grow break-keep"><li>· 주간 매출·유저 행동 분석으로 운영 의사결정 11건 지원</li><li>· VIP 중복 푸시 개선으로 중복 발송 99.6% 감소 확인</li><li>· 업데이트 전 영향 범위 검토와 배포 후 모니터링으로 이슈 20건 추가 식별, 조치 소요시간 60% 단축</li></ul><div class="mt-5 flex flex-wrap gap-1.5"><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">Live Ops</span><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">유저 경험</span><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">유관 부서 협업</span></div><div class="mt-4 text-xs font-medium text-sky-700">프로젝트 상세 보기 →</div></article>
+<article onclick="openModal('p3')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('p3')}" class="proj-card proj-card--violet cursor-pointer h-full rounded-2xl border border-slate-200 bg-white p-6 flex flex-col"><p class="text-xs font-mono font-bold tracking-widest text-violet-700">CASE STUDY 04</p><h3 class="mt-3 text-xl font-semibold text-slate-900 leading-snug">결제 경험 개선 및 글로벌 운영 지원</h3><ul class="mt-4 space-y-2 text-base text-slate-700 flex-grow break-keep"><li>· 결제 미지급 유형과 규모를 파악하고 개발팀 수정 후 주간 미지급 462건 → 5건 감소 확인</li><li>· 재화 데이터 정합성 개선으로 서비스 운영 판단의 신뢰도 확보</li><li>· 인수 게임사 데이터 이관 및 공통 모니터링 체계 구축</li></ul><div class="mt-5 flex flex-wrap gap-1.5"><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">결제 경험</span><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">글로벌 서비스</span><span class="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">운영 안정성</span></div><div class="mt-4 text-xs font-medium text-sky-700">프로젝트 상세 보기 →</div></article>
 
       </div>
     </section>
@@ -419,7 +415,7 @@
           <h3 class="text-xl font-semibold text-slate-900 leading-snug">딥페이크 영상 판별 모델 개발</h3>
           <ul class="mt-4 space-y-2 text-base text-[#222] flex-grow break-keep">
             <li>· 2023.11 – 12 국방 AI 경진대회 · 4인 팀, <strong>후원기업상 · 6위</strong></li>
-            <li>· Real · Fake 프레임 길이 차이 → Data balancing, 분류 정확도 <strong>1.3배</strong></li>
+            <li>· 실제·가짜 영상의 프레임 길이 차이 발견 및 학습 데이터 균형 조정, 분류 정확도 <strong>1.3배</strong> 향상</li>
             <li>· MTCNN 얼굴 확대 파인튜닝, 30프레임 정확도 <strong>97.27%</strong></li>
           </ul>
           <div class="mt-5 flex flex-wrap gap-1.5">
@@ -510,7 +506,7 @@
         <!-- vCard -->
         <div class="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
           <p class="text-2xl font-bold text-slate-900 tracking-tight">차한영</p>
-          <p class="text-sm text-slate-500">Game Business PM 지원</p>
+          <p class="text-sm text-slate-500">Game Business Portfolio</p>
 
           <div class="mt-6 space-y-3">
             <a href="mailto:chahanyeong@naver.com" class="group flex items-center gap-3 text-sm text-[#222]">
@@ -569,7 +565,7 @@
         <div>
           <p class="text-xs font-bold tracking-[0.3em] text-sky-700 uppercase">PROJECT</p>
           <h2 class="mt-1 text-3xl font-bold tracking-tight text-slate-900">라이브 서비스 운영 및 리스크 관리</h2>
-          <p class="mt-2 text-sm text-slate-500">2025.08 – 2026.07 · 기획 · 개발 · 운영</p>
+          <p class="mt-2 text-sm text-slate-500">2025.08 – 현재 · 운영 개선 지원 및 시스템 구축</p>
         </div>
       </div>
       <div class="mt-5 inline-flex items-center flex-wrap gap-x-2 rounded-lg bg-sky-50 px-4 py-2.5 text-sm">
@@ -577,15 +573,16 @@
         <span class="text-[#222]">· 2026 상반기 얼럿으로 이슈 <strong class="text-slate-900">8건</strong> 조기 식별</span>
       </div>
 
-      <div class="pm-project-summary"><div><b>01 · 사업적 문제</b><p>개별 지표 변화만으로는 전체 서비스 리스크와 운영 우선순위를 판단하기 어려웠습니다.</p></div><div><b>02 · 유저 행동 및 데이터</b><p>핵심 지표에서 세부 유저 행동까지 좁히고 이벤트·업데이트 내역과 연결해 원인을 확인했습니다.</p></div><div><b>03 · 개선안 및 협업</b><p>푸시 발송 정책 개선 등 운영 방향을 제언하고, 배포 영향도 사전 분석과 개발팀 연계 체계를 구축했습니다.</p></div><div><b>04 · 성과 및 후속 운영</b><p>운영 의사결정 11건 지원, 이슈 20건 추가 식별, 이슈 조치 소요시간 60% 단축으로 이어졌습니다.</p></div></div>
+      <p class="mt-5 text-base leading-relaxed text-slate-700 break-keep">입사 초기에는 개별 지표의 변화만으로 운영 우선순위를 판단하기 어려웠습니다. 핵심 지표부터 유저 행동, 업데이트 이력까지 연결해 원인을 파악하고, 운영 개선안 제언과 이슈 대응에 활용할 모니터링 체계를 구축했습니다.</p>
+
 <section class="chapter">
         <p class="chapter__num">CH.01</p>
         <h3 class="chapter__title">주간 모니터링 보고로 운영 의사결정 11건 지원</h3>
         <div class="mt-5 grid gap-6 md:grid-cols-2 items-start">
           <ul class="space-y-3 text-base text-[#222] leading-relaxed break-keep">
-            <li>· 매출 예측으로 주간 KPI 설정 및 신뢰구간 밖 변동 시 원인 점검 프로세스 구축</li>
-            <li>· 28일 결제력 기반 세그먼트별 지표 변화 주간 보고</li>
-            <li>· 고결제 유저는 이벤트보다 게임 내 지표 변화에 민감함을 발견</li>
+            <li>· 주간 매출 예측을 통한 KPI 설정 및 예상 변동 범위를 벗어난 지표의 원인 점검 체계 구축</li>
+            <li>· 최근 28일 결제 금액 기준 유저군별 서비스 지표 변화 주간 보고</li>
+            <li>· 고액 결제 유저의 행동이 이벤트보다 게임 내 지표 변화에 민감한 점을 확인</li>
             <li>· 2025 하반기 ~ 2026 하반기 운영 의사결정 <strong>11건</strong> 지원 — VIP 푸시 중복 발송 개선, 신규 슬롯 추가 출시 정량적 기준 마련 등</li>
             <li>· VIP 푸시 발송 시각 분산으로 직전 동일 요일 4주 평균 대비 중복 발송 <strong>99.6%</strong> 감소 (2026.09)</li>
           </ul>
@@ -600,10 +597,10 @@
 
       <section class="chapter">
         <p class="chapter__num">CH.02</p>
-        <h3 class="chapter__title">앱 상태를 판단할 헬스케어 지표 정의 · 관리</h3>
+        <h3 class="chapter__title">서비스 주요 지표 및 이상 탐지 기준 수립</h3>
         <ul class="mt-5 space-y-3 text-base text-[#222] leading-relaxed break-keep">
           <li>· 결제 · 재화 · 접속 · 게임 플레이 영역별 헬스케어 지표 정의, 2026 상반기 데이터 기반으로 얼럿 지표별 이상 임계치 재정의</li>
-          <li>· 2026 상반기 Type별 일 단위 오퍼 얼럿 · 프리코인 얼럿 추가</li>
+          <li>· 2026년 상반기 오퍼(개인화 상품 제안) 유형별 지표 및 무료 재화 지급량 이상 탐지 알림 추가</li>
           <li>· 2026.09 인수 게임사 결제 · 게임 지표 정의, 자사 게임과 같은 기준으로 대조</li>
         </ul>
         <figure class="mt-5">
@@ -616,7 +613,7 @@
 
       <section class="chapter">
         <p class="chapter__num">CH.03</p>
-        <h3 class="chapter__title">배포 영향도 사전 분석 프로세스 구축 — 이슈 20건 추가 식별</h3>
+        <h3 class="chapter__title">업데이트 전 영향도 분석 및 배포 후 모니터링</h3>
         <div class="mt-5 grid gap-6 md:grid-cols-2 items-start">
           <ul class="space-y-3 text-base text-[#222] leading-relaxed break-keep">
             <li>· 2026 상반기 AI 에이전트로 배포 · 패치 내역을 팀 캘린더에 자동 기록 → 반복 업무 시간 약 <strong>50%</strong> 절감</li>
@@ -634,7 +631,7 @@
 
       <section class="chapter">
         <p class="chapter__num">CH.04</p>
-        <h3 class="chapter__title">얼럿 서버 인프라 직접 구축 — 크론탭 → Dagster + Bitbucket CI/CD</h3>
+        <h3 class="chapter__title">이상 탐지 및 자동 배포 운영 체계 구축</h3>
         <div class="mt-5 grid gap-5 md:grid-cols-2">
           <div class="rounded-lg border border-rose-100 bg-rose-50 p-5">
             <p class="text-xs font-semibold tracking-widest text-rose-600 uppercase">기존 운영의 한계</p>
@@ -729,11 +726,11 @@ flowchart LR
 
       <section class="chapter">
         <p class="chapter__num">CH.05</p>
-        <h3 class="chapter__title">얼럿이 실제 이슈를 잡는지 4개 지표로 평가 · 반기 개선</h3>
+        <h3 class="chapter__title">이상 탐지 성능 평가 및 반기별 개선 체계 수립</h3>
         <div class="mt-5 grid gap-6 md:grid-cols-2 items-start">
           <ul class="space-y-3 text-base text-[#222] leading-relaxed">
-            <li>· 2025 하반기 자사 앱 운영 얼럿 <strong>44개</strong> 리뷰, 평가용 2025년 개발 이슈 <strong>75건</strong> 리스트업</li>
-            <li>· 평가 가능한 <strong>15개</strong> 얼럿을 <strong>Recall · 정밀도 · 반응성 · 오탐률</strong> 4가지 지표로 정량 평가</li>
+            <li>· 2025년 하반기 운영 중인 이상 탐지 알림 <strong>44개</strong> 검토 및 실제 개발 이슈 <strong>75건</strong> 정리</li>
+            <li>· 평가 가능한 <strong>15개</strong> 알림을 <strong>이슈 탐지율·정밀도·탐지 속도·오탐률</strong> 4개 지표로 평가</li>
             <li>· 반기 단위 평가 · 개선 사이클로 운영되는 얼럿 품질 관리 체계 수립</li>
           </ul>
           <figure>
@@ -750,7 +747,7 @@ flowchart LR
         <h3 class="chapter__title">이슈 발생 시 지표별 매뉴얼 대응 · 유관 부서 연계</h3>
         <ul class="mt-5 space-y-3 text-base text-[#222] leading-relaxed break-keep">
           <li>· 이슈 발생 시 지표별 대응 매뉴얼로 원인 점검 → 유관 부서 공유 · 조치 연계</li>
-          <li>· AI 에이전트 기반 원인 조사 · 결과 공유, 담당자 검토 및 피드백 반영</li>
+          <li>· 과거 이슈의 판단 근거를 정형화하고 AI 에이전트로 원인 조사·결과 공유 자동화, 담당자 검토 및 피드백 반영</li>
         </ul>
         <div class="mt-5 overflow-x-auto rounded-lg border border-slate-200">
           <table class="w-full text-sm">
@@ -812,20 +809,21 @@ flowchart LR
         </div>
       </div>
       <div class="mt-5 inline-flex items-center flex-wrap gap-x-2 rounded-lg bg-emerald-50 px-4 py-2.5 text-sm">
-        <span class="font-semibold text-slate-900">2차 매출 첫 주 +24.8% · 2주 +12.8%</span>
+        <span class="font-semibold text-slate-900">2차 시행 첫 주 매출 +24.8% (동일요일 8주 평균 대비)</span>
         <span class="text-[#222]">· 1차 고액 상품 코인 지급량 <strong class="text-slate-900">약 20% 추가 상향</strong>에 기여</span>
       </div>
 
-      <div class="pm-project-summary"><div><b>01 · 사업적 문제</b><p>상품별 재화 지급량이 실제 유저의 소비 수준에 맞는지 검토할 필요가 있었습니다.</p></div><div><b>02 · 유저 행동 및 데이터</b><p>구매 이후 베팅 수준과 재화 소비 추세를 분석해 가격대별 소비 구조를 파악했습니다.</p></div><div><b>03 · 개선안 및 협업</b><p>분석 근거를 기획팀과 공유해 고액 상품 지급량 조정을 지원하고 후속 정책 개선안을 제언했습니다.</p></div><div><b>04 · 성과 및 후속 운영</b><p>정책 시행 후 매출·결제자·재화 소진을 추적하여 상품 및 게임 경제의 변화를 확인했습니다.</p></div></div>
+      <p class="mt-5 text-base leading-relaxed text-slate-700 break-keep">상품별 재화 지급량이 유저의 실제 소비 수준에 적합한지 검토하고 정책 시행 이후 게임 경제의 변화를 추적했습니다. 분석 결과를 기획팀과 공유해 상품 구조 개선에 기여하고, 후속 대응에 필요한 판단 기준을 마련했습니다.</p>
+
 <section class="chapter">
         <p class="chapter__num">CH.01</p>
-        <h3 class="chapter__title">1차 · 오픈 전 분석 · 효과 추적</h3>
+        <h3 class="chapter__title">1차 · 결제 상품별 재화 지급량 검토 및 효과 추적</h3>
         <div class="mt-5 grid gap-6 md:grid-cols-2 items-start">
           <ul class="space-y-3 text-base text-[#222] leading-relaxed break-keep">
-            <li>· 결제 코인 대비 베팅 수준 분석 → 상품 가격과 베팅 수준의 비례 관계 확인</li>
-            <li>· 회귀모형으로 인플레이션 후 코인 소비 추세 예측 → 고액 상품 코인 지급량 <strong class="text-slate-900">약 20% 추가 상향</strong>에 기여</li>
-            <li>· 2025.04 결제 코인이 더 지급된 이슈 기간을 간접 실험으로 분석 → 보유 코인 증가 시 베팅 상향 · 소진 속도 유지 확인</li>
-            <li>· 오픈 후 주간 보고로 KPI · 세그먼트별 매출 · 결제 유저 스핀 추적</li>
+            <li>· 상품 가격과 구매 이후 베팅 수준의 비례 관계 확인</li>
+            <li>· 재화 지급량 증가 이후의 소비 추세를 예측하여 고액 상품 재화 지급량 <strong class="text-slate-900">약 20% 추가 상향</strong>에 기여</li>
+            <li>· 재화가 추가 지급된 기간의 유저 행동 분석: 보유 재화 증가 시 베팅 수준 상승 및 소진 속도 유지 확인</li>
+            <li>· 정책 시행 후 주간 KPI, 유저군별 매출 및 결제 유저의 플레이 횟수 추적</li>
             <li>· 오픈 후 2주간 KPI 달성률 <strong class="text-slate-900">93.31% → 103.96%</strong>, 10주 후 $99 이상 판매 건수 <strong class="text-slate-900">+4.5%</strong> · 결제자 수 <strong class="text-slate-900">+5.1%</strong></li>
           </ul>
           <figure>
@@ -839,14 +837,14 @@ flowchart LR
 
       <section class="chapter">
         <p class="chapter__num">CH.02</p>
-        <h3 class="chapter__title">2차 · 액션 플랜 · 효과 판정</h3>
+        <h3 class="chapter__title">2차 · 시행 전 대응 계획 수립 및 정책 효과 검증</h3>
         <div class="mt-5 grid gap-6 md:grid-cols-2 items-start">
           <ul class="space-y-3 text-base text-[#222] leading-relaxed break-keep">
-            <li>· 2026.10 1차 실측 기반 2차 액션 플랜 수립, 매출 판정 기준 · 주차별 가이드라인 · 대응 시나리오 설계</li>
-            <li>· 오픈 전 상품 <strong>2,705개</strong> 코인 지급량 전수 점검 → 이상 0건, 영향 얼럿 · 마트 <strong>60여 개</strong> 사전 점검</li>
-            <li>· 프리코인 감축 점검 대시보드 구축, 결제 정합성 · 구매 성공률 점검 → 오픈 1주차 기능 이슈 0건</li>
-            <li>· 오픈 첫 주 매출 <strong class="text-slate-900">+24.8%</strong>, 판정 기준 +12.6% · 1차 첫 주 +17.8% 모두 상회</li>
-            <li>· 2주차 고액 유저 보유코인 <strong>+95%</strong> 누적 조기 감지 → 신규 슬롯 추가 출시 · 베팅 레인지 AB 제언</li>
+            <li>· 2026년 10월 1차 시행 결과를 바탕으로 매출 효과 판단 기준과 주차별 대응 시나리오 수립</li>
+            <li>· 시행 전 상품 <strong>2,705개</strong> 재화 지급량 전수 점검(이상 0건), 영향을 받는 알림 및 분석 데이터 <strong>60여 개</strong> 점검</li>
+            <li>· 무료 재화 지급량 변경 추적 대시보드 구축, 결제 정합성 및 구매 성공률 점검: 시행 첫 주 기능 이슈 0건</li>
+            <li>· 동일요일 8주 평균 대비 시행 첫 주 매출 <strong class="text-slate-900">+24.8%</strong>, 사전 판단 기준(+12.6%) 및 1차 첫 주(+17.8%) 상회</li>
+            <li>· 시행 2주차 고액 결제 유저의 보유 재화 증가(+95%)를 조기에 확인하고 신규 콘텐츠 추가 출시 및 베팅 범위 조정 A/B 테스트 제언</li>
           </ul>
           <figure>
             <div class="rounded-lg border border-slate-200 bg-white px-3 pt-3 pb-2">
@@ -935,14 +933,15 @@ flowchart LR
         <span class="text-[#222]">· 코인 정합성 오차율 <strong class="text-slate-900">-76.8%p</strong> · 일 1.7억 행 규모 데이터 이관</span>
       </div>
 
-      <div class="pm-project-summary"><div><b>01 · 사업적 문제</b><p>결제 후 재화가 지급되지 않는 문제와 게임사별로 상이한 지표 정의가 안정적인 운영을 어렵게 했습니다.</p></div><div><b>02 · 유저 행동 및 데이터</b><p>구매 퍼널과 스토어 영수증을 대조해 미지급 유형과 규모를 파악했습니다.</p></div><div><b>03 · 개선안 및 협업</b><p>개발팀 수정 배포 효과를 검증하고 재발 감지 체계를 마련했습니다. 인수 게임사의 지표를 기존 게임과 비교할 수 있도록 정리했습니다.</p></div><div><b>04 · 성과 및 후속 운영</b><p>주간 결제 미지급 462건에서 5건으로 감소했으며, 인수 게임사에 공통 모니터링 기준을 적용했습니다.</p></div></div>
+      <p class="mt-5 text-base leading-relaxed text-slate-700 break-keep">결제 후 재화를 지급받지 못하는 문제를 구매 기록과 스토어 영수증을 대조해 정량화했습니다. 개발팀의 수정 효과를 검증하고, 인수 게임사까지 동일한 기준으로 서비스 상태를 확인할 수 있는 기반을 마련했습니다.</p>
+
 <section class="chapter">
         <p class="chapter__num">CH.01</p>
-        <h3 class="chapter__title">안드로이드 상품 구매 시 재화 미지급 추적</h3>
+        <h3 class="chapter__title">안드로이드 결제 미지급 원인 분석 및 재발 방지</h3>
         <div class="mt-5 grid gap-6 md:grid-cols-2 items-start">
           <ul class="space-y-3 text-base text-[#222] leading-relaxed">
-            <li>· 실시간 급증 문의를 데이터 이슈로 정의, 구매 로그 퍼널 분석으로 미지급 유형 분류</li>
-            <li>· Play Console 영수증 크롤링 → 결제 테이블 대조로 미지급 건수 정량화</li>
+            <li>· 결제 후 재화 미지급 문의 증가에 따라 구매 단계별 로그를 분석해 미지급 유형 분류</li>
+            <li>· Google Play 영수증과 게임 내 결제 기록을 대조해 미지급 규모 정량화</li>
             <li>· 2025 상반기 개발팀 수정 배포 효과 추적 → 주간 미지급 <strong class="text-slate-900">462 → 5건 (-99%)</strong>, <strong class="text-slate-900">$16,000 → $300 (-98%)</strong></li>
             <li>· 재발 감지 얼럿 추가</li>
           </ul>
@@ -957,12 +956,12 @@ flowchart LR
 
       <section class="chapter">
         <p class="chapter__num">CH.02</p>
-        <h3 class="chapter__title">서버 코인 및 유저 트랜잭션 코인 트레킹</h3>
+        <h3 class="chapter__title">서버 재화 기록과 유저별 재화 변동 내역 정합성 개선</h3>
         <div class="mt-5 grid gap-6 md:grid-cols-2 items-start">
           <ul class="space-y-3 text-base text-[#222] leading-relaxed">
             <li>· 2025.07 통계 페이지 코인 정합성 오차율 <strong class="text-slate-900">88.90% → 12.10%</strong></li>
             <li>· 중복 useridx 유저 <strong>1,155명</strong> 정리 · 비디오포커 기록 보정으로 오차 원인 해소</li>
-            <li>· 대시보드를 이상치 탐지 도구로 전환, 코인 정합성 얼럿 상시 운영</li>
+            <li>· 재화 기록 불일치 재발을 감지하는 대시보드 및 알림 운영</li>
           </ul>
           <figure>
             <div class="rounded-lg overflow-hidden border border-slate-200">
@@ -1010,7 +1009,7 @@ flowchart LR
 
       <section class="chapter">
         <p class="chapter__num">CH.04</p>
-        <h3 class="chapter__title">인수 게임사 이상 탐지 확장</h3>
+        <h3 class="chapter__title">인수 게임사 공통 모니터링 기준 구축</h3>
         <ul class="mt-5 space-y-3 text-base text-[#222] leading-relaxed">
           <li>· 2025.09 VIP 방문 · 매출 · PU · ARPPU 이상 감지 얼럿 신설</li>
           <li>· 2026.08 자사 게임과 같은 형태의 이상탐지 마트 <strong>3종</strong> 구축</li>
@@ -1033,56 +1032,58 @@ flowchart LR
       </div>
       <div class="mt-5 inline-flex items-center flex-wrap gap-x-2 rounded-lg bg-amber-50 px-4 py-2.5 text-sm">
         <span class="font-semibold text-slate-900">2026년 A/B 테스트 프로세스 관리 33건</span>
-        <span class="text-[#222]">· 신규 슬롯 평가 대시보드로 출시 슬롯 <strong class="text-slate-900">45개</strong> 평가</span>
+        <span class="text-[#222]">· 추가 출시 후 매출 변화율 <strong class="text-slate-900">+2.37~+9.09%p</strong> 개선</span>
       </div>
 
-      <div class="pm-project-summary"><div><b>01 · 사업적 문제</b><p>콘텐츠와 이벤트의 성과를 일관된 기준으로 평가하고 후속 운영 여부를 결정할 필요가 있었습니다.</p></div><div><b>02 · 유저 행동 및 데이터</b><p>실험군·대조군 및 결제 규모별 반응을 추적하고 콘텐츠 진입부터 플레이 지속과 결제까지 살폈습니다.</p></div><div><b>03 · 개선안 및 협업</b><p>기획과 운영에 활용할 공통 대시보드를 구축하고 신규 콘텐츠 추가 출시 판단 기준을 마련했습니다.</p></div><div><b>04 · 성과 및 후속 운영</b><p>2026년 A/B 테스트 33건의 프로세스를 관리하고 신규 슬롯 45개 성과를 평가했습니다.</p></div></div>
+      <p class="mt-5 text-base leading-relaxed text-slate-700 break-keep">콘텐츠 성과가 부진하더라도 추가 출시 여부를 결정할 일관된 기준이 부족했습니다. 신규 슬롯과 A/B 테스트의 성과를 비교하는 대시보드를 운영하고, 유저 행동을 근거로 후속 운영 방향을 제언했습니다.</p>
+
 <section class="chapter">
         <p class="chapter__num">CH.01</p>
-        <h3 class="chapter__title">실험 등록부터 판정까지 한 화면 — AB 테스트 자동 트래킹 대시보드</h3>
+        <h3 class="chapter__title">A/B 테스트 운영 프로세스 및 성과 검증 대시보드</h3>
         <div class="mt-5 grid gap-6 md:grid-cols-2 items-start">
           <ul class="space-y-3 text-base text-[#222] leading-relaxed break-keep">
-            <li>· 2026.10 – 11 구축 · 재설계, 실험 등록 → 지표 집계 → 판정을 한 화면에</li>
-            <li>· 인앱 결제 · 광고 AB, 마킹형 · 규칙형 실험 모두 지원, 2026년 A/B 테스트 <strong class="text-slate-900">33건</strong> 프로세스 관리</li>
-            <li>· 판정 카드에 주 지표 차이 · 유의성을 한 줄로, 유의할 때만 초록 · 빨강으로 표시</li>
-            <li>· 누적 매출 · 일별 AU · 구매 전환율 · 유저당 매출 차트, 매출 유지율 표, 세그먼트별 세부 분석</li>
-            <li>· 용어 · 판정 규칙을 담은 가이드 탭, 규칙형 실험 등록 화면</li>
+            <li>· 2026년 10~11월 실험 등록부터 지표 집계 및 효과 판정까지 한 화면에서 확인할 수 있는 대시보드 구축</li>
+            <li>· 인앱 결제·광고 등 실험 유형별 대상자 및 지표 집계 기준 관리, 2026년 A/B 테스트 <strong class="text-slate-900">33건</strong> 프로세스 관리</li>
+            <li>· 핵심 지표의 실험군·대조군 차이와 통계적 유의성 표시로 효과 판단 지원</li>
+            <li>· 누적 매출, 일별 활성 유저 수(AU), 구매 전환율, 유저당 매출, 매출 유지율 및 유저군별 세부 성과 제공</li>
+            <li>· 지표 정의 및 판정 기준을 가이드로 제공해 유관 부서가 동일한 기준으로 결과 확인</li>
           </ul>
           <div>
             <a href="../dashboards/ab-demo/index.html" target="_blank" class="block rounded-lg border border-slate-200 overflow-hidden hover:border-amber-400 transition">
               <div class="dash-frame">
-                <iframe src="../dashboards/ab-demo/index.html" loading="lazy" title="AB 테스트 대시보드 데모" tabindex="-1"></iframe>
+                <iframe src="../dashboards/ab-demo/index.html" loading="lazy" title="A/B 테스트 대시보드 데모" tabindex="-1"></iframe>
               </div>
               <div class="flex items-center justify-between px-4 py-3 text-sm font-medium text-amber-700">
-                <span>AB 테스트 대시보드 데모 열기</span>
+                <span>A/B 테스트 대시보드 데모 열기</span>
                 <span>↗</span>
               </div>
             </a>
-            <p class="fig-caption">fig.01 — AB 테스트 대시보드 데모 · 예시 데이터</p>
+            <p class="fig-caption">fig.01 — A/B 테스트 대시보드 데모 · 예시 데이터</p>
           </div>
         </div>
       </section>
 
       <section class="chapter">
         <p class="chapter__num">CH.02</p>
-        <h3 class="chapter__title">추가 출시를 판단하는 신규 슬롯 평가 대시보드 — 출시 슬롯 45개 평가</h3>
+        <h3 class="chapter__title">신규 슬롯 성과 평가 및 추가 출시 판단 기준 수립</h3>
         <div class="mt-5 grid gap-6 md:grid-cols-2 items-start">
           <ul class="space-y-3 text-base text-[#222] leading-relaxed break-keep">
-            <li>· 2025.09 신규 슬롯 추가 출시 정량적 기준 마련 — 실시간 머니인 · 전체 매출 대신 오픈 초반 매출 비중과 이후 하락 속도를 최근 8개 슬롯과 비교</li>
-            <li>· 매출 비중 흐름(6시간 이동평균 · 일별), 누적 AU · 스핀, 스핀 구간별 리텐션, 스핀 단계별 ARPU · 결제 전환율 · 승률, 큐레이션별 매출 비중을 한 화면에</li>
-            <li>· 2025.12 ~ 2026.11 GS팀 주간 보고서에서 출시 슬롯 <strong class="text-slate-900">45개</strong> 평가에 활용</li>
+            <li>· 2025년 9월, 전체 매출이나 실시간 베팅액만으로 판단하기 어려웠던 신규 슬롯의 성과를 출시 초반 매출 비중과 이후 하락 속도로 평가할 수 있도록 최근 8개 슬롯 비교 기준 마련</li>
+            <li>· 매출 비중(6시간 이동평균·일별), 누적 활성 유저 수 및 플레이 횟수, 스핀 구간별 플레이 지속률·유저당 매출·결제 전환율·승률, 콘텐츠 분류별 매출 비중을 한 화면에 구성</li>
+            <li>· 2025년 12월~2026년 11월, 주간 운영 보고에서 신규 슬롯 <strong class="text-slate-900">45개</strong> 성과 평가에 활용</li>
+            <li>· 신규 슬롯 지표를 근거로 해당 주차의 추가 콘텐츠 출시를 제언하고, 추가 출시 이후 동일요일 8주 평균 대비 매출 변화율 <strong class="text-slate-900">+2.37~+9.09%p</strong> 개선 확인</li>
           </ul>
           <div>
-            <a href="../dashboards/slot-demo/index.html" target="_blank" class="block rounded-lg border border-slate-200 overflow-hidden hover:border-amber-400 transition">
+            <a href="slot-demo/index.html" target="_blank" rel="noopener noreferrer" class="block rounded-lg border border-slate-200 overflow-hidden hover:border-amber-400 transition">
               <div class="dash-frame">
-                <iframe src="../dashboards/slot-demo/index.html" loading="lazy" title="신규 슬롯 평가 대시보드 데모" tabindex="-1"></iframe>
+                <iframe src="slot-demo/index.html" loading="lazy" referrerpolicy="no-referrer" title="신규 슬롯 평가 대시보드 데모" tabindex="-1"></iframe>
               </div>
               <div class="flex items-center justify-between px-4 py-3 text-sm font-medium text-amber-700">
                 <span>신규 슬롯 평가 대시보드 데모 열기</span>
                 <span>↗</span>
               </div>
             </a>
-            <p class="fig-caption">fig.02 — 신규 슬롯 평가 대시보드 데모 · 예시 데이터</p>
+            <p class="fig-caption">fig.02 — 신규 슬롯 성과 및 추가 출시 판단 대시보드 · 합성 데이터</p>
           </div>
         </div>
       </section>
@@ -1216,11 +1217,11 @@ flowchart LR
 
       <section class="chapter">
         <p class="chapter__num">차별화 전략 1</p>
-        <h3 class="chapter__title">프레임 길이 차이 발견 → Data balancing</h3>
+        <h3 class="chapter__title">프레임 길이 차이 분석 및 학습 데이터 균형 조정</h3>
         <div class="mt-5 space-y-5">
           <ul class="space-y-3 text-base text-[#222] leading-relaxed break-keep">
             <li>· Real · Fake 영상의 평균 프레임 길이가 약 4배 차이 나는 것을 확인</li>
-            <li>· 이 차이를 계기로 Data balancing → 분류 정확도 <strong class="text-slate-900">1.3배</strong> 향상</li>
+            <li>· 프레임 길이 차이를 고려한 학습 데이터 균형 조정으로 분류 정확도 <strong class="text-slate-900">1.3배</strong> 향상</li>
           </ul>
           <figure>
             <div class="rounded-lg overflow-hidden border border-slate-200"><img src="../assets/img/gu-deepfake-frames.png" alt="Real · Fake 영상 프레임 수 히스토그램" loading="lazy" class="w-full block" /></div>

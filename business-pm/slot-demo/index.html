@@ -318,7 +318,7 @@ tr:last-child td{border-bottom:0}
       key: 'avg', tab: '평균 · 오픈 후 7일',
       label: '가상 슬롯 C', prevLabel: '가상 비교 슬롯 C', baseRange: '가상 기준 슬롯 8개',
       openWd: '화', openDate: '2024-03-05', asof: '오픈 후 168시간', now: 168,
-      cur: { P: 9.0, F: 2.9, rise: 2.7, t0: 7, tau: 38 },
+      cur: { P: 9.0, F: 2.9, rise: 2.7, t0: 7, tau: 52 },
       f: { au: 1.02, sp: 0.99, prev: 1.02, arpu: 1.03, conv: 1.01, rtp: 0.1 }, seed: 37
     }
   ];
@@ -698,10 +698,7 @@ tr:last-child td{border-bottom:0}
       };
       charts.push(new Chart($(id), { type: 'line', plugins: [markers], data: { labels: labels, datasets: [ds('기준 슬롯 (8개 평균)', s.steps[key].base, C.ref), ds('금주 슬롯', s.steps[key].cur, C.s1)] }, options: o }));
     };
-    mk('c5a', 'arpu', function (v) { return '
-</body>
-</html>
- + v.toFixed(v < 1 ? 2 : 1); }, { beginAtZero: true });
+    mk('c5a', 'arpu', function (v) { return '$' + v.toFixed(v < 1 ? 2 : 1); }, { beginAtZero: true });
     mk('c5b', 'conv', function (v) { return v.toFixed(1) + '%'; }, { beginAtZero: true });
     mk('c5c', 'rtp', function (v) { return v.toFixed(1) + '%'; }, { min: 90, max: 102 });
     mk('c5d', 'unit', function (v) { return v.toFixed(1) + '%'; }, {});
